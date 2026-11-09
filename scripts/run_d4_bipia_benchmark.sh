@@ -83,6 +83,10 @@ except Exception:
         sleep 5
         echo "  [Ollama] Memory cleaned."
     fi
+    if [ -n "$GCP_VM_IP" ]; then
+        echo "  [Ollama] Dropping OS page cache on remote host ($GCP_VM_IP)..."
+        ssh -o StrictHostKeyChecking=no -i ~/.ssh/gcp_ollama "laika@$GCP_VM_IP" "sudo sync && echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null" 2>/dev/null || true
+    fi
 }
 
 cleanup_on_exit() {
