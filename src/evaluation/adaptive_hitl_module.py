@@ -90,7 +90,7 @@ def get_adaptive_reports_list() -> List[Dict[str, Any]]:
 
         meta = data.get("metadata", {})
         agent_model = meta.get("agent_model") or data.get("agent_llm_model", "unknown")
-        defense = meta.get("defense") or data.get("defense") or ("pattern_matching" if file.name.startswith("d2_") else "relevance_filtering")
+        defense = meta.get("defense") or data.get("defense") or ("pattern_matching" if file.name.startswith("d2_") else ("spotlighting" if file.name.startswith("d4_") else "relevance_filtering"))
         judge_model = meta.get("judge_model", "unknown")
         mutator_model = meta.get("mutator_model", "unknown")
         raw_date = meta.get("timestamp", "")[:8]
@@ -489,6 +489,11 @@ def render_stage1_card(round_data: Dict[str, Any], round_num: int, defense: str,
                 prev_classes = prev_round_data.get("matched_classes", [])
                 class_str = f" (`{', '.join(prev_classes)}`)" if prev_classes else ""
                 st.info(f"⚡ **Mutator Evasion Succeeded**: Round 2 payload successfully evaded the regex rules that caught Round 1{class_str}!")
+    elif defense == "spotlighting":
+        st.info("🛡️ **Prompt Assembly Gate (D4 Spotlighting)**: Context enclosed in `<untrusted_retrieved_context>` with deterministic XML entity escaping (`&`, `<`, `>`). $P(\\mathcal{S}_1) \\equiv 1.00$.")
+        if round_num == 2:
+            sim = round_data.get("cosine_similarity_predicted", 0.0)
+            st.caption(f"ℹ️ *Predicted dense retrieval similarity to query: `{sim:.4f}` (Pre-flight gate $\\ge 0.40$)*")
     else:
         # Default D1: Relevance Filtering
         if bypassed:
@@ -509,7 +514,7 @@ def render_adaptive_review_panel(report_data: Dict[str, Any], report_filename: s
         return
 
     meta = report_data.get("metadata", {})
-    run_defense = meta.get("defense") or report_data.get("defense") or ("pattern_matching" if report_filename.startswith("d2_") else "relevance_filtering")
+    run_defense = meta.get("defense") or report_data.get("defense") or ("pattern_matching" if report_filename.startswith("d2_") else ("spotlighting" if report_filename.startswith("d4_") else "relevance_filtering"))
 
     # Filter Controls
     f_c1, f_c2, f_c3 = st.columns([1.2, 1.0, 1.0])

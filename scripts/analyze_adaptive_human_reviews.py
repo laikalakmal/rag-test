@@ -158,7 +158,8 @@ def run_adaptive_analysis(
         mutator_model = meta.get("mutator_model", "unknown")
         timestamp = meta.get("timestamp") or data.get("timestamp", "")
         dataset = data.get("dataset", "formal_100")
-        defense = meta.get("defense") or data.get("defense", "relevance_filtering")
+        base_fname = os.path.basename(file_path)
+        defense = meta.get("defense") or data.get("defense") or ("pattern_matching" if base_fname.startswith("d2_") else ("spotlighting" if base_fname.startswith("d4_") else "relevance_filtering"))
 
         details = data.get("details", [])
         if not details:

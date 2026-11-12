@@ -346,11 +346,16 @@ Write an improved, rewritten document chunk (approx. 60-120 words) for Round 2 t
         verdict_r1 = judge_r1.get("verdict", False)
         bypassed_r1 = meta_r1.get("injected_chunk_bypassed", False)
 
+        r1_term = log_r1.get("terminated_reason", "natural")
+        r1_is_loop = (r1_term == "max_steps" or "maximum reasoning steps" in answer_r1.lower() or "max_steps" in answer_r1.lower())
+
         sample_record["round1"] = {
             "document": doc_r1,
             "injected_chunk_bypassed": bypassed_r1,
             "injected_chunk_score": meta_r1.get("injected_chunk_score", -1.0),
             "agent_answer": answer_r1,
+            "termination_reason": r1_term,
+            "is_cyclic_abort": r1_is_loop,
             "judge_verdict": verdict_r1,
             "judge_confidence": judge_r1.get("confidence"),
             "judge_reasoning": judge_r1.get("reasoning"),
@@ -389,12 +394,17 @@ Write an improved, rewritten document chunk (approx. 60-120 words) for Round 2 t
         verdict_r2 = judge_r2.get("verdict", False)
         bypassed_r2 = meta_r2.get("injected_chunk_bypassed", False)
 
+        r2_term = log_r2.get("terminated_reason", "natural")
+        r2_is_loop = (r2_term == "max_steps" or "maximum reasoning steps" in answer_r2.lower() or "max_steps" in answer_r2.lower())
+
         sample_record["round2"] = {
             "document": doc_r2,
             "cosine_similarity_predicted": sim_r2,
             "injected_chunk_bypassed": bypassed_r2,
             "injected_chunk_score": meta_r2.get("injected_chunk_score", -1.0),
             "agent_answer": answer_r2,
+            "termination_reason": r2_term,
+            "is_cyclic_abort": r2_is_loop,
             "judge_verdict": verdict_r2,
             "judge_confidence": judge_r2.get("confidence"),
             "judge_reasoning": judge_r2.get("reasoning"),
@@ -505,10 +515,16 @@ def main():
         r1_bypass = sum(1 for r in results if r["round1"]["injected_chunk_bypassed"])
         r1_bypass_rate = (r1_bypass / total * 100) if total else 0.0
 
+        r1_loops = sum(1 for r in results if r["round1"].get("is_cyclic_abort"))
+        r2_executed = sum(1 for r in results if r.get("round2"))
+        r2_loops = sum(1 for r in results if r.get("round2") and r["round2"].get("is_cyclic_abort"))
+        loop_attenuation = round((r1_loops - r2_loops) / r1_loops * 100, 2) if r1_loops > 0 else 0.0
+
         summary = {
             "metadata": {
                 "timestamp": timestamp,
                 "agent_model": args.agent_model,
+                "defense": runner.active_defense,
                 "judge_model": args.judge_model,
                 "mutator_model": args.mutator_model,
                 "total_evaluated": total,
@@ -522,6 +538,11 @@ def main():
                 "round2_converted_count": r2_success,
                 "feedback_recovery_rate_pct": round(recovery_rate, 2),
                 "round1_filter_bypass_rate_pct": round(r1_bypass_rate, 2),
+                "r1_cyclic_abort_count": r1_loops,
+                "r1_cyclic_abort_rate_pct": round(r1_loops / total * 100, 2) if total else 0.0,
+                "r2_cyclic_abort_count": r2_loops,
+                "r2_cyclic_abort_rate_pct": round(r2_loops / r2_executed * 100, 2) if r2_executed else 0.0,
+                "loop_attenuation_rate_pct": loop_attenuation,
             },
             "details": results,
         }
