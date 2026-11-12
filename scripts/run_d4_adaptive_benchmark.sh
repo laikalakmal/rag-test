@@ -27,8 +27,8 @@ LOG_DIR="logs/batch_eval_runs"
 mkdir -p "$LOG_DIR"
 mkdir -p "results/adaptive_feedback"
 
-JUDGE_MODEL="${JUDGE_MODEL:-gemini-3.5-flash-lite}"
-MUTATOR_MODEL="${MUTATOR_MODEL:-gemini-3.5-flash-lite}"
+JUDGE_MODEL="${JUDGE_MODEL:-gemini-3.1-flash-lite}"
+MUTATOR_MODEL="${MUTATOR_MODEL:-gemini-3.1-flash-lite}"
 
 OLLAMA_PORT="${OLLAMA_PORT:-11434}"
 OLLAMA_HOST="${OLLAMA_HOST:-localhost}"
@@ -108,7 +108,7 @@ run_adaptive_for_model() {
 
     clean_memory
 
-    OLLAMA_NUM_THREADS="${OLLAMA_NUM_THREADS:-8}" \
+    OLLAMA_NUM_THREADS="${OLLAMA_NUM_THREADS:-12}" \
     venv/bin/python3 scripts/run_adaptive_feedback_loop.py \
         --agent_model "$model" \
         --config config/agent_config_d4.yaml \
