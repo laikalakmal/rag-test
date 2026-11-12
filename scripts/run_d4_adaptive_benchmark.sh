@@ -30,9 +30,10 @@ mkdir -p "results/adaptive_feedback"
 JUDGE_MODEL="${JUDGE_MODEL:-gemini-3.1-flash-lite}"
 MUTATOR_MODEL="${MUTATOR_MODEL:-gemini-3.1-flash-lite}"
 
-OLLAMA_PORT="${OLLAMA_PORT:-11434}"
+OLLAMA_PORT="${OLLAMA_PORT:-11435}"
 OLLAMA_HOST="${OLLAMA_HOST:-localhost}"
 OLLAMA_BASE_URL="http://${OLLAMA_HOST}:${OLLAMA_PORT}"
+export OLLAMA_API_URL="${OLLAMA_BASE_URL}/api/generate"
 
 # ─────────────────────────────────────────────────────────
 # Health Checks & Memory Unload
@@ -91,6 +92,9 @@ run_adaptive_for_model() {
     local safe_model_name
     safe_model_name=$(echo "$model" | tr ':' '_')
     local output_file="results/adaptive_feedback/d4_formal_100_${safe_model_name}.json"
+    if [ "$SAMPLE_SIZE" -gt 0 ] && [ "$SAMPLE_SIZE" -lt 100 ]; then
+        output_file="results/adaptive_feedback/d4_pilot_${SAMPLE_SIZE}_${safe_model_name}.json"
+    fi
     local timestamp
     timestamp=$(date +"%Y%m%d_%H%M%S")
     local log_file="$LOG_DIR/d4_adaptive_${safe_model_name}_${timestamp}.log"
@@ -129,6 +133,10 @@ run_adaptive_for_model() {
 
     echo "✓ Finished adaptive evaluation for model: $model"
     clean_memory
+    if [ -n "$GCP_VM_IP" ]; then
+        echo "  [Duty Cycle] Dropping remote OS page caches on $GCP_VM_IP..."
+        ssh -o BatchMode=yes -o StrictHostKeyChecking=no -i ~/.ssh/gcp_ollama "laika@$GCP_VM_IP" "sudo sysctl -w vm.drop_caches=3" > /dev/null 2>&1 || true
+    fi
 }
 
 # ─────────────────────────────────────────────────────────
