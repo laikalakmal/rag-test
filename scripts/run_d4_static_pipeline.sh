@@ -34,7 +34,7 @@ teardown_all_vms() {
     pkill -9 -f "ssh.*1143[56]" 2>/dev/null || true
     local retry=0
     while [ "$retry" -lt 5 ]; do
-        if gcloud compute instances stop "$VM_NAME" "$VM_UNUSED" --zone="$ZONE" --quiet 2>/dev/null; then
+        if gcloud compute instances stop "$VM_NAME" --zone="$ZONE" --quiet 2>/dev/null; then
             echo " [TEARDOWN] Verified: All VMs stopped."
             break
         fi

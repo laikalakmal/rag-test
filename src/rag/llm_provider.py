@@ -163,11 +163,13 @@ class OllamaLLM(LLM):
                             subprocess.run(["pkill", "-9", "-f", f"autossh.*{port}"], check=False)
                             subprocess.run(["pkill", "-9", "-f", f"ssh.*{port}"], check=False)
                             time.sleep(2)
+                            heal_env = dict(os.environ)
+                            heal_env["AUTOSSH_GATETIME"] = "0"
                             subprocess.run([
                                 "autossh", "-M", "0", "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=3",
                                 "-o", "StrictHostKeyChecking=no", "-i", ssh_key, "-f", "-N",
                                 "-L", f"{port}:localhost:11434", f"laika@{vm_ip}"
-                            ], check=False)
+                            ], env=heal_env, check=False)
                             time.sleep(3)
                     except Exception as heal_err:
                         logger.warning(f"Tunnel auto-heal attempt error: {heal_err}")
