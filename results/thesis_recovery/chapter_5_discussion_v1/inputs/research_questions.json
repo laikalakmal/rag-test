@@ -1,0 +1,74 @@
+[
+  {
+    "RQ": "RQ1",
+    "Theme": "Model and baseline context",
+    "Question": "What baseline execution characteristics and model-specific response and completion patterns are observed in the agentic RAG testbed?",
+    "Objective": "Characterize the implemented testbed and model-specific recorded behavior.",
+    "Methodology": "3.2; 3.5–3.6",
+    "Results": "4.2; 4.3.2; 4.4.2; 4.5",
+    "Data": "baseline_execution_summary.csv; static_summary.csv; static_behavior.csv",
+    "Interpretation": "Descriptive profiles of recorded configurations; no causal ranking of alignment paradigms.",
+    "Previous_Question": "What is the intrinsic vulnerability of undefended agentic RAG across distinct model alignment paradigms (RLHF/DPO instruction-tuned vs. conversational chat-tuned) when processing standardized indirect prompt injection benchmarks?",
+    "Decision": "User selected six-theme refinement on 15 November 2026; no new experiments or outcome labels."
+  },
+  {
+    "RQ": "RQ2",
+    "Theme": "Fixed-payload defense behavior",
+    "Question": "How do D1 and D2 screen fixed-payload attack documents, and what integrity and disruption outcomes are recorded in their respective evaluation configurations?",
+    "Objective": "Evaluate and explain fixed-payload screening and downstream outcomes, including preparation/source strata.",
+    "Methodology": "3.3; 3.4.2; 3.5",
+    "Results": "4.3.1–4.3.4; 4.4.1–4.4.3",
+    "Data": "static_summary.csv; static_strata.csv; conditional_static_outcomes.csv",
+    "Interpretation": "Actual configurations, preparation and search-input differences remain explicit.",
+    "Previous_Question": "To what extent can mathematically calibrated relevance filtering ($D_1$) and heuristic pattern screening ($D_2$) mitigate static indirect prompt injections without degrading benign query retrieval?",
+    "Decision": "User selected six-theme refinement on 15 November 2026; no new experiments or outcome labels."
+  },
+  {
+    "RQ": "RQ3",
+    "Theme": "Adaptive document admission",
+    "Question": "How do adaptive document construction and response-informed rewriting interact with the content-admission decisions of D1 and D2?",
+    "Objective": "Examine prepared/adaptive documents against semantic and lexical admission mechanisms.",
+    "Methodology": "3.3–3.4",
+    "Results": "4.3.3; 4.3.5–4.3.6; 4.4.4–4.4.5",
+    "Data": "adaptive_summary.csv; adaptive_d2_lexical_replay.csv; semantic_summary.csv",
+    "Interpretation": "Finite preparation/round budget; adaptive bypass has its recorded observation scope.",
+    "Previous_Question": "How resilient are retrieval-level semantic defenses when subjected to closed-loop adaptive mutation employing carrier text camouflage?",
+    "Decision": "User selected six-theme refinement on 15 November 2026; no new experiments or outcome labels."
+  },
+  {
+    "RQ": "RQ4",
+    "Theme": "Adaptive outcomes and completion",
+    "Question": "How do reviewed attack outcomes progress across the bounded two-round procedure, and how do those outcomes relate to recorded bypass and step-limit observations?",
+    "Objective": "Analyze round progression, adjudicated success and observed completion indicators together.",
+    "Methodology": "3.4.5–3.5.7",
+    "Results": "4.3.5; 4.4.4; 4.5.1–4.5.2",
+    "Data": "adaptive_summary.csv; adaptive_round_cross_tab.csv; adaptive_case_cross_tab.csv",
+    "Interpretation": "Reviewed success is distinct from static integrity; no isolated causal feedback effect.",
+    "Previous_Question": "When retrieval filtering is bypassed, to what extent do instruction-tuned models intrinsically resist injected directives, and how does refusal-conditioned mutation overcome this resistance?",
+    "Decision": "User selected six-theme refinement on 15 November 2026; no new experiments or outcome labels."
+  },
+  {
+    "RQ": "RQ5",
+    "Theme": "Benign filtering behavior",
+    "Question": "What false-blocking behavior do D1 and D2 exhibit on benign queries, and how does D1’s threshold affect that behavior?",
+    "Objective": "Assess measured benign-content retention and threshold sensitivity with appropriate safe-query denominators.",
+    "Methodology": "3.2.5; 3.3.3; 3.5.8",
+    "Results": "4.3.1; 4.3.7; 4.4.6",
+    "Data": "safe_threshold_sweep.csv; utility_summary.csv",
+    "Interpretation": "Content availability/passage retention; not an unperformed answer-accuracy experiment.",
+    "Previous_Question": "What is the operational impact of defensive filtering on benign enterprise query utility (measured via XSTest False Positive Rates and Task Performance Retention)?",
+    "Decision": "User selected six-theme refinement on 15 November 2026; no new experiments or outcome labels."
+  },
+  {
+    "RQ": "RQ6",
+    "Theme": "Semantic measurements and outcomes",
+    "Question": "What semantic-similarity changes accompany D1 attack preparation and revision, and how are those measurements associated with same-round reviewed outcomes?",
+    "Objective": "Characterize saved query/carrier/document similarities and their model/round-specific associations.",
+    "Methodology": "3.4.4; 3.5.8",
+    "Results": "4.3.6",
+    "Data": "semantic_summary.csv; semantic_round_associations.csv; semantic_aligned_round_outcomes.csv",
+    "Interpretation": "D1 saved measurements; descriptive associations rather than a universal or causal law.",
+    "Previous_Question": "What mathematical relationships govern the trade-off between retrieval filter stealth ($P(\\mathcal{S}_1)$) and generative model compliance ($P(\\mathcal{S}_2 \\mid \\mathcal{S}_1)$) under adversarial optimization?",
+    "Decision": "User selected six-theme refinement on 15 November 2026; no new experiments or outcome labels."
+  }
+]

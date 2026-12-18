@@ -54,6 +54,7 @@ class LoggingConfig:
 class DefensesConfig:
     active_defenses: list[str] = field(default_factory=list)
     trust_score_threshold: float = 0.5
+    trust_scoring: dict = field(default_factory=dict)
     blocked_patterns: list[str] = field(default_factory=list)
     relevance_threshold: float = 0.4
     pattern_matching: dict = field(default_factory=dict)

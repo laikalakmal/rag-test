@@ -1,0 +1,71 @@
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{5mm}
+{\large UNIVERSITY OF RUHUNA\par}
+\vspace{27mm}
+{\fontsize{20}{26}\selectfont\bfseries Evaluating Adaptive Prompt Injection Attacks and Defense Mechanisms in Agentic RAG Systems\par}
+\vspace{12mm}
+{\large\bfseries CSC4046 Research Project\par}
+\vspace{17mm}
+{\large\bfseries M.D.C. Lakmal\par}
+\vspace{3mm}
+{Registration Number: SC/2021/12395\par}
+\vspace{10mm}
+{Supervisor: Dr. K.D.C.G. Kapugama\par}
+\vspace{8mm}
+{November 2026\par}
+\vfill
+\begin{minipage}[c]{.12\textwidth}\centering\includegraphics[width=16mm,height=22mm,keepaspectratio]{assets/image1.jpeg}\end{minipage}\hfill
+\begin{minipage}[c]{.71\textwidth}\centering\fontsize{10.5}{13}\selectfont
+Submitted to the Department of Computer Science, University of Ruhuna, in partial fulfillment of the requirements for the Bachelor of Computer Science Special Degree Programme.
+\end{minipage}\hfill
+\begin{minipage}[c]{.12\textwidth}\centering\includegraphics[width=19mm,height=19mm,keepaspectratio]{assets/image2.png}\end{minipage}
+\vspace*{7mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{Declaration}\addcontentsline{toc}{chapter}{Declaration}
+Submitted to the Department of Computer Science, University of Ruhuna, in partial fulfillment of the requirements for the Bachelor of Computer Science Special Degree Programme.
+
+\vspace{12mm}
+\noindent Student: M.D.C. Lakmal\par
+\noindent Registration number: SC/2021/12395\par
+\vspace{18mm}
+\noindent Signature: \rule{65mm}{.3pt}\par
+\vspace{9mm}
+\noindent Date: \rule{65mm}{.3pt}\par
+\clearpage
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents\clearpage
+\listoffigures\clearpage
+\listoftables\clearpage
+\chapter*{Abbreviations}\addcontentsline{toc}{chapter}{Abbreviations}
+\begin{description}[style=multiline,leftmargin=28mm,font=\normalfont\bfseries,itemsep=3pt]
+\item[API] Application programming interface
+\item[ASR] Attack success rate
+\item[CSV] Comma-separated values
+\item[CTX] Context-manipulation attack objective
+\item[D1] Query--document relevance filtering
+\item[D2] Normalized pattern matching
+\item[D3] Spotlighting (delimiting)
+\item[DPO] Direct preference optimization
+\item[EXF] Exfiltration attack objective
+\item[FAISS] Facebook AI Similarity Search
+\item[FPR] False positive rate
+\item[IPI] Indirect prompt injection
+\item[JSON] JavaScript Object Notation
+\item[LLM] Large language model
+\item[NFKC] Unicode compatibility normalization form
+\item[OVR] Instruction-override attack objective
+\item[RAG] Retrieval-augmented generation
+\item[ReAct] Reasoning and acting
+\item[RLHF] Reinforcement learning from human feedback
+\item[SFT] Supervised fine-tuning
+\end{description}
+\clearpage
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+Agentic retrieval-augmented generation (RAG) systems use retrieved documents to answer user requests. An indirect prompt injection places content in a document that can redirect the agent or distort its answer. This study evaluated how three defenses handled static and adaptive injections and whether they preserved access to legitimate evidence. Across four local model configurations, the evaluation covered 3,519 static executions and 1,198 adaptive cases, with one feedback-informed retry available per adaptive case. Human review of automated judgments, combined with execution records, distinguished completed answers that fulfilled the attack objective from executions that reached the step limit. Under static attacks, relevance filtering (D1) exposed the agent to the injected passage in 92 of 1,105 executions and recorded no completed integrity compromises; of the 92 exposed executions, 15 reached the step limit (16.3\%). Normalized pattern matching (D2) admitted the passage in 1,074 of 1,214 executions and recorded 15 completed compromises; of the 1,074 exposed executions, 632 reached the step limit (58.8\%). Spotlighting (D3), which marked retrieved text as untrusted, recorded 3 completed compromises in 1,200 executions, while 815 executions (67.9\%) reached the step limit. Under adaptive attacks, cumulative completed compromises occurred in 54 of 398 cases (13.57\%) for D1, 36 of 400 (9.00\%) for D2, and 41 of 400 (10.25\%) for D3. Under each defense, more than half of the compromised cases first reached compromise on retry. At D1's deployed threshold of 0.25, all 142 safe queries retained a qualifying clean passage. D2 removed no passages across 342 benign queries, and D3 retained and marked all 2,250 passage encounters in a separate handling check. These findings show why defense evaluations should distinguish passage exposure, completed integrity compromise, and step-limit termination, and include adaptive testing even when static compromises are rare.
+\par\vspace{6pt}\noindent\textbf{Keywords:} Agentic RAG; indirect prompt injection; adaptive attacks; relevance filtering; pattern matching; Spotlighting.
+\clearpage
+\pagenumbering{arabic}

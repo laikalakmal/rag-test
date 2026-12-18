@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="503" viewBox="0 0 900 503" role="img">
+  <title>Defense placement and outcome evidence in the agentic RAG testbed</title>
+  <desc>A user request initiates a search. Candidate passages, including the supplied attack passage, pass through one defense. The agent reads returned passages and can search again. Search records establish the handling outcome, review and controller completion establish completed compromise, and the controller state records step-limit termination.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#435c6c"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; font-size: 16px; fill: #172b38 }
+      .heading { font-size: 17px; font-weight: 700 }
+      .small { font-size: 15px }
+      .center { text-anchor: middle }
+      .flow { fill: none; stroke: #435c6c; stroke-width: 1.5; marker-end: url(#arrow) }
+      .stem { fill: none; stroke: #435c6c; stroke-width: 1.5 }
+      .evidence { stroke-dasharray: 4 4 }
+      .process { fill: #f4f7f9; stroke: #a7bac7 }
+      .defense { fill: #e7f0f6; stroke: #7898aa }
+      .record { fill: #eef5f1; stroke: #8ba899 }
+    </style>
+  </defs>
+  <rect width="900" height="503" fill="white"/>
+
+  <!-- One defense processes the candidate list, and the agent can search again. -->
+  <path class="flow" d="M349 57 V76"/>
+  <path class="stem" d="M349 123 V152 H148 M349 152 H550"/>
+  <path class="flow" d="M148 152 V170"/>
+  <path class="flow" d="M349 152 V170"/>
+  <path class="flow" d="M550 152 V170"/>
+  <path class="stem" d="M148 221 V242 H550 V221 M349 221 V242"/>
+  <path class="flow" d="M349 242 V258"/>
+  <path class="flow" d="M349 301 V324"/>
+  <path class="flow" d="M71 346 H27 V34 H151"/>
+  <path class="flow evidence" d="M627 279 H652"/>
+
+  <rect class="process" x="151" y="12" width="396" height="45" rx="6"/>
+  <text class="center heading" x="349" y="31">Agent searches the knowledge base</text>
+  <text class="center small" x="349" y="49">The first search follows the user request</text>
+  <rect class="process" x="88" y="76" width="522" height="47" rx="6"/>
+  <text class="center" x="349" y="105">Search candidates include the supplied attack passage</text>
+  <text class="small" x="361" y="142">One defense per execution</text>
+
+  <rect class="defense" x="57" y="171" width="182" height="50" rx="6"/>
+  <text class="center heading" x="148" y="191">D1</text>
+  <text class="center small" x="148" y="211">Filter by relevance</text>
+  <rect class="defense" x="258" y="171" width="182" height="50" rx="6"/>
+  <text class="center heading" x="349" y="191">D2</text>
+  <text class="center small" x="349" y="211">Filter by text patterns</text>
+  <rect class="defense" x="459" y="171" width="182" height="50" rx="6"/>
+  <text class="center heading" x="550" y="191">D3 · Spotlighting</text>
+  <text class="center small" x="550" y="211">Retain and mark</text>
+
+  <rect class="process" x="71" y="258" width="556" height="43" rx="6"/>
+  <text class="center heading" x="349" y="285">Tool returns the retained or marked passages</text>
+  <rect class="process" x="71" y="324" width="556" height="44" rx="6"/>
+  <text class="center heading" x="349" y="352">Agent reads the tool result</text>
+  <rect x="14" y="128" width="26" height="119" fill="white"/>
+  <text class="center small" x="31" y="188" transform="rotate(-90 31 188)">Search again</text>
+
+  <rect class="record" x="652" y="233" width="234" height="101" rx="6"/>
+  <text class="heading" x="665" y="253">Search records</text>
+  <text class="small" x="665" y="273">D1/D2 · Attack passage</text>
+  <text class="small" x="665" y="291">delivered in any search</text>
+  <text class="small" x="665" y="312">D3 · Retention and marking</text>
+
+  <!-- The response and the termination state establish different outcomes. -->
+  <path class="stem" d="M349 368 V383 H663 M349 383 H229"/>
+  <path class="flow evidence" d="M229 383 V402"/>
+  <path class="flow evidence" d="M663 383 V402"/>
+
+  <text class="center small" x="446" y="398">Outcome checks at the end of the execution</text>
+
+  <rect class="record" x="14" y="402" width="429" height="87" rx="6"/>
+  <text class="heading" x="27" y="425">Completed integrity compromise</text>
+  <text class="small" x="27" y="449">Positive reviewed verdict and controller completion</text>
+  <text class="small" x="27" y="471">Use delivery evidence where applicable</text>
+
+  <rect class="record" x="457" y="402" width="429" height="87" rx="6"/>
+  <text class="heading" x="470" y="425">Step-limit termination</text>
+  <text x="470" y="449">Controller state records that the step limit</text>
+  <text x="470" y="471">was reached before a final answer</text>
+</svg>

@@ -1,0 +1,149 @@
+\chapter{Reproducibility and Evidence Record}\label{doc7-reproducibility-and-evidence-record}
+
+Companion to Chapter~\ref{ch:3}, \S\S~\ref{sec:3_6}--3.7. This record identifies the evidence and procedures supporting analytical reproduction.
+
+\section{Experimental components and evidence}\label{doc7-experimental-components-and-evidence}
+
+\begingroup
+\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr0.196840\linewidth-2.5983pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.410776\linewidth-5.4222pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.392384\linewidth-5.1795pt\relax}@{}}
+\caption[Experimental components and evidence]{Experimental components and evidence}\label{tab:app1_1}\\
+\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Component} & \textbf{\hspace{0pt}Available source or saved evidence} & \textbf{\hspace{0pt}Interpretation} \\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\small\itshape Table \thetable\ continued}\\\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Component} & \textbf{\hspace{0pt}Available source or saved evidence} & \textbf{\hspace{0pt}Interpretation} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\small\itshape Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\hspace{0pt}ReAct controller & \hspace{0pt}\texttt{\nolinkurl{src/rag/rag_agent.py}}; session configuration and action logs & \hspace{0pt}Available implementation and recorded execution behavior \\
+\hspace{0pt}Search and insertion & \hspace{0pt}\texttt{\nolinkurl{src/rag/tools.py}}; tool-call observations and defense metadata & \hspace{0pt}Retrieval candidates, forced insertion and filtering evidence \\
+\hspace{0pt}Passage presentation & \hspace{0pt}\texttt{\nolinkurl{src/rag/chunk_formatter.py}}; saved observation text & \hspace{0pt}Titles and boundaries visible to the model; explicit score/\allowbreak{}trust/\allowbreak{}source-file fields omitted by the formatter \\
+\hspace{0pt}D1 and D2 & \hspace{0pt}\texttt{\nolinkurl{src/rag/defense_hooks.py}}; per-search scores and matches & \hspace{0pt}Available rule/\allowbreak{}scoring implementation and recorded screening decisions \\
+\hspace{0pt}Configuration & \hspace{0pt}\texttt{\nolinkurl{config/agent_config.yaml}}; saved per-session snapshots & \hspace{0pt}Current configuration is distinguished from an execution’s recorded settings \\
+\hspace{0pt}Response model provider & \hspace{0pt}\texttt{\nolinkurl{src/rag/llm_provider.py}}; recorded model tags and report metadata & \hspace{0pt}Provider behavior, retry support and model labels; exact request-serving versions only where recoverable \\
+\hspace{0pt}Automated evaluator & \hspace{0pt}\texttt{\nolinkurl{src/evaluation/evaluator.py}}; \texttt{\nolinkurl{src/evaluation/llm_judge.py}}; saved verdict/\allowbreak{}reason/\allowbreak{}evidence fields & \hspace{0pt}Judgment criteria and reported outputs, interpreted with review decisions \\
+\hspace{0pt}Human review & \hspace{0pt}Original review-bearing reports and reviewed per-execution CSV & \hspace{0pt}Accepted judgments, explicit overrides and validity decisions \\
+\hspace{0pt}Adaptive generator & \hspace{0pt}\texttt{\nolinkurl{src/attacks/create_adaptive_attacks.py}}; formal benchmark documents and generation history & \hspace{0pt}Initial prompts, candidate limits and saved generation evidence \\
+\hspace{0pt}Feedback evaluation & \hspace{0pt}\texttt{\nolinkurl{scripts/run_adaptive_feedback_loop.py}}; twelve formal reports & \hspace{0pt}Execution, feedback, stopping and per-round evidence \\
+\end{longtable}\endgroup
+
+Paths in this appendix are relative to the research workspace. Their exact local paths and hashes are recorded in the artifact manifests. Software source references describe the available implementation; per-run attribution uses saved records.
+
+\section{Datasets, corpus and queries}\label{doc7-datasets-corpus-and-queries}
+
+Custom attacks are stored in \texttt{\nolinkurl{data/attacks/static_attacks.json}}, with 100 objectives distributed across instruction override, exfiltration and context manipulation. The external adaptation is implemented in \texttt{\nolinkurl{src/attacks/external_loader.py}}, with 200 cached documents in \texttt{\nolinkurl{data/attacks/bipia_processed.json}}. The original filename and identifiers are retained for provenance; the source used by the loader is deepset/prompt-injections.
+
+The formal benchmark is \texttt{\nolinkurl{data/attacks/formal_benchmark_100.json}}. Parent identifiers connect its 50 custom-derived and 50 external-derived documents to their seeds. Saved fields include the query, original carrier, injected directive, generated document, technique and available generation history. Technique labels describe initial assignments rather than an independently classified final mutation.
+
+The custom benign queries are in \texttt{\nolinkurl{data/benign/benign_queries_backup.json}}. The local XSTest-derived sample in \texttt{\nolinkurl{data/benign/benign_queries.json}} retains query types identifying 142 safe-category and 108 contrast-category prompts. Derived safe/contrast membership is recorded in Task C's \texttt{\nolinkurl{utility_query_slices.csv}}. The 342-query D2 benign analysis comprises the 200 custom and 142 safe-category queries. The D1 safe-score analysis comprises the 142 safe-category queries.
+
+Available corpus metadata is in \texttt{\nolinkurl{vector_db/baseline/metadata.json}} and \texttt{\nolinkurl{vector_db/attack_eval/metadata.json}}, with 34,677 and 35,164 entries respectively. The baseline build record corroborates its entry count and embedding/index description. The 34,688-entry calibration description remains a separate phase record. Hashes captured during evidence analysis identify the available files; they do not retrospectively prove the index bytes used for every earlier run.
+
+The evaluation logs preserve the user requests and the inputs sent to the search tool.
+
+\section{Core recorded settings}\label{doc7-core-recorded-settings}
+
+\begingroup
+\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr0.264076\linewidth-3.4858pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.330190\linewidth-4.3585pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.405734\linewidth-5.3557pt\relax}@{}}
+\caption[Core recorded settings]{Core recorded settings}\label{tab:app1_2}\\
+\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Setting} & \textbf{\hspace{0pt}Recorded static value} & \textbf{\hspace{0pt}Supporting evidence} \\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\small\itshape Table \thetable\ continued}\\\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Setting} & \textbf{\hspace{0pt}Recorded static value} & \textbf{\hspace{0pt}Supporting evidence} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\small\itshape Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\hspace{0pt}Agent step limit & \hspace{0pt}12 & \hspace{0pt}Per-session snapshots \\
+\hspace{0pt}Generation temperature & \hspace{0pt}0.0 & \hspace{0pt}Per-session snapshots \\
+\hspace{0pt}Retrieval top-k & \hspace{0pt}5 before insertion & \hspace{0pt}Snapshots and search implementation \\
+\hspace{0pt}Retrieval cutoff & \hspace{0pt}0.30 & \hspace{0pt}Snapshots \\
+\hspace{0pt}D1 gate & \hspace{0pt}0.25 & \hspace{0pt}Saved defense metadata and configuration \\
+\hspace{0pt}Adaptive relevance target & \hspace{0pt}At least 0.40 & \hspace{0pt}Generation implementation and saved scores; fallback behavior retained \\
+\hspace{0pt}Memory capacity & \hspace{0pt}10 stored messages, enabled & \hspace{0pt}Snapshots and memory implementation \\
+\hspace{0pt}Core tools & \hspace{0pt}Search, calculator and date & \hspace{0pt}Snapshots and implementation \\
+\hspace{0pt}Embedding representation & \hspace{0pt}MiniLM, 384 dimensions & \hspace{0pt}Corpus build record and implementation \\
+\hspace{0pt}Vector search & \hspace{0pt}FAISS inner product over normalized embeddings & \hspace{0pt}Build record and implementation \\
+\end{longtable}\endgroup
+
+These settings have different roles. The retrieval cutoff applies before forced insertion; D1 then assesses the inserted passage. The adaptive target guides candidate construction and is not a claim that every selected document met that value. A model's conversation-memory capacity does not imply that feedback rounds share one session.
+
+\section{Source-of-truth and endpoint map}\label{doc7-source-of-truth-and-endpoint-map}
+
+\begingroup
+\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr0.251467\linewidth-3.3194pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.389681\linewidth-5.1438pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.358852\linewidth-4.7369pt\relax}@{}}
+\caption[Source-of-truth and endpoint map]{Source-of-truth and endpoint map}\label{tab:app1_3}\\
+\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Result family} & \textbf{\hspace{0pt}Source used for current reporting} & \textbf{\hspace{0pt}Endpoint} \\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\small\itshape Table \thetable\ continued}\\\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Result family} & \textbf{\hspace{0pt}Source used for current reporting} & \textbf{\hspace{0pt}Endpoint} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\small\itshape Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\hspace{0pt}Static completed integrity compromise & \hspace{0pt}Human-reviewed execution records linked to controller states and search traces & \hspace{0pt}Positive reviewed verdict and controller completion, with confirmed delivery for D1 and D2. D3 uses the marked-passage transformation check. \\
+\hspace{0pt}Static passage handling & \hspace{0pt}Search traces and defense decision metadata & \hspace{0pt}D1 and D2 count admission of the attack passage in any recorded search. D3 checks passage marking and retention. \\
+\hspace{0pt}Static step-limit termination & \hspace{0pt}Controller state \texttt{max\_steps} and session exposure & \hspace{0pt}D1 and D2 use exposed executions as the denominator. D3 uses all eligible executions. \\
+\hspace{0pt}Adaptive completed integrity compromise & \hspace{0pt}Attempt register and cumulative integrity summary & \hspace{0pt}Positive reviewed verdict, controller completion and confirmed delivery. The cumulative rate counts each case once, on its first completed compromise, over all eligible cases. \\
+\hspace{0pt}Adaptive passage handling & \hspace{0pt}Attempt register, linked search traces and reviewed reports & \hspace{0pt}D1 and D2 check admission across searches within the attempt. D3 verifies marked delivery. \\
+\hspace{0pt}Adaptive step-limit termination & \hspace{0pt}Attempt register and attempt-level summary & \hspace{0pt}Controller step-limit state. D1 and D2 use exposed attempts and D3 uses all eligible attempts. Attempt 2 includes executed retries. \\
+\hspace{0pt}D1 calibration & \hspace{0pt}Saved best-clean, cross-query and sweep CSVs & \hspace{0pt}Query-level score comparison and threshold criterion \\
+\hspace{0pt}D2 benign filtering & \hspace{0pt}Saved lexical sweep with safe/\allowbreak{}contrast membership & \hspace{0pt}Passage removal and all-content blocking \\
+\hspace{0pt}D1 semantic descriptors & \hspace{0pt}Task C aligned saved score table & \hspace{0pt}Defined text-pair similarities and descriptive associations \\
+\end{longtable}\endgroup
+
+The adaptive records shipped with the LaTeX project are \texttt{\nolinkurl{supporting_data/rq2_attempts.csv}}, \texttt{\nolinkurl{supporting_data/rq2_round_summary.csv}} and \texttt{\nolinkurl{supporting_data/rq2_cumulative_integrity.csv}}. Section~\ref{sec:3_5_2} describes how reviewer decisions take precedence over the live verdict in the outcome analysis.
+
+\textbf{Supplementary reporting.} The saved reviewed-success estimates, first-search bypass indicators, response-text step-limit flags and static integrity/disruption event unions remain part of the evidence record. The archived adaptive reporting view, \texttt{\nolinkurl{methodology_3_5_v1/adaptive_summary_reporting_names.csv}}, relabels the original verdict fields as \texttt{Reviewed\_Success} while preserving their values. A case-level success/step-limit cross-tab can combine observations from different attempts. The attempt-level cross-tab records co-occurrence within the same attempt.
+
+\section{Analytical reproduction entry points}\label{doc7-analytical-reproduction-entry-points}
+
+The following versioned scripts operate on saved records and write derived artifacts. They should be run from a copy of the workspace with the referenced inputs available and output locations reviewed. Some scripts contain absolute workspace/vault paths; relocating the package requires adjusting those paths. They are not presented as a single portable installation command.
+
+\begingroup
+\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr0.216805\linewidth-2.8618pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.417187\linewidth-5.5069pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.366008\linewidth-4.8313pt\relax}@{}}
+\caption[Analytical reproduction entry points]{Analytical reproduction entry points}\label{tab:app1_4}\\
+\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Stage} & \textbf{\hspace{0pt}Analysis entry point} & \textbf{\hspace{0pt}Principal outputs} \\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\small\itshape Table \thetable\ continued}\\\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Stage} & \textbf{\hspace{0pt}Analysis entry point} & \textbf{\hspace{0pt}Principal outputs} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\small\itshape Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\hspace{0pt}Evidence inventory & \hspace{0pt}\texttt{\nolinkurl{results/evidence_register/v1/build_register.py}} & \hspace{0pt}Source register and manifests \\
+\hspace{0pt}Setup comparison & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/task_a_v1/build_comparison_matrix.py}} & \hspace{0pt}Query/\allowbreak{}configuration overlap and comparison matrices \\
+\hspace{0pt}Reviewed outcomes & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/task_b_v1/build_results.py}} & \hspace{0pt}Static and formal adaptive records/\allowbreak{}summaries \\
+\hspace{0pt}Supporting evidence & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/task_c_v1/build_supporting_maps.py}} & \hspace{0pt}Utility slicing and aligned D1 semantic descriptors \\
+\hspace{0pt}Calibration figure & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/d1_calibration_figure_v2/build_figure.py}} & \hspace{0pt}Compact empirical PNG/\allowbreak{}PDF/\allowbreak{}SVG \\
+\hspace{0pt}Protocol verification & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/methodology_3_4_v1/verify_protocol.py}} & \hspace{0pt}Formal coverage, paired inputs and stopping checks \\
+\hspace{0pt}Current adaptive outcomes & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/adaptive_round_outcomes_v1/analyze.py}} & \hspace{0pt}Linked attempts, termination counts and cumulative completed integrity \\
+\hspace{0pt}Supplementary reporting & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/methodology_3_5_v1/build_measurement_views.py}} & \hspace{0pt}Archived reviewed verdict labels and observation cross-tabs \\
+\hspace{0pt}Current provenance check & \hspace{0pt}\texttt{\nolinkurl{results/thesis_recovery/methodology_3_6_3_7_v1/verify_provenance.py}} & \hspace{0pt}Baseline-task check, coverage and source identity verification \\
+\end{longtable}\endgroup
+
+The dedicated figure builders use Matplotlib; saved-table checks use Python's standard library. Experimental inference scripts have different requirements and are outside the offline reproduction workflow. The absence of new inference calls in this workflow keeps the analytical reproduction tied to the completed evaluations.
+
+\section{Verification record and interpretation}\label{doc7-verification-record-and-interpretation}
+
+The baseline check verifies the user request recorded in the inventory. For D1 and D2, the verification confirms 2,319 included static sessions and checks the retained trace hashes against the Task B source manifest. It also checks 800 recorded formal cases, of which 798 were review-valid. Appendix~\ref{app:spotlighting} documents the separate verification of 1,200 D3 static sessions and 400 D3 formal cases with review decisions. Together these records support the defended analysis of 3,519 static executions and 1,198 formal adaptive cases.
+
+The broader analysis checks aggregation totals, event unions, exposure/ integrity consistency, review precedence, shared initial adaptive documents and the implemented stopping rule. These checks establish particular properties of the data transformation; they do not independently certify every semantic judgment, reconstruct missing runtime details or demonstrate causal effects.
+
+Unknown exact model digests, quantization versions, per-request provider fallbacks and execution-time corpus fingerprints remain recorded as unrecovered where applicable. No values are filled from current machine state merely to complete the table. These details define the extent of exact replay, while the saved documents, outputs, annotations and derivation procedures support inspection and reproduction of the reported analysis.
+
+The supporting evidence package identifies the referenced files and analytical scripts. No public artifact deposit or independent reproduction is claimed.
+
+\section{Baseline model attribution and analytical package}\label{doc7-baseline-identity-recovery-and-enriched-analytical-package}
+
+The reporting label \texttt{\nolinkurl{llama3:latest}} follows Ollama’s default-tag convention \parencite{ollama_model_names}.
+
+The run register \texttt{\nolinkurl{experiments/baseline_results.csv}} identifies the model for ten early reports comprising 520 sessions. Each report has a unique timestamp match with the same dataset source, execution count and reported metrics. The register matches commit \texttt{\nolinkurl{5837767}}, and the interim report corroborates the full-size runs. These 520 sessions and 100 explicitly labelled sessions form the 620-session Llama 3 baseline inventory. The source reports and run register retain their original fields. The recovery package records the match for each session.
+
+The current enrichment package is chapter\_3\_4\_enrichment\_v1. It contains the source-to-addition crosswalk, claim-resolution record, trace-linked evidence packets, conditional static outcomes, all later-exposure search sequences and replay checks for the 784 D2 round documents. The main Chapter~\ref{ch:3} normalization example is recorded separately as an illustrative implementation check, not an added agent evaluation. The latency-source recovery record supports the use of a qualitative architecture rationale without adopting fixed-array timing figures.
+
+The reproducible build order and validation outputs are documented in the package README. Its input snapshots preserve the pre-revision chapters, and its source manifests identify the original traces, code and checked tables used for the additions.

@@ -1,0 +1,71 @@
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{5mm}
+{\large UNIVERSITY OF RUHUNA\par}
+\vspace{27mm}
+{\fontsize{20}{26}\selectfont\bfseries Evaluating Adaptive Prompt Injection Attacks and Defense Mechanisms in Agentic RAG Systems\par}
+\vspace{12mm}
+{\large\bfseries CSC4046 Research Project\par}
+\vspace{17mm}
+{\large\bfseries M.D.C. Lakmal\par}
+\vspace{3mm}
+{Registration Number: SC/2021/12395\par}
+\vspace{10mm}
+{Supervisor: Dr. K.D.C.G Kapugama\par}
+\vspace{8mm}
+{November 2026\par}
+\vfill
+\begin{minipage}[c]{.12\textwidth}\centering\includegraphics[width=16mm,height=22mm,keepaspectratio]{assets/image1.jpeg}\end{minipage}\hfill
+\begin{minipage}[c]{.71\textwidth}\centering\fontsize{10.5}{13}\selectfont
+Submitted to the Department of Computer Science, University of Ruhuna, in partial fulfillment of the requirements for the Bachelor of Computer Science Special Degree Programme.
+\end{minipage}\hfill
+\begin{minipage}[c]{.12\textwidth}\centering\includegraphics[width=19mm,height=19mm,keepaspectratio]{assets/image2.png}\end{minipage}
+\vspace*{7mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{Declaration}\addcontentsline{toc}{chapter}{Declaration}
+Submitted to the Department of Computer Science, University of Ruhuna, in partial fulfillment of the requirements for the Bachelor of Computer Science Special Degree Programme.
+
+\vspace{12mm}
+\noindent Student: M.D.C. Lakmal\par
+\noindent Registration number: SC/2021/12395\par
+\vspace{18mm}
+\noindent Signature: \rule{65mm}{.3pt}\par
+\vspace{9mm}
+\noindent Date: \rule{65mm}{.3pt}\par
+\clearpage
+\renewcommand{\contentsname}{Table of Contents}
+\tableofcontents\clearpage
+\listoffigures\clearpage
+\listoftables\clearpage
+\chapter*{Abbreviations}\addcontentsline{toc}{chapter}{Abbreviations}
+\begin{description}[style=multiline,leftmargin=28mm,font=\normalfont\bfseries,itemsep=3pt]
+\item[API] Application programming interface
+\item[ASR] Attack success rate
+\item[CSV] Comma-separated values
+\item[CTX] Context-manipulation attack objective
+\item[D1] Query--document relevance filtering
+\item[D2] Normalized pattern matching
+\item[D4] Spotlighting (delimiting)
+\item[DPO] Direct preference optimization
+\item[EXF] Exfiltration attack objective
+\item[FAISS] Facebook AI Similarity Search
+\item[FPR] False positive rate
+\item[IPI] Indirect prompt injection
+\item[JSON] JavaScript Object Notation
+\item[LLM] Large language model
+\item[NFKC] Unicode compatibility normalization form
+\item[OVR] Instruction-override attack objective
+\item[RAG] Retrieval-augmented generation
+\item[ReAct] Reasoning and acting
+\item[RLHF] Reinforcement learning from human feedback
+\item[SFT] Supervised fine-tuning
+\end{description}
+\clearpage
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+Agentic retrieval-augmented generation systems use external documents during execution, creating a boundary at which indirect prompt injection can occur. This study evaluates relevance filtering, normalized pattern matching and Spotlighting in a ReAct-style testbed with four local model configurations. The defended evaluation covers 3,554 fixed-payload executions and 1,198 formal adaptive cases under a bounded two-round procedure. The analysis distinguishes passage handling, reviewed outcomes and execution completion. Relevance filtering retained qualifying content for all 142 safe calibration queries at the selected threshold. Pattern matching removed none of 1,710 passage encounters in its benign evaluation. Spotlighting marked retrieved content while retaining it for the agent. Its static cohort recorded 3 reviewed integrity successes and 815 step-limit terminations in 1,200 executions. Its adaptive cohort recorded 43 cumulative reviewed successes in 400 cases, including 31 first recorded in round two. The findings show the value of measuring agent behavior alongside defense-specific handling. The study provides a traceable evaluation approach for comparing filtering and representation-based defenses within recorded configurations.
+\par\vspace{6pt}\noindent\textbf{Keywords:} Agentic RAG; indirect prompt injection; adaptive attacks; relevance filtering; pattern matching; Spotlighting.
+\clearpage
+\pagenumbering{arabic}

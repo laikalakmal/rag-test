@@ -1,0 +1,1 @@
+Compile Prompt_Injection_Ontology_Report_With_Validation.tex with XeLaTeX twice. Keep the eight PNG files in the same directory. Ontology_Validation_Evidence.md contains the 31 query results for ont_v1_populated.rdf.

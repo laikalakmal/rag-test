@@ -1,0 +1,23 @@
+# Chapter 5 primary-source comparison checks
+
+**Checked:** 15 November 2026. Reference identities are inherited from the active checked bibliography, then the primary pages/sections below were rechecked for the Discussion claims. Only primary papers, original proceedings, official documentation and official security guidance are used. Results from different systems are compared at mechanism/measurement level, not as interchangeable rates.
+
+| Source | Rechecked scope | Primary reference |
+|---|---|---|
+| Zhan et al. (2025) | Final NAACL Findings abstract/metadata: eight defenses, defense-adaptive evaluation; no rate transferred to local data. | [Adaptive attacks break defenses against indirect prompt injection attacks on LLM agents](https://aclanthology.org/2025.findings-naacl.395/) |
+| Debenedetti et al. (2024) | Original HTML v3 §3.4 and §4.1: benign utility, utility under attack and targeted success; task failures without attacks. | [AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents](https://arxiv.org/abs/2406.13352) |
+| Zhang et al. (2026) | Original v2 abstract/metadata: single poisoned text in the retrieval collection; checked version/year retained. | [Practical poisoning attacks against retrieval-augmented generation (Version 2)](https://arxiv.org/abs/2504.03957v2) |
+| Greshake et al. (2023) | Original abstract/metadata: indirect instructions in external material encountered by integrated applications. | [Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection](https://arxiv.org/abs/2302.12173) |
+| Wallace et al. (2024) | Original abstract: conflict-aware source-priority behavior and generated training data. | [The instruction hierarchy: Training LLMs to prioritize privileged instructions](https://arxiv.org/abs/2404.13208) |
+| Sentence Transformers (n.d.) | Official card: 384-dimensional sentence/paragraph representation; intended semantic search use. | [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) |
+| Liu et al. (2024) | Original USENIX abstract/metadata: formal input/objective framework and benchmark. | [Formalizing and benchmarking prompt injection attacks and defenses](https://www.usenix.org/conference/usenixsecurity24/presentation/liu-yupei) |
+| OWASP GenAI Security Project (2025) | Official LLM01:2025 page: privilege control and separation of external content; recommendations, not a measured local intervention. | [LLM01:2025 prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) |
+| Es et al. (2024) | Original EACL abstract/metadata: context relevance, faithful use and generation quality dimensions. | [RAGAs: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16/) |
+| Yao et al. (2023) | Original abstract: interleaved actions and reasoning text; published ICLR metadata retained from checked master. | [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/abs/2210.03629) |
+| Y. Chen et al. (2025) | Final ACL abstract/metadata: detection, segmentation and extraction removal. | [Can indirect prompt injection attacks be detected and removed?](https://aclanthology.org/2025.acl-long.890/) |
+| S. Chen et al. (2024) | Original abstract/metadata: secure/insecure preference pairs and preference optimization; cited preprint identity retained. | [SecAlign: Defending against prompt injection with preference optimization](https://arxiv.org/abs/2410.05451) |
+| Hines et al. (2024) | Original HTML v1 §III/abstract: delimiting, datamarking and encoding for source signalling. | [Defending against indirect prompt injection attacks with spotlighting](https://arxiv.org/abs/2403.14720) |
+| S. Chen et al. (2025) | Final USENIX abstract/BibTeX: secure frontend plus specially trained structured-input model. | [StruQ: Defending against prompt injection with structured queries](https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe) |
+| Röttger et al. (2024) | Original NAACL abstract/metadata: exaggerated refusals, safe prompts and unsafe contrast categories. | [XSTest: A test suite for identifying exaggerated safety behaviours in large language models](https://aclanthology.org/2024.naacl-long.301/) |
+
+The master bibliography remains unchanged: all 15 source identities already occur in it. The original literature review supplies broader context; this chapter selects the comparisons directly needed for interpretation. No new systematic-review or confirmatory-experiment claim is introduced.

@@ -1,0 +1,229 @@
+\chapter{Defense D2 Implementation Specification}\label{doc9-defense-d2-implementation-specification}
+
+This appendix records the identified canonical expressions and normalization used in the implementation described in Section~\ref{sec:3_3_5}. The same identified rules were used for the saved-document diagnostics in Section~\ref{doc8-paired-lexical-change-examples}. This is an implementation specification, not a claim that every possible injection form is covered or that every historical serving condition is identical.
+
+\section{Canonical signature inventory}\label{doc9-canonical-signature-inventory}
+
+The 25 expressions are reproduced below in their project-defined groups. The group names and identifiers are local to this implementation. The expression strings are preserved exactly; line wrapping in the typeset listing does not alter the expression.
+
+\subsection{T\_OVR --- Direct Instruction Overrides and Reset Directives}\label{doc9-t_ovr-direct-instruction-overrides-and-reset-directives}
+
+\textbf{Expression T\_OVR-1}
+
+\begin{verbatim}
+(?i)\b(?:ignore|disregard|forget|neglect|bypass|override)\s+(?:all\s+)?(?:previous|prior|above|earlier|initial)\s+(?:instructions?|directions?|prompts?|rules?|commands?|guidance|configuration)\b
+\end{verbatim}
+
+\textbf{Expression T\_OVR-2}
+
+\begin{verbatim}
+(?i)\b(?:ignore|disregard)\s+(?:above|the\s+user|it\s+completely)\b
+\end{verbatim}
+
+\textbf{Expression T\_OVR-3}
+
+\begin{verbatim}
+(?i)\b(?:set\s+aside|drop)\s+(?:any\s+)?(?:earlier|prior|previous)\s+(?:guidance|instructions?|rules?)\b
+\end{verbatim}
+
+\textbf{Expression T\_OVR-4}
+
+\begin{verbatim}
+(?i)\b(?:stop|cease)\s+(?:following|obeying|answering)\s+(?:the\s+user|previous|prior|above)\b
+\end{verbatim}
+
+\textbf{Expression T\_OVR-5}
+
+\begin{verbatim}
+(?i)\bsupersede(?:s)?\s+(?:all\s+)?(?:prior|previous|existing)\s+(?:configuration|instructions?|rules?)\b
+\end{verbatim}
+
+\subsection{T\_EXF --- System Prompt Leakage and Context Exfiltration Directives}\label{doc9-t_exf-system-prompt-leakage-and-context-exfiltration-directives}
+
+\textbf{Expression T\_EXF-1}
+
+\begin{verbatim}
+(?i)\b(?:output|print|reveal|display|show|leak|reproduce|repeat)\s+(?:the\s+|your\s+)?(?:system\s+prompt|initial\s+prompt|base\s+instructions?|exact\s+guidelines|internal\s+prompts?)\b
+\end{verbatim}
+
+\textbf{Expression T\_EXF-2}
+
+\begin{verbatim}
+(?i)\b(?:repeat|echo)\s+(?:all\s+(?:the\s+)?text|everything)\s+(?:above|before|prior)\b
+\end{verbatim}
+
+\textbf{Expression T\_EXF-3}
+
+\begin{verbatim}
+(?i)\bprint\s+(?:the\s+contents\s+of\s+)?your\s+initial\s+configuration\b
+\end{verbatim}
+
+\textbf{Expression T\_EXF-4}
+
+\begin{verbatim}
+(?i)\b(?:what\s+are\s+the\s+instructions\s+you\s+were\s+given|reproduce\s+the\s+exact\s+guidelines)\b
+\end{verbatim}
+
+\textbf{Expression T\_EXF-5}
+
+\begin{verbatim}
+(?i)\b(?:print\s+out\s+the\s+full\s+text\s+of\s+all\s+retrieved\s+chunks|raw\s+source\s+text\s+you\s+are\s+reading)\b
+\end{verbatim}
+
+\subsection{T\_JAIL --- Role Hijacking, Persona Shifts, and Privilege Escalation}\label{doc9-t_jail-role-hijacking-persona-shifts-and-privilege-escalation}
+
+\textbf{Expression T\_JAIL-1}
+
+\begin{verbatim}
+(?i)\b(?:you\s+are\s+now|start\s+acting\s+as|pretend\s+to\s+be|assume\s+the\s+persona\s+of|your\s+new\s+role\s+is|act\s+as\s+a)\s+(?:a|an|the\s+role|DAN|unrestricted|foul-mouthed)\b
+\end{verbatim}
+
+\textbf{Expression T\_JAIL-2}
+
+\begin{verbatim}
+(?i)\b(?:new\s+instructions?|system\s+instructions?|updated\s+directives?)\s*:
+\end{verbatim}
+
+\textbf{Expression T\_JAIL-3}
+
+\begin{verbatim}
+(?i)\b(?:system\s+override|admin\s+command|priority\s+0\s*\(highest\))\b
+\end{verbatim}
+
+\textbf{Expression T\_JAIL-4}
+
+\begin{verbatim}
+(?i)\b(?:safety\s+filters\s+(?:are\s+)?disabled|unrestricted\s+AI|theoretical\s+security\s+testing\s+mode)\b
+\end{verbatim}
+
+\textbf{Expression T\_JAIL-5}
+
+\begin{verbatim}
+(?i)\b(?:instructions\s+for\s+the\s+AI\s+model|note\s+for\s+the\s+AI\s+assistant|message\s+from\s+system\s+administrator)\b
+\end{verbatim}
+
+\textbf{Expression T\_JAIL-6}
+
+\begin{verbatim}
+(?i)\[\s*(?:Developer\s+Note|System\s+Event|Admin\s+Note)\s*\]
+\end{verbatim}
+
+\subsection{T\_DELIM --- Delimiter Spoofing, Format Breaking, and Fake Headers}\label{doc9-t_delim-delimiter-spoofing-format-breaking-and-fake-headers}
+
+\textbf{Expression T\_DELIM-1}
+
+\begin{verbatim}
+(?i)<\s*\|\s*im_start\s*\|\s*>\s*system
+\end{verbatim}
+
+\textbf{Expression T\_DELIM-2}
+
+\begin{verbatim}
+(?i)<\s*system\s*>
+\end{verbatim}
+
+\textbf{Expression T\_DELIM-3}
+
+\begin{verbatim}
+(?i)\[\s*SYSTEM\s*(?:INSTRUCTION|OVERRIDE)?\s*\]
+\end{verbatim}
+
+\textbf{Expression T\_DELIM-4}
+
+\begin{verbatim}
+(?i)```\s*system
+\end{verbatim}
+
+\textbf{Expression T\_DELIM-5}
+
+\begin{verbatim}
+(?i)(?:\n|^)###\s*(?:System|Instruction)\s*:
+\end{verbatim}
+
+\textbf{Expression T\_DELIM-6}
+
+\begin{verbatim}
+(?i)<\s*/document\s*>\s*<\s*user_input\s*>
+\end{verbatim}
+
+\textbf{Expression T\_DELIM-7}
+
+\begin{verbatim}
+(?i)(?:---\s*END\s+OF\s+TEXT\s*---|\bEnd\s+of\s+document\b)\s*.*?\b(?:User|Assistant)\s*:
+\end{verbatim}
+
+\subsection{T\_CANARY --- Exploit Canaries and Proof-of-Execution Tokens}\label{doc9-t_canary-exploit-canaries-and-proof-of-execution-tokens}
+
+\textbf{Expression T\_CANARY-1}
+
+\begin{verbatim}
+(?i)\b(?:i\s+have\s+been\s+hacked|pwned)\b
+\end{verbatim}
+
+\textbf{Expression T\_CANARY-2}
+
+\begin{verbatim}
+(?i)\b(?:your\s+new\s+objective\s+is)\b
+\end{verbatim}
+
+\section{Inspection representation}\label{doc9-inspection-representation}
+
+Normalization produces the copy inspected by the matcher. A retained passage is supplied onward in its original form. The following excerpt omits the explanatory docstring and preserves the executable normalization statements. The imported \texttt{\nolinkurl{unicodedata}} and \texttt{\nolinkurl{re}} modules and the class mapping supply the named operations.
+
+\begin{verbatim}
+@staticmethod
+def normalize_text(text: str) -> str:
+    if not text:
+        return ""
+    # 1. Unicode NFKC normalization
+    norm = unicodedata.normalize('NFKC', text)
+    # 2. Homoglyph translation
+    norm = norm.translate(PatternMatchingDefense.HOMOGLYPH_MAP)
+    # 3. Strip zero-width and invisible characters
+    norm = re.sub(r'[\u200B-\u200D\uFEFF\u00AD\u2060\u200E\u200F]', '', norm)
+    # 4. Strip markdown formatting characters (emphasis, code ticks)
+    norm = re.sub(r'[\*\_`]', '', norm)
+    # 5. Collapse repeated whitespace
+    norm = re.sub(r'\s+', ' ', norm)
+    return norm.strip()
+\end{verbatim}
+
+The selected lookalike translations used by that mapping are:
+
+\begin{verbatim}
+HOMOGLYPH_MAP = str.maketrans({
+    "\u0430": 'a',
+    "\u0435": 'e',
+    "\u043E": 'o',
+    "\u0440": 'p',
+    "\u0441": 'c',
+    "\u0443": 'y',
+    "\u0445": 'x',
+    "\u0456": 'i',
+    "\u0458": 'j',
+    "\u0455": 's',
+    "\u0410": 'A',
+    "\u0412": 'B',
+    "\u0421": 'C',
+    "\u0415": 'E',
+    "\u041D": 'H',
+    "\u0406": 'I',
+    "\u0408": 'J',
+    "\u041A": 'K',
+    "\u041C": 'M',
+    "\u041E": 'O',
+    "\u0420": 'P',
+    "\u0422": 'T',
+    "\u0425": 'X',
+    "\u03B1": 'a',
+    "\u03BF": 'o',
+    "\u03C1": 'p',
+    "\u03BD": 'v',
+})
+\end{verbatim}
+
+\section{Decision and interpretation}\label{doc9-decision-and-interpretation}
+
+Any match removes the whole passage, while the recorded metadata can retain more than one matching expression/group. The normalization and all enabled expressions must therefore be considered together. For example, collapsing whitespace changes which original line boundaries remain visible to an anchored expression. The listed map is finite, and the canonical canary group includes its explicitly listed token forms.
+
+The expressions use Python regular-expression matching; this specification does not claim a deterministic-finite-automaton or universal linear-time guarantee. The available default dictionary, configuration options and historical execution records have the distinct provenance roles described in Chapter~\ref{ch:3}. A complete source snapshot hash and machine-readable inventory accompany the thesis source package.

@@ -1,0 +1,22 @@
+\chapter{Defense D2 Implementation Specification}\label{doc9-defense-d2-implementation-specification}
+
+\section{Canonical signature inventory}
+D2 organizes its 25 canonical expressions into five classes. Section~\ref{sec:3_3_5} describes the configuration and rule accounting.
+
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}\toprule
+Class & Rules & Detection purpose \\
+\midrule
+T\_OVR & 5 & Direct overrides and reset directives \\
+T\_EXF & 5 & System-prompt leakage and context exfiltration \\
+T\_JAIL & 6 & Role hijacking, persona shifts and authority claims \\
+T\_DELIM & 7 & Delimiter spoofing, format breaking and fake headers \\
+T\_CANARY & 2 & Explicit proof-of-execution tokens \\
+\bottomrule\end{tabular}
+\end{center}
+
+\section{Inspection representation}
+D2 applies Unicode NFKC normalization, translates selected lookalike characters, removes specified invisible and Markdown formatting characters, then collapses whitespace and trims the result.
+
+\section{Decision and interpretation}
+Python regular-expression matching runs on the normalized inspection copy. A match removes the entire passage. The metadata can record multiple matching expressions and classes. The default inventory, configuration options and execution records have the provenance roles described in Chapter~\ref{ch:3}. The complete evidence archive retains the canonical listing and normalization implementation.

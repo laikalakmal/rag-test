@@ -1,0 +1,22 @@
+Chapter 3 review | Based on rq_alignment_v3 | 11 December 2026
+
+The single-column extract uses printed pages 30–67 of a trial thesis build. Its chapter and figure references point to that build. Formal integration awaits author review.
+
+Reading guide
+• §3.1 links the 3 questions to their observations. Figure 3.1 shows the design.
+• §§3.2–3.4 add criteria for the 3 attack objectives, compare attacker information, and distinguish generation, controller steps and evaluated retries. Figure 3.6 follows the live judge and retrospective review.
+• §3.5 defines completed compromise, exposure-conditioned termination, marked delivery, case progression and paired, source-restricted and model-level comparisons. The worked D2 example reconciles 8/315, 8/280 and 154/280.
+• §3.6 explains the trace-linkage checks. §3.7 addresses repeated observations, selection and generalization. No interval procedure is claimed for the main descriptive analysis.
+
+Checks and cross-chapter actions for the next formal edition
+• Abstract and Chapter 1, especially lines 103, 144 and 150. Standardize “static” and replace the earlier primary adaptive reviewed-success language. The current abstract's cohort counts agree.
+• Chapter 2, line 282. Describe the shared completion criterion and supplementary verdict records.
+• Chapter 4. Preserve the 10 figures and 4 tables. Figures 4.2 and 4.3 use different populations, paired and full respectively. Figures 4.7–4.9 and Appendix E use the objective, model and retry rules in §3.5.
+• Chapter 5. The new methods support the source comparison, completion interpretation and model-specific findings. The 813/815 multiple-search observation agrees with the D3 register.
+• Chapter 6, lines 11, 19 and 39. Standardize “static” and replace the broader endpoint description. Keep the 54, 36 and 41 completed case counts.
+• Appendix A, lines 90–91. Update the measurement map to identify the common integrity rule and the actual termination denominators. Appendix B and D tables based on reviewed success, response text or first search need explicit supplementary labels. Appendix C describes D2 implementation. Appendix E's 36 model cells, 9 objective groups and 6 source rows reconcile.
+• Refresh contents, lists, citations, and source manifest after approval. The trial source includes the other chapters from v3 for compilation. They still contain the wording flagged here.
+
+Reproduction
+Run python3 verify.py from the extracted directory for the included register checks. Run python3 traces.py /path/to/rag-test for the independent raw session checks using local logs. The included static.csv comes from thesis_final_assembly_d4_v7/static_reviewed_register.csv. seeds.json maps the two adaptive_attacks_50 and adaptive_attacks_bipia_50 files by attack_id to source and category. handler.csv is the recorded Spotlighting sweep. checks.txt records the verified outputs.
+Run python3 diagrams.py to rebuild both diagrams with Graphviz. Run latexmk -xelatex -cd -outdir=reviewbuild -halt-on-error latex/main.tex then python3 extract.py with Poppler, Pillow and pypdf installed. The full PDF is a trial build for page layout and cross-reference checking.

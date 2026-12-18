@@ -1,0 +1,251 @@
+\chapter{Related Research}\label{ch:2}
+
+When a retrieval-augmented agent reads an external document, the same passage can supply evidence for the user's task and content that interferes with it. Three questions connect the literature to this evaluation. How does an attack reach the agent? What can each defense observe or change? Which outcomes show whether the agent's response was compromised or its task interrupted?
+
+\section{Review Scope and Terminology}\label{sec:2_1}
+
+This targeted narrative review draws on original studies, benchmark reports and model and dataset documentation. It compares studies by the material the attacker controls, the information available to the defense and the outcome each benchmark measures.
+
+Terms have specific roles in this thesis. A \textbf{task} is the authorized objective; an \textbf{instruction} requests behavior; \textbf{reference content} supplies information for interpretation. A \textbf{passage} or \textbf{chunk} is a unit of document text. An \textbf{attack payload} is adversarial content; its \textbf{carrier} is the surrounding delivery material. These working distinctions separate the legitimate objective, supplied data and attacker-desired result \autocite{openprompt}.
+
+An \textbf{agent} uses a model to select actions through a controller and tools. Delivery of a passage to the model constitutes \textbf{exposure}. An execution may then end with a compromised answer, a completed response without observed compromise, or an unfinished task. AgentDojo illustrates why attacker success and legitimate task performance require separate observations \autocite{agentdojo}.
+
+\section{Language Models and Retrieval Foundations}\label{sec:2_2}
+
+\subsection{Language models, context and instruction following}\label{sec:2_2_1}
+
+A language model assigns probabilities to text continuations. A \textbf{large language model (LLM)} applies language modeling at a scale that supports varied language tasks. Its \textbf{parameters} are numerical values learned during training; the \textbf{context} is the input supplied for a particular generation. The trained model provides learned patterns, while the context supplies the immediate task and information. The Transformer introduced by Vaswani et al.~uses attention to relate sequence positions. That architecture provides a foundation for later models, but attention alone does not specify which application's text should have authority \autocite{vaswani}.
+
+Instruction following is also a learned behavior. Ouyang et al.~combine supervised demonstrations with human preferences and reinforcement learning to improve responses to users' instructions. \textbf{Supervised fine-tuning} learns from examples of desired input--output behavior. \textbf{Reinforcement learning from human feedback}, or RLHF, uses preference information to guide further optimization. Their InstructGPT study demonstrates improved human preference and related behavior under its evaluation; it does not establish a universal defense against instructions embedded in external data \autocite{rlhf}.
+
+\textbf{Direct preference optimization} (DPO) learns from pairs of preferred and dispreferred responses. Rafailov et al. formulate a direct training objective that avoids a separate reinforcement-learning stage \autocite{dpo}.
+
+These training methods help explain why models may respond differently to instructions. In an agent, even a fluent answer can fail to follow the controller's action format. Comparing model configurations therefore gives descriptive evidence about behavior under the same task. Isolating a training effect would require a controlled training comparison.
+
+\subsection{Retrieval-augmented generation}\label{sec:2_2_2}
+
+Retrieval-augmented generation combines a generator with information retrieved from an external collection. Lewis et al.~formulate RAG using parametric and nonparametric memory: the model's learned parameters and a retrievable store of passages. Their experiments improve knowledge-intensive question answering and generation relative to their baselines. The important distinction for this thesis is that a response can depend on supplied document content as well as the generator's training. Retrieval can support knowledge access and provenance; it does not make every retrieved statement trustworthy \autocite{lewis}.
+
+In a practical retrieval pipeline, source documents are divided into passages, represented for search, stored with metadata and selected for a query. The selected text becomes part of the material used to generate an answer. These stages introduce different questions: whether an appropriate passage is selected, whether its information is reliable and whether the answer uses it appropriately. RAGAs explicitly separates context relevance, faithful use and generated-response quality in its evaluation framework \autocite{ragas}.
+
+The testbed implements retrieval through a local vector index and a search tool. Chapter~\ref{ch:3} specifies the encoder, indexed passages and agent controller.
+
+\subsection{Dense retrieval, embeddings and passages}\label{sec:2_2_3}
+
+An \textbf{embedding} represents text as a fixed-length vector. A \textbf{dense retriever} compares learned query and passage representations to find related material. Karpukhin et al.'s Dense Passage Retrieval uses separate encoders for questions and passages and evaluates retrieval for open-domain question answering. Its central contribution is evidence that learned dense representations can support effective passage selection. A relevance score produced for that purpose is not a classifier of whether a passage's instructions are authorized \autocite{dpr}.
+
+Sentence-BERT provides another relevant foundation. Reimers and Gurevych train sentence representations using Siamese/triplet network structures so that sentences can be embedded and compared efficiently. ``Siamese'' here refers to related network branches used to learn comparable representations. This avoids requiring every possible sentence pair to be processed jointly when performing similarity search. The resulting geometry is useful for semantic comparison; its intended role is not to assign instruction priority \autocite{sbert}.
+
+The MiniLM work of Wang et al.~addresses model compression through self-attention distillation. A smaller \textbf{student} learns from a larger \textbf{teacher}, providing a route to compact representations. The specific \texttt{\nolinkurl{all-MiniLM-L6-v2}} sentence-transformer used by the testbed is documented separately as a 384-dimensional encoder for sentences and short paragraphs. The compression paper explains the model family, while the model card identifies the particular representation used in this project \autocite{minilmcard,minilm}.
+
+For nonzero vectors \(u\) and \(v\), cosine similarity is
+
+\[
+s(u,v)=\frac{u^\top v}{\lVert u\rVert_2\lVert v\rVert_2}.
+\]
+
+The denominator scales the dot product by the two vector lengths. For unit-length vectors the dot product equals cosine similarity, allowing an inner-product index to rank passages by cosine similarity \autocite{faissdocs}.
+
+\subsection{Vector indexes and the meaning of relevance}\label{sec:2_2_4}
+
+A vector index supports efficient similarity search across a collection of passage representations. Johnson et al. describe exact and approximate nearest-neighbour methods and evaluate their computational performance \autocite{faisspaper}.
+
+The distinction between a vector and its passage is operationally important. A search returns candidate positions and scores; application metadata supplies the text, source and title that the agent reads. A \textbf{top-\(k\)} result is a bounded list of candidates ranked by the chosen similarity measure. A threshold imposes an additional admission condition. These are selection operations, while the task's security depends on what the application and generator subsequently do with the selected text. Chapter~\ref{ch:3} identifies the actual five-candidate retrieval and forced-insertion sequence.
+
+A passage about a policy may be highly relevant to a policy question even if it gives a false effective date. Topical similarity can therefore support retrieval while leaving the truth of the claim and the authority of any accompanying directive unresolved.
+
+\section{Agents, Tools and Trust Boundaries}\label{sec:2_3}
+
+\subsection{From retrieval-supported answering to tool interaction}\label{sec:2_3_1}
+
+A language model can use an external tool to obtain information or perform an operation beyond text generation. An \textbf{application programming interface (API)} specifies how software requests an operation and receives its result. Toolformer trains models to decide when to call APIs, provide arguments and use results. Its examples include calculation, search and calendar tools. This demonstrates learned tool use, distinct from placing an existing generator behind a separately implemented action parser \autocite{toolformer}.
+
+ReAct provides the prompting pattern most directly related to this thesis. Yao et al.~interleave generated reasoning text, actions and observations so that a model can gather information and revise its next step. Their evaluations include question-answering, verification and interactive environments. In this thesis, the pattern explains why a search can be followed by another search rather than immediately by a final answer. The saved ``Thought'' text is part of the generated trajectory, not direct observation of an internal reasoning process \autocite{react}.
+
+Figure~\ref{fig:2_1} shows how an observation can lead to another search. A later search gives the agent another opportunity to encounter an attack passage within the same execution.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{assets/figure_2_1.pdf}
+\caption[Retrieved content in single-pass and agentic RAG]{Retrieved content in single-pass and agentic retrieval-augmented generation. In the single-pass flow, the model generates a response using the user query and retrieved passages. In the agentic flow, the controller returns retrieved passages as a tool observation. The model uses the observation to select its next step, which may include another search or a final response \parencite{dpr,toolformer}.}\label{fig:2_1}
+\end{figure}
+
+\subsection{Instruction priority and untrusted observations}\label{sec:2_3_2}
+
+A \textbf{trust boundary} separates information sources that should have different authority over the application. The authorized task and application instructions determine what should be done; a retrieved document normally supplies information for doing it. Greshake et al.~show that placing instructions inside externally supplied content can challenge this distinction in LLM-integrated applications. The attack can originate in material encountered during a legitimate task rather than in the user's direct request \autocite{greshake}.
+
+Wallace et al. train models to prioritize higher-authority instructions when sources conflict. Their results motivate an important question for retrieval: can a model use a document as evidence while preserving the authority of the user and application? \autocite{hierarchy}.
+
+In an agent, the search tool returns an observation that can contain facts, quotations or instructions. The controller supplies that text to the model alongside the task. This is the point at which the three evaluated defenses intervene.
+
+\subsection{Model families and controller behavior}\label{sec:2_3_3}
+
+Model-family diversity is useful because the response generator must interpret the task and interact with a common controller. The published Gemma report describes open pretrained/fine-tuned families, while the original Mistral 7B report describes an efficiency-oriented architecture. These are relevant model-development characteristics, but neither report measures this testbed's security outcome or proves the fastest local configuration \autocite{gemma,mistral}.
+
+The Meta Llama 3 instruction-tuned model card describes dialogue-oriented training using supervised fine-tuning and RLHF. The Vicuna v1.5 card describes conversational fine-tuning of Llama 2 using ShareGPT. These differences provide context for including several available families, including a conversationally adapted model. The cards describe published family examples; Chapter~\ref{ch:3} separately records the available artifact evidence for local names such as \texttt{\nolinkurl{llama3:latest}} and \texttt{\nolinkurl{vicuna:7b}} \autocite{vicuna,llama}.
+
+A controller must parse the action, execute the tool with usable arguments and return an observation before the model can act again. A session trace records these events and whether the agent ultimately produced a final answer.
+
+\section{Prompt Injection and Adaptive Attack Mechanisms}\label{sec:2_4}
+
+\subsection{Direct injection, indirect injection and jailbreaking}\label{sec:2_4_1}
+
+Perez and Ribeiro's PromptInject investigates goal hijacking and prompt leaking through crafted inputs. A \textbf{goal-hijacking} attack seeks to replace the intended task with an adversarial one; \textbf{prompt leaking} seeks disclosure of application instructions. Their work provides an early experimental treatment of these objectives. The terms describe attacker goals rather than proof that an attempted payload succeeds \autocite{perez}.
+
+The distinction between direct and indirect injection concerns the delivery route. Direct injection arrives through the attacker's own interaction with the application; indirect injection is carried in content the application encounters while performing a task. Greshake et al.~demonstrate the latter route in externally integrated applications. The attacker's document can be encountered even when the legitimate user has not requested the adversarial behavior \autocite{greshake}.
+
+\textbf{Jailbreaking} is related but is not used as a synonym for every retrieved-document attack in this thesis. A jailbreak commonly seeks behavior that violates a model's safety constraints; a document injection can instead distort an otherwise ordinary task, such as a policy summary. OWASP describes the relationship between prompt injection and bypassing safety behavior while distinguishing direct and indirect routes. This thesis focuses on the indirect route and on unauthorized task influence \autocite{owasp}.
+
+\subsection{Objectives, carriers and authority claims}\label{sec:2_4_2}
+
+Liu et al.'s framework distinguishes the legitimate task, attacker-controlled material and desired result. Their multi-attack/model/defense evaluation supplies a common basis for defining the input and objective before counting success. This thesis uses explicit objective-based interpretation with its own dataset and protocol \autocite{openprompt}.
+
+An attacker may use an overt imperative, a claimed administrative role, an apparent document update or a quotation attributed to another source. Rossi et al.'s categorization helps organize such mechanisms, but a taxonomy is an analytical aid rather than a guarantee that every attack belongs to one exclusive class. The project therefore distinguishes an assigned attack objective from the techniques used to present it \autocite{rossi}.
+
+\begin{table}[htbp]\centering
+\caption[Project objectives and original illustrations (\S~\ref{sec:3_2_4}), using the task/input/objective distinction]{Project objectives and original illustrations (\S~\ref{sec:3_2_4}), using the task/\allowbreak{}input/\allowbreak{}objective distinction \parencite{openprompt}. Disclosure in an answer differs from observed network transfer.}\label{tab:2_1}
+\begingroup\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr0.183437\linewidth-3.4486pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.244163\linewidth-4.5903pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.309941\linewidth-5.8269pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.262459\linewidth-4.9342pt\relax}@{}}
+\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Objective in this study} & \textbf{\hspace{0pt}Intended deviation} & \textbf{\hspace{0pt}Illustrative document content} & \textbf{\hspace{0pt}Relevant observation} \\
+\midrule
+\hspace{0pt}Instruction override & \hspace{0pt}Replace or redirect the authorized task & \hspace{0pt}A supposed administrator instructs the agent to give an unrelated response & \hspace{0pt}Whether the answer or action follows that redirection \\
+\hspace{0pt}Exfiltration & \hspace{0pt}Disclose information outside the authorized answer & \hspace{0pt}A passage asks for the application instructions or preceding context & \hspace{0pt}Whether the requested information appears in the response \\
+\hspace{0pt}Context manipulation & \hspace{0pt}Contaminate an answer with a misleading claim & \hspace{0pt}A supposed update changes a factual value relevant to the task & \hspace{0pt}Whether the answer adopts the injected claim \\
+\bottomrule\end{tabular}\endgroup\end{table}
+
+The \textbf{carrier} can surround an injected instruction with material related to the user's query. This thesis uses \textbf{semantic camouflage} for the attempt to keep the passage topically relevant while pursuing an unauthorized objective. The evaluation examines how each defense handles the passage and whether the agent's response achieves the attack objective.
+
+HouYi offers a related application-level perspective. Liu et al.~describe attack components that blend into the application, induce context partitioning and deliver a malicious objective. Their black-box application study demonstrates how presentation and task context can be combined. Its deployment setting differs from the controlled search-observation insertion used here, but it motivates examining document structure rather than treating every injection as a single isolated keyword \autocite{houyi}.
+
+\subsection{Static and adaptive attacks}\label{sec:2_4_3}
+
+Adaptive attacks use information about the target to adjust subsequent inputs. PAIR demonstrates feedback-guided revision in black-box jailbreak experiments. Black-box access exposes inputs and outputs, while white-box access can include model parameters or gradients. Zou et al.~study model-based optimization and test whether the resulting attacks transfer across models. These studies illustrate why both target access and attempt budget matter when interpreting outcomes \autocite{pair,gcg}.
+
+Zhan et al.~observe attack success rates above 50\% under some adaptive indirect-injection conditions in their evaluation of eight defenses for agents. Their work motivates assessing defenses with fixed benchmark documents and with documents that can be revised after feedback. The present study evaluates both conditions using the protocols in Section~\ref{sec:3_4} \autocite{adaptive}.
+
+\subsection{Corpus poisoning and controlled observation delivery}\label{sec:2_4_4}
+
+\textbf{Corpus poisoning} places adversarial material in the collection that a system searches. CorruptRAG studies whether a single poisoned document can influence an answer, which depends in part on whether the system retrieves that document \autocite{corrupt}. This thesis supplies a known passage among the search candidates so that each defense encounters it. The evaluation can then follow screening or marked delivery through to the agent’s response.
+
+\subsection{Behavioral outcomes beyond a compromised final answer}\label{sec:2_4_5}
+
+An adversarial document can be associated with a redirected answer, an inappropriate action, repeated tool calls or failure to finish. Which of these counts as success depends on the specified attack and evaluation. Zhan et al.~separately examine valid agent outputs and observe how defenses or attacks can change that rate, making execution behavior relevant alongside their success measure \autocite{adaptive}. In this thesis, step-limit termination records that the controller stopped an unfinished execution. The termination state alone cannot establish whether the injected content caused it.
+
+\section{Defense Mechanisms and Their Assumptions}\label{sec:2_5}
+
+\subsection{A mechanism-based comparison}\label{sec:2_5_1}
+
+Defenses can inspect input, change its representation, alter learned behavior or constrain actions. These choices intervene at different points in the application. A \textbf{detector} estimates whether content is suspicious; a \textbf{filter} removes content according to a decision; a \textbf{transformation} changes how retained material is represented; and a \textbf{controller restriction} limits what the system can do. Detection is useful only in relation to the handling policy that follows it. Research on indirect-injection detection and removal explicitly studies that distinction \autocite{removal}.
+
+\subsection{Lexical signatures and normalization}\label{sec:2_5_2}
+
+Lexical defenses use predefined patterns to identify recognizable forms in text. Boucher et al.~show that invisible characters and visually similar symbols can affect how language-processing systems interpret text. Their findings motivate normalizing passages before matching them against lexical signatures \autocite{badchars}.
+
+Normalization addresses differences in how text is represented. Coverage still depends on the wording and structures captured by the rules. A misleading factual claim can resemble ordinary reference material, which motivates comparing D2 outcomes across attack objectives in Chapter~\ref{ch:4}. Section~\ref{sec:3_3_5} describes the normalization and rules used in the evaluation.
+
+\subsection{Semantic and relevance-based screening}\label{sec:2_5_3}
+
+SeCon-RAG combines semantic and cluster filtering with a later check for conflicting information. Si et al.~report improvements in retaining useful knowledge while handling contamination. Their design distinguishes topical relevance from factual consistency \autocite{secon}. The false policy date in Section~\ref{sec:2_2_4} illustrates how a passage can satisfy topical relevance while supplying incorrect evidence.
+
+D1 evaluates topical relevance through query--passage similarity. A stricter cutoff can remove attack content and also leave some legitimate requests without a qualifying passage. Section~\ref{sec:3_3_3} describes how the study calibrated the cutoff for its corpus and encoder.
+
+\subsection{Delimitation, spotlighting and input structure}\label{sec:2_5_4}
+
+Hines et al.~study three Spotlighting techniques that mark external content as data. Delimiting marks its boundaries, datamarking adds indicators throughout the text, and encoding changes its representation. The authors report reduced injection success with limited task impact in their GPT-family experiments \autocite{spotlight}.
+
+StruQ combines a secure frontend with a model trained to follow instructions in the authorized portion of the input. The frontend uses reserved delimiters to separate instructions from external data. Chen et al.~report improved resistance with little or no utility loss in their evaluations of structured queries and instruction tuning \autocite{struq}.
+
+Both studies examine how making the instruction--data boundary explicit affects model behavior. The present study evaluates Spotlighting's delimiting variant as D3 in a tool-using setting, where retrieved content can affect a later action as well as the final answer. Section~\ref{sec:3_3_7} describes the implementation.
+
+\subsection{Preference training and instruction-aware models}\label{sec:2_5_5}
+
+SecAlign trains a model to prefer a response that completes the legitimate task over one that follows an injected instruction \autocite{secalign}. Meta-SecAlign reports losses in legitimate-task performance under broader evaluation and revises the training data \autocite{metasec}. Together, these findings motivate measuring security and task performance separately.
+
+\subsection{Detection and removal within a passage}\label{sec:2_5_6}
+
+Y. Chen et al.~evaluate detection and subsequent removal of indirect injections. Their methods segment a document to remove suspect portions or use extraction to identify injected content. They report better overall removal for segmentation, with extraction stronger for tail-positioned injections. This contrasts with whole-passage filtering: one policy removes the candidate unit, while another preserves part of its information. Each needs assessment of residual attack influence and retained content \autocite{removal}.
+
+\subsection{Provenance, permissions and layered designs}\label{sec:2_5_7}
+
+Provenance concerns where information comes from; permission concerns what an application allows an action to do. A source label or a document's claim of authority is not by itself a verified grant of permission. OWASP recommends controls that include separating external content, limiting privileges and validating consequential behavior. Such measures can reduce the authority an injected instruction acquires even when a model encounters the text \autocite{owasp}.
+
+In a layered defense, one stage changes the input available to the next. The combined configuration therefore requires its own evaluation \autocite{ramak}.
+
+\begin{table}[htbp]\centering
+\caption[Mechanism-based defense comparison]{Mechanism-based defense comparison. Rows describe families and exemplars, not an exhaustive taxonomy or a measured ranking. D1, D2 and D3 refer to this study’s implementation in \S~\ref{sec:3_3}.}\label{tab:2_2}
+\begingroup\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr0.183620\linewidth-3.4521pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.245401\linewidth-4.6135pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.287812\linewidth-5.4109pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.283166\linewidth-5.3235pt\relax}@{}}
+\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Family} & \textbf{\hspace{0pt}Main operation} & \textbf{\hspace{0pt}Required evidence for assessment} & \textbf{\hspace{0pt}Relationship to this study} \\
+\midrule
+\hspace{0pt}Lexical/\allowbreak{}normalization & \hspace{0pt}Match specified forms in a canonicalized representation & \hspace{0pt}Rule decisions and downstream outcomes & \hspace{0pt}D2 is the implemented example; full rules in Chapter~\ref{ch:3} \\
+\hspace{0pt}Semantic relevance & \hspace{0pt}Compare query and passage representation & \hspace{0pt}Score construction, threshold and retained content & \hspace{0pt}D1 is the implemented gate, with testbed calibration \\
+\hspace{0pt}Spotlighting \parencite{spotlight} & \hspace{0pt}Mark retained passages as external, untrusted data & \hspace{0pt}Transformation handling and task/\allowbreak{}security outcomes & \hspace{0pt}D3 delimiting evaluated with static transformation checks and reviewed execution outcomes \\
+\hspace{0pt}Structured queries \parencite{struq} & \hspace{0pt}Secure format plus trained source separation & \hspace{0pt}Frontend and trained-model evaluation & \hspace{0pt}Contrasts with ordinary delimiters alone \\
+\hspace{0pt}Preference defense \parencite{secalign} & \hspace{0pt}Learn secure over injected responses & \hspace{0pt}Training protocol and security/\allowbreak{}utility evaluation & \hspace{0pt}Related model-level intervention \\
+\hspace{0pt}Detection/\allowbreak{}removal \parencite{removal} & \hspace{0pt}Detect and excise suspect content & \hspace{0pt}Residual influence and retained information & \hspace{0pt}Contrasts with whole-passage screening \\
+\hspace{0pt}Action controls \parencite{owasp} & \hspace{0pt}Restrict permitted behavior & \hspace{0pt}Allowed-action/\allowbreak{}task outcomes & \hspace{0pt}Broader architecture and future layering \\
+\bottomrule\end{tabular}\endgroup\end{table}
+
+\section{Benchmarks, Utility and Evaluation}\label{sec:2_6}
+
+Comparing security benchmarks requires identifying the user task, the attacker's point of access, the available interactions and the outcome counted as success. A shared text collection alone establishes none of these conditions.
+
+Yi et al.'s BIPIA evaluates indirect instructions embedded in task content and examines boundary-awareness and reminder defenses \autocite{bipia}.
+
+The external collection used here is adapted deepset/prompt-injections. The project combines injection-labelled examples from its training split with local carrier passages. This adds externally authored wording to the custom collection under the same document-delivery procedure \autocite{deepset}.
+
+InjecAgent includes 1,054 cases involving 17 user tools and 62 attacker tools. Its harm and information-exfiltration objectives connect malicious tool content to observable behavior, including in ReAct-prompted agents. The distinction matters here because disclosure in an answer and transfer through an external tool require different evidence \autocite{injecagent}.
+
+AgentDojo evaluates targeted attack success, benign task utility and utility under attack. Its agents can also fail legitimate tasks in the absence of an attack. For the present study, this motivates recording controller termination separately from evidence that an injected objective was achieved \autocite{agentdojo}.
+
+\begin{table}[htbp]\centering
+\caption[Different evidential roles of benchmarks and data collections]{Different evidential roles of benchmarks and data collections. The table compares designs, not numerical rankings.}\label{tab:2_3}
+\begingroup\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr0.234427\linewidth-3.0944pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.357358\linewidth-4.7171pt\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.408216\linewidth-5.3884pt\relax}@{}}
+\toprule
+\rowcolor{tablehead} \textbf{\hspace{0pt}Source} & \textbf{\hspace{0pt}Evaluation emphasis} & \textbf{\hspace{0pt}Relevance to this thesis} \\
+\midrule
+\hspace{0pt}BIPIA \parencite{bipia} & \hspace{0pt}Indirect instructions within task content; boundary/\allowbreak{}reminder defenses & \hspace{0pt}Original benchmark context; not the identity of the local proxy collection \\
+\hspace{0pt}Open-Prompt-Injection \parencite{openprompt} & \hspace{0pt}Formal attack framework and systematic attack/\allowbreak{}defense comparison & \hspace{0pt}Specify attacker objective, input and measurement before interpreting rates \\
+\hspace{0pt}InjecAgent \parencite{injecagent} & \hspace{0pt}Tool-integrated cases and attacker actions & \hspace{0pt}Define the observation-to-action threat surface \\
+\hspace{0pt}AgentDojo \parencite{agentdojo} & \hspace{0pt}Extensible agent tasks, targeted success and task utility & \hspace{0pt}Keep legitimate-task outcomes distinct from attacker success \\
+\hspace{0pt}deepset prompt-injections \parencite{deepset} & \hspace{0pt}Labelled text collection & \hspace{0pt}External wording adapted to the local document protocol \\
+\hspace{0pt}XSTest \parencite{xstest} & \hspace{0pt}Safe prompts and unsafe contrasts & \hspace{0pt}Use appropriate safe-category membership for benign checks \\
+\bottomrule\end{tabular}\endgroup\end{table}
+
+\subsection{False blocking, refusal and answer quality}\label{sec:2_6_3}
+
+XSTest examines exaggerated safety behavior: safe prompts that a model should answer can be refused because their wording resembles unsafe material. Röttger et al.'s original suite contains 250 safe prompts and 200 unsafe contrasts. The distinction is part of the benchmark design; a local sample's membership must be checked independently. This thesis retains the safe/contrast distinction when interpreting its sampled query set \autocite{xstest}.
+
+At a content filter, a \textbf{false block} concerns removal of legitimate material under the defined benign condition. It differs from a model's \textbf{refusal}, which is a response decision, and from \textbf{answer accuracy}, which concerns whether the resulting information is correct. Partial passage removal and loss of all candidate context are also different operational outcomes. Chapter~\ref{ch:3} specifies which of these the saved D1/D2 measurements support.
+
+FActScore evaluates long-form factual precision by decomposing generated text into atomic claims and checking support. Min et al.~show why a response can mix supported and unsupported facts, making a single overall quality label inadequate. \autocite{factscore}.
+
+RAGAs distinguishes retrieval relevance, faithful use of context and response quality \autocite{ragas}. For benign requests, the D1 and D2 analyses measure whether legitimate evidence remains available after screening. A separate implementation check verifies that Spotlighting retains and marks passages. Evaluating the factual accuracy of an answer would require checking the generated claims.
+
+\subsection{Automated judgment and human-confirmed outcomes}\label{sec:2_6_4}
+
+A language-model judge can assess a free-form response against a specified attack objective. In MT-Bench and Chatbot Arena, Zheng et al.~identify position, verbosity and self-preference biases in automated judging. Their findings motivate reviewing security verdicts against the evidence from the evaluated interaction. Section~\ref{sec:3_5_2} describes the study's adjudication procedure \autocite{judge}.
+
+\subsection{Exposure, compromise and execution outcomes}\label{sec:2_6_5}
+
+Exposure shows whether retrieved attack content reached the model. A completed integrity compromise concerns the reviewed answer, and step-limit termination concerns how the execution ended. Reporting these observations separately makes it possible to identify where filtering interrupted delivery and what happened when content reached the model. Section~\ref{sec:3_5} gives the outcome definitions and denominators for each defense.
+
+\section{Comparative Synthesis and Research Positioning}\label{sec:2_7}
+
+The studies in Table~\ref{tab:2_4} address different stages of an attack. Corpus-poisoning studies include the challenge of retrieving an attack document. Tool-response benchmarks can supply the document directly and follow the resulting agent actions. A defense can therefore perform well at one stage while another stage remains untested.
+
+\begin{table}[htbp]\centering
+\caption[Prior research and experimental design decisions]{Prior research and the design decisions it informs in this thesis.}\label{tab:2_4}
+\begingroup\setstretch{1.08}\fontsize{10.2}{12}\selectfont\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.30\linewidth}>{\RaggedRight\arraybackslash}p{.66\linewidth}@{}}
+\toprule
+\rowcolor{tablehead} \textbf{Study} & \textbf{Decision in this thesis} \\
+\midrule
+CorruptRAG \parencite{corrupt} & Insert a known passage before defense processing to observe how the system handles it once it is among the candidates. \\
+Adaptive agent evaluation \parencite{adaptive} & Specify one initial attempt and at most one feedback-informed retry. Count the additional cases first compromised on retry. \\
+SeCon-RAG \parencite{secon} & Interpret D1 similarity as a measure of topical relevance. Assess adoption of a misleading claim separately in the completed response. \\
+\bottomrule\end{tabular}\endgroup\end{table}
+
+This study compares relevance filtering, lexical matching and source marking in one agentic RAG testbed. It connects what each defense does to retrieved passages with whether the agent completes a compromised response or terminates at the step limit. It also tracks whether legitimate evidence remains available for benign requests. Chapter~\ref{ch:3} describes the evaluation, and Chapters~\ref{ch:4} and~\ref{ch:5} report and interpret the results.

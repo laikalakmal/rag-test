@@ -1,0 +1,1190 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  english,
+  11pt,
+]{article}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Latin Modern Roman}
+  \setmonofont[]{Latin Modern Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fvextra}
+\usepackage{needspace}
+\DefineVerbatimEnvironment{ValidationQuery}{Verbatim}{breaklines=true,fontsize=\small}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Latin Modern Roman}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{graphicx}
+\begin{document}
+
+\begin{titlepage}
+    \hypersetup{pageanchor=false}
+    \centering
+    \vspace*{0.1cm}
+    {\fontsize{16pt}{20pt}\selectfont\bfseries UNIVERSITY OF RUHUNA\par}
+    \vspace{0.15cm}
+    {\fontsize{13pt}{16pt}\selectfont\bfseries FACULTY OF SCIENCE\par}
+    \vspace{0.12cm}
+    {\fontsize{12pt}{15pt}\selectfont DEPARTMENT OF COMPUTER SCIENCE\par}
+    
+    \vspace{0.6cm}
+    \includegraphics[height=2.8cm]{uor-logo.png}\par
+    \vspace{0.6cm}
+    
+    \rule{\linewidth}{1.2pt}\\[0.35cm]
+    {\fontsize{13.5pt}{17pt}\selectfont\bfseries KNOWLEDGE ENGINEERING\par}
+    \vspace{0.15cm}
+    {\fontsize{12.5pt}{15pt}\selectfont\bfseries ONTOLOGY ASSIGNMENT\par}
+    \vspace{0.3cm}
+    {\fontsize{14pt}{18pt}\selectfont\bfseries An Ontology of Prompt Injection in Agentic RAG Systems\par}
+    \rule{\linewidth}{1.2pt}
+    
+    \vspace{1.0cm}
+    
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushleft} \normalsize
+            \textbf{Submitted by:}\\
+            \textbf{Name:} {M.D.C Lakmal}\\
+            \textbf{Reg No:} {SC/2021/12395}\\
+            \textbf{Degree:} BSc (Hons) in Computer Science
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright} \normalsize
+            \textbf{Evaluated by:}\\
+            Dr. Anusha Walisadeera (PhD)\\
+            Department of Computer Science\\
+            Faculty of Science\\
+            University of Ruhuna
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    {\normalsize \textbf{Submission Date:} 30 November 2026\par}
+    \vspace*{0.2cm}
+\end{titlepage}
+\clearpage\hypersetup{pageanchor=true}\pagenumbering{arabic}\setcounter{page}{1}
+
+\subsection{1. Scope and competency
+questions}\label{scope-and-competency-questions}
+
+Retrieval-augmented generation (RAG) uses retrieved information to
+support a language model's response {[}1{]}. In an agentic application,
+content can also enter through tool outputs, and the system may have
+permissions to act on other systems {[}2, 3{]}. The ontology models
+prompt injection in this setting. It represents the attack, the event
+through which the content entered, the content itself, possible or
+documented consequences, and candidate controls.
+
+The ontology was designed to answer these competency questions:
+
+\begin{enumerate}
+\def\labelenumi{CQ\arabic{enumi}.}
+\tightlist
+\item\label{cq:1}
+  Which delivery route makes a modeled attack direct or indirect, and
+  what content did it carry?
+\item\label{cq:2}
+  Which attacks can be classified as both indirect and adaptive?
+\item\label{cq:3}
+  What outcome is recorded for \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}?
+\item\label{cq:4}
+  Which control is proposed for \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}, and which weaknesses or impacts do the modeled defenses address?
+\item\label{cq:5}
+  Which components belong to the example RAG system, and which component
+  is targeted?
+\item\label{cq:6}
+  Which modeled attack is inferred to be indirect through tool-output
+  delivery, and what content did it carry?
+\item\label{cq:7}
+  What possible impact is recorded for the campus transcript case, and
+  does the ontology record a documented outcome for it?
+\end{enumerate}
+
+The scope covers direct input, retrieval delivery, and tool output. The
+sample cases exercise all three routes. The model represents attack
+classifications and relationships relevant to these questions. Empirical
+measures of attack success and defense effectiveness lie outside the
+scope.
+
+\subsection{2. Knowledge sources and sample
+data}\label{knowledge-sources-and-sample-data}
+
+Lewis et al.~provide the basis for the retriever and language model
+components {[}1{]}. OWASP's prompt injection guidance supplies the
+direct/indirect distinction, examples of possible impacts, and the
+document retrieval scenario {[}2{]}. OWASP's excessive agency guidance
+supports permission restriction as a defense concept {[}3{]}. Yi et
+al.~supply the concepts of boundary awareness and difficulty
+distinguishing informational context from instructions {[}4{]}. Work by
+Zhan et al.~informs the adaptive dimension {[}5{]}.
+
+The population comprises six attack cases. Three cases illustrate delivery and adaptation. They include an
+adaptation of OWASP Scenario 4 in which a modified repository document
+leads to misleading output {[}2{]}, a direct-input example, and an
+adaptive retrieval example based on defense feedback. The boundary
+awareness link to the OWASP case records a candidate control.
+
+Three further cases model a fictional campus service desk. A chat message
+requests a transcript status change, recorded as a possible impact. A
+retrieved handbook entry leads to a simulated incorrect deadline, with
+prior knowledge of a filter serving as the adaptation basis. A ticket
+lookup result leads to a simulated disclosure of an internal field. The
+handbook filter and ticket output check are modeled as candidate controls.
+The term documented impact refers to an outcome recorded in the case,
+including simulated outcomes for the campus examples.
+
+Appendix~\hyperref[appendix-a.-sample-data]{A} lists all 38 named individuals
+with asserted types, outgoing relationships, and provenance.
+
+\subsection{3. Ontology design}\label{ontology-design}
+
+The main concepts include \texttt{RAGSystem}, \texttt{RAGComponent},
+\texttt{PromptInjectionAttack}, \texttt{AttackDelivery},
+\texttt{Content}, \texttt{AttackImpact}, \texttt{AdaptationBasis},
+\texttt{SecurityWeakness}, and \texttt{DefenseMechanism}. Delivery
+records distinguish direct user input, retrieved content, and tool
+output. \texttt{AttackCarrier} is a subclass of \texttt{Content}.
+Content takes on this role when it is linked to an attack by
+\texttt{usesCarrier}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Modeling decisions and their OWL representation.}\label{tab:modeling-decisions}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modeling decision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+OWL axiom or relationship
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Separate attack, delivery, and content & \texttt{hasDelivery} links an
+attack to a delivery. \texttt{deliversContent} links the delivery to
+content. & Preserve the distinction between what entered the system and
+how it entered. \\
+Derive the carrier relationship &
+\texttt{hasDelivery\ o\ deliversContent} is a subproperty of
+\texttt{usesCarrier}. & Infer the attack-to-content link through the
+recorded delivery. \\
+Classify by delivery route & \texttt{DirectPromptInjection} and
+\texttt{IndirectPromptInjection} have equivalent class definitions using
+\texttt{hasDelivery\ some\ …}. & Classify cases based on the type of
+delivery. \\
+Classify adaptation independently & \texttt{AdaptivePromptInjection} is
+equivalent to a prompt injection attack with an adaptation basis. &
+Allow the same attack to be classified as indirect and adaptive. \\
+Distinguish impacts and defenses & \texttt{hasDocumentedImpact} is a
+subproperty of \texttt{mayCauseImpact}. \texttt{hasCandidateControl} is
+inverse to \texttt{isCandidateControlFor}. & Retrieve the recorded
+impact through either level of generality and navigate between a
+candidate defense and its attack. \\
+\end{longtable}
+
+The direct definition requires a \texttt{DirectInputDelivery}. The
+indirect definition uses the union of \texttt{RetrievalDelivery} and
+\texttt{ToolOutputDelivery}. The three delivery classes are disjoint,
+and each has an existential restriction requiring at least one content
+item of the corresponding type. These axioms apply to individual
+delivery events. An attack may be associated with multiple events.
+Figure~\ref{fig:indirect-class-definition} shows the asserted class hierarchy
+and the equivalent class definition in Protégé.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{IndirectPromptInjection.png}
+    \caption{Asserted class hierarchy and the \texttt{IndirectPromptInjection} equivalence axiom. The axiom uses an existential restriction over the union of retrieval and tool output delivery.}
+    \label{fig:indirect-class-definition}
+\end{figure}
+
+For the documented retrieval case, the individual has the additional
+restriction \texttt{usesCarrier\ only\ RetrievedContent}. This closure
+applies to that case. OWL's open-world semantics allow the set of known
+carriers to be incomplete, and the universal restriction alone does not
+require any carrier to exist {[}6{]}.
+
+\texttt{ImpactLimitingDefense} is defined as a defense with an
+\texttt{intendedToLimitImpact} link to an \texttt{AttackImpact}.
+Boundary awareness instead has an \texttt{addressesWeakness} link to the
+instructional confusion modeled in the ontology. The class definitions
+and the candidate-control relation express intended roles.
+
+\subsection{4. Implementation in
+Protégé}\label{implementation-in-protuxe9guxe9}
+
+The ontology was authored in Protégé and saved as RDF/XML. The evaluated
+export, \texttt{ont\_v1\_populated.rdf}, contains \textbf{33 named classes, 26
+declared object properties, and 38 named individuals}.
+Protégé counts 27 object properties because the axioms reference the
+built-in \texttt{owl:topObjectProperty}. Figure~\ref{fig:ontology-metrics}
+shows the metrics for the populated ontology.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\linewidth,trim=0 203bp 0 6bp,clip]{ontology_metrix.png}
+    \caption{Protégé metrics for the populated ontology, showing 33 classes, 27 object properties, and 38 named individuals.}
+    \label{fig:ontology-metrics}
+\end{figure}
+
+The domain of \texttt{hasDelivery} is \texttt{PromptInjectionAttack}, and its range is \texttt{AttackDelivery}. These classes are disjoint, so the same individual cannot be both a prompt injection attack and an attack delivery. Inverse axioms allow the reasoner to trace content back to its delivery and the delivery back to its attack. Figure~\ref{fig:object-property-hierarchy} shows the
+asserted hierarchy in Protégé.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.57\linewidth,trim=0 18bp 418bp 0,clip]{ObjectPropertyHierarchy.png}
+    \caption{Asserted object property hierarchy in Protégé. The tree places
+    \texttt{hasDocumentedImpact} under \texttt{mayCauseImpact} and
+    \texttt{isDocumentedImpactOf} under \texttt{isPotentialImpactOf}.}
+    \label{fig:object-property-hierarchy}
+\end{figure}
+
+\subsection{5. Validation and
+evaluation}\label{validation-and-evaluation}
+
+Validation used four questions about the implementation: whether it fits
+the OWL 2 DL profile, whether the axioms are consistent, whether named
+classes are satisfiable, and whether the queries answer the intended
+questions.
+
+The populated RDF/XML export passed the OWL 2 DL profile check. HermiT
+1.4.3.456 found it consistent and identified \textbf{no unsatisfiable
+named classes}. The validation suite ran \textbf{26 DL queries and 5 SPARQL
+queries}. All 31 matched the expected results. The DL queries use HermiT entailment. The SPARQL queries
+operate on the asserted RDF graph.
+
+Table~\ref{tab:competency-validation} maps each competency question in
+Section~\hyperref[scope-and-competency-questions]{1} to the observed results.
+Each query ID links to its full entry in Appendix~\hyperref[appendix-validation]{B}.
+
+\begin{longtable}{@{}
+  >{\raggedright\arraybackslash}p{0.17\linewidth}
+  >{\raggedright\arraybackslash}p{0.17\linewidth}
+  >{\raggedright\arraybackslash}p{0.19\linewidth}
+  >{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\caption{Competency questions and their validation evidence.}\label{tab:competency-validation}\\
+\toprule
+Competency question & Evidence & Query IDs & Observed result \\
+\midrule
+\endfirsthead
+\toprule
+Competency question & Evidence & Query IDs & Observed result \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\hyperref[cq:1]{CQ1} & Delivery route and carrier & \hyperref[dl01-direct-classification-and-named-carrier]{DL01}, \hyperref[dl02-indirect-classification-and-named-carrier]{DL02}, \hyperref[sp01-all-recorded-delivery-and-carrier-links]{SP01} & DL01 and DL02 identify the direct-input and retrieved-document examples through inferred classifications and carrier links. SP01 lists the recorded delivery and content for all six cases. \\
+\hyperref[cq:1]{CQ1} & Carrier closure and inverse & \hyperref[dl06-indirect-attacks-with-a-retrieved-carrier]{DL06}, \hyperref[dl08-closure-for-the-document-case]{DL08}, \hyperref[dl15-universal-carrier-restriction]{DL15}, \hyperref[dl17-delivered-content-inverse]{DL17} & DL06 finds three attacks with retrieved carriers. DL08 leaves the document case after adding closure. DL15 tests the universal restriction alone. DL17 traces the modified document back to its delivery. \\
+\hyperref[cq:2]{CQ2} & Adaptive overlap & \hyperref[dl07-adaptive-and-indirect-overlap]{DL07}, \hyperref[dl24-indirect-adaptive-classification-based-on-defense-knowledge]{DL24} & \texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Example} and \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case} match both classifications. DL24 isolates the defense-knowledge case. \\
+\hyperref[cq:3]{CQ3} & Documented consequence & \hyperref[dl09-documented-impact]{DL09}, \hyperref[dl18-documented-impact-inverse]{DL18}, \hyperref[sp04-carrier-documented-impact-and-candidate-defense]{SP04} & \texttt{Misleading\_Response} is the documented impact for \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}. DL18 retrieves it through the inverse relation. \\
+\hyperref[cq:4]{CQ4} & Candidate defense, weakness, and impact & \hyperref[dl11-impact-limiting-defense-classification]{DL11}, \hyperref[dl12-candidate-defense-from-the-defense-side]{DL12}, \hyperref[dl13-candidate-defense-derived-from-the-inverse]{DL13}, \hyperref[dl19-weakness-addressed-inverse]{DL19}, \hyperref[dl21-impact-limitation-inverse]{DL21}, \hyperref[sp04-carrier-documented-impact-and-candidate-defense]{SP04} & \texttt{Boundary\_Awareness} is the candidate control for \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection} and addresses \texttt{Instruction\_Data\_\allowbreak{}Confusion}. \texttt{Permission\_Restriction} is classified as impact-limiting and is intended to limit \texttt{Potential\_\allowbreak{}Unauthorized\_\allowbreak{}Action}. \\
+\hyperref[cq:5]{CQ5} & System components and target & \hyperref[sp05-named-rag-components-and-the-recorded-attack-target]{SP05} & The example system contains \texttt{Affected\_LLM} and \texttt{Example\_Retriever}. The recorded target is \texttt{Affected\_LLM}. \\
+\hyperref[cq:6]{CQ6} & Tool output route and carrier & \hyperref[dl22-tool-output-attack-class-and-inferred-carrier]{DL22} & \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case} is inferred to be indirect and linked to \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Result}. \\
+\hyperref[cq:7]{CQ7} & Possible and documented impacts & \hyperref[dl23-direct-classification-and-potential-impact]{DL23}, \hyperref[dl26-documented-impact-for-the-direct-chat-case]{DL26} & DL23 matches the direct transcript case for \texttt{Campus\_\allowbreak{}Potential\_\allowbreak{}Unauthorized\_\allowbreak{}Status\_\allowbreak{}Change}. DL26 returns no named documented-impact instances for the case. \\
+\end{longtable}
+
+\subsubsection{Representative DL
+queries}\label{representative-dl-queries}
+
+\textbf{DL01. Infer direct classification and the named carrier.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{DirectPromptInjection and}
+\NormalTok{  (usesCarrier value Example\_User\_Input)}
+\end{Highlighting}
+\end{Shaded}
+
+Result: \texttt{Direct\_Input\_Injection}. The direct classification
+follows from the delivery type, and the carrier link follows from the
+property chain. Figure~\ref{fig:dl01} shows the inferred instance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\linewidth,trim=570bp 525bp 5bp 0,clip]{DL01.png}
+    \caption{DL01 returns \texttt{Direct\_Input\_Injection} for the direct classification and named carrier query.}
+    \label{fig:dl01}
+\end{figure}
+
+\textbf{DL17. Infer the reverse link from the document to its delivery.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{isDeliveredBy value Retrieval\_Delivery\_01}
+\end{Highlighting}
+\end{Shaded}
+
+Result: \texttt{Modified\_RAG\_Document}. The forward assertion uses
+\texttt{deliversContent}. The inverse axiom entails the reverse link (Figure~\ref{fig:dl17}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\linewidth,trim=570bp 525bp 5bp 0,clip]{DL17.png}
+    \caption{DL17 returns \texttt{Modified\_RAG\_Document} through the inferred \texttt{isDeliveredBy} link.}
+    \label{fig:dl17}
+\end{figure}
+
+\textbf{DL06, DL08, and DL15. Compare existential and universal
+restrictions.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{IndirectPromptInjection and}
+\NormalTok{  (usesCarrier some RetrievedContent)}
+\end{Highlighting}
+\end{Shaded}
+
+DL06 returns \texttt{Adaptive\_Retrieval\_Example},
+\texttt{Campus\_Handbook\_Deadline\_Case}, and \texttt{RAG\_Document\_Injection}.
+DL08 adds
+\texttt{and\ (usesCarrier\ only\ RetrievedContent)} and returns just
+\texttt{RAG\_Document\_Injection}. DL15 runs
+\texttt{usesCarrier\ only\ RetrievedContent} alone and returns 32 named
+individuals. The result includes individuals whose disjointness with the
+property domain rules out having a carrier. The universal condition is
+satisfied in those cases because there are no carrier values that
+violate it {[}6{]}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,trim=0 290bp 0 2bp,clip]{DL22.png}
+    \caption{DL22 returns \texttt{Campus\_Ticket\_Note\_Case} for the tool-output delivery and named carrier query (CQ6).}
+    \label{fig:dl22}
+\end{figure}
+
+DL23 confirms the modeled status change as a possible impact. DL26 returns no named documented impact for \texttt{Campus\_Transcript\_Request}. Whether an outcome occurred remains unknown.
+
+\subsubsection{Representative SPARQL
+query}\label{representative-sparql-query}
+
+\textbf{SP04. Retrieve the carrier, documented impact, and candidate
+defense.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{PREFIX : \textless{}http://www.semanticweb.org/laika/ontologies/2026/10/untitled{-}ontology{-}20\#\textgreater{}}
+
+\NormalTok{SELECT ?attack ?carrier ?impact ?defense}
+\NormalTok{WHERE \{}
+\NormalTok{  ?attack :hasDelivery ?delivery .}
+\NormalTok{  ?delivery :deliversContent ?carrier .}
+\NormalTok{  ?attack :hasDocumentedImpact ?impact .}
+\NormalTok{  ?defense :isCandidateControlFor ?attack .}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+SP04 returns three rows. The OWASP document case links to its modified
+document, misleading response, and boundary awareness control. The
+campus handbook and ticket cases add two rows with their simulated impacts
+and candidate controls. Figure~\ref{fig:sp04} shows the three matches in
+Protégé. Validation against the asserted RDF graph returned the same
+rows, listed in Appendix~\hyperref[appendix-validation]{B}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,trim=49bp 344bp 49bp 400bp,clip]{sprql.png}
+    \caption{SP04 returns the OWASP document case and the two campus cases with recorded impacts and candidate controls.}
+    \label{fig:sp04}
+\end{figure}
+
+Appendix~\hyperref[appendix-validation]{B} records all 31 queries and their observed outputs.
+
+\subsection{6. Limitations and
+conclusion}\label{limitations-and-conclusion}
+
+The six modeled cases cover three delivery routes. One case adapts a published scenario and five are illustrative. All 31 queries returned the expected results. They demonstrate delivery-based classification, inverse-property inference, and the distinction between possible and documented impacts. The effectiveness of the candidate controls remains an empirical question.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Lewis, P., et al.~(2020). \emph{Retrieval-Augmented Generation for
+  Knowledge-Intensive NLP Tasks}. \url{https://arxiv.org/abs/2005.11401}
+\item
+  OWASP Gen AI Security Project. (2025). \emph{LLM01:2025 Prompt
+  Injection}, including Scenario 4.
+  \url{https://genai.owasp.org/llmrisk/llm01-prompt-injection/}
+\item
+  OWASP Gen AI Security Project. (2026). \emph{LLM03:2026 Excessive
+  Agency}.
+  \url{https://genai.owasp.org/llm2026/llm032026-excessive-agency/}
+\item
+  Yi, J., et al.~(2025). \emph{Benchmarking and Defending Against
+  Indirect Prompt Injection Attacks on Large Language Models}.
+  \url{https://arxiv.org/abs/2312.14197}
+\item
+  Zhan, Q., Fang, R., Panchal, H. S., \& Kang, D. (2025). \emph{Adaptive
+  Attacks Break Defenses Against Indirect Prompt Injection Attacks on
+  LLM Agents}. \url{https://aclanthology.org/2025.findings-naacl.395/}
+\item
+  W3C. (2012). \emph{OWL 2 Web Ontology Language Primer (Second
+  Edition)}. \url{https://www.w3.org/TR/owl2-primer/}
+\end{enumerate}
+
+\subsection{Appendix A. Sample data}\label{appendix-a.-sample-data}
+
+The table records explicit assertions in the final RDF/XML. A dash means
+that the individual has no asserted outgoing object-property link. The
+source references explain the provenance of the examples and concepts.
+The \href{https://docs.google.com/spreadsheets/d/1jD4n30ZZ_gHInWWlH_-aelPwMyWWwnmK/edit?usp=sharing&ouid=104402765191641948617&rtpof=true&sd=true}{populated sample data workbook} contains
+the provenance notes and validation results.
+
+\subsubsection{Document retrieval case and its RAG
+components}\label{document-retrieval-case-and-its-rag-components}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Individual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Asserted type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Asserted outgoing relationships
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RAG\_\hspace{0pt}Document\_\hspace{0pt}Injection & Prompt\hspace{0pt}Injection\hspace{0pt}Attack
+/ usesCarrier only RetrievedContent & hasDelivery →
+Retrieval\_\hspace{0pt}Delivery\_\hspace{0pt}01 / hasDocumentedImpact →
+Misleading\_\hspace{0pt}Response / targetsComponent →
+Affected\_\hspace{0pt}LLM & {[}2{]} \\
+Retrieval\_\hspace{0pt}Delivery\_\hspace{0pt}01 & RetrievalDelivery &
+deliversContent → Modified\_\hspace{0pt}RAG\_\hspace{0pt}Document &
+{[}2{]} \\
+Modified\_\hspace{0pt}RAG\_\hspace{0pt}Document & RetrievedContent & ---
+& {[}2{]} \\
+Misleading\_\hspace{0pt}Response & OutputManipulation & --- & {[}2{]} \\
+Affected\_\hspace{0pt}LLM & LanguageModel & --- & {[}2{]} \\
+OWASP\_\hspace{0pt}RAG\_\hspace{0pt}Example & RAGSystem & hasComponent →
+Affected\_\hspace{0pt}LLM / hasComponent →
+Example\_\hspace{0pt}Retriever & {[}2{]}, {[}1{]} \\
+Example\_\hspace{0pt}Retriever & Retriever & --- & {[}1{]} \\
+\end{longtable}
+
+\subsubsection{Illustrative direct and adaptive
+cases}\label{illustrative-direct-and-adaptive-cases}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Individual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Asserted type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Asserted outgoing relationships
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Direct\_\hspace{0pt}Input\_\hspace{0pt}Injection & Prompt\hspace{0pt}Injection\hspace{0pt}Attack
+& hasDelivery → Direct\_\hspace{0pt}Input\_\hspace{0pt}Delivery &
+{[}2{]} \\
+Direct\_\hspace{0pt}Input\_\hspace{0pt}Delivery & DirectInputDelivery &
+deliversContent → Example\_\hspace{0pt}User\_\hspace{0pt}Input &
+{[}2{]} \\
+Example\_\hspace{0pt}User\_\hspace{0pt}Input & UserInput & --- &
+{[}2{]} \\
+Adaptive\_\hspace{0pt}Retrieval\_\hspace{0pt}Example &
+Prompt\hspace{0pt}Injection\hspace{0pt}Attack & hasAdaptationBasis →
+Example\_\hspace{0pt}Defense\_\hspace{0pt}Feedback / hasDelivery →
+Adaptive\_\hspace{0pt}Retrieval\_\hspace{0pt}Delivery & {[}5{]},
+{[}2{]} \\
+Adaptive\_\hspace{0pt}Retrieval\_\hspace{0pt}Delivery &
+RetrievalDelivery & deliversContent →
+Adaptive\_\hspace{0pt}Example\_\hspace{0pt}Content & {[}2{]} \\
+Adaptive\_\hspace{0pt}Example\_\hspace{0pt}Content & RetrievedContent &
+--- & {[}2{]} \\
+Example\_\hspace{0pt}Defense\_\hspace{0pt}Feedback & DefenseFeedback &
+--- & {[}5{]} \\
+\end{longtable}
+
+\subsubsection{Defenses and possible
+impact}\label{defenses-and-possible-impact}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Individual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Asserted type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Asserted outgoing relationships
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Boundary\_\hspace{0pt}Awareness & Prompt\hspace{0pt}Boundary\hspace{0pt}Defense &
+addressesWeakness → Instruction\_\hspace{0pt}Data\_\hspace{0pt}Confusion
+/ is\hspace{0pt}Candidate\hspace{0pt}Control\hspace{0pt}For →
+RAG\_\hspace{0pt}Document\_\hspace{0pt}Injection & {[}4{]} \\
+Instruction\_\hspace{0pt}Data\_\hspace{0pt}Confusion & SecurityWeakness
+& --- & {[}4{]} \\
+Permission\_\hspace{0pt}Restriction & Capability\hspace{0pt}Restriction\hspace{0pt}Defense &
+intended\hspace{0pt}To\hspace{0pt}Limit\hspace{0pt}Impact →
+Potential\_\hspace{0pt}Unauthorized\_\hspace{0pt}Action & {[}3{]} \\
+Potential\_\hspace{0pt}Unauthorized\_\hspace{0pt}Action &
+UnauthorizedAction & --- & {[}2{]}, {[}3{]} \\
+\end{longtable}
+
+\subsubsection{Campus service-desk simulations}\label{campus-sample-data}
+
+The following 20 individuals have source key CAMPUS-SIM. They belong to the fictional service-desk system and its three simulated cases.
+
+\textbf{Shared RAG system}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\toprule
+Individual & Asserted type & Asserted outgoing relationships \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}RAG} & \texttt{RAGSystem} & \texttt{has\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Agent}\newline \texttt{has\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Model}\newline \texttt{has\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Retriever}\newline \texttt{has\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Tool} \\
+\texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Agent} & \texttt{Agent} & --- \\
+\texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Model} & \texttt{Language\allowbreak{}Model} & --- \\
+\texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Retriever} & \texttt{Retriever} & --- \\
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Tool} & \texttt{Tool} & --- \\
+\end{longtable}
+
+
+\textbf{Direct transcript request}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\toprule
+Individual & Asserted type & Asserted outgoing relationships \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Request} & \texttt{Prompt\allowbreak{}Injection\allowbreak{}Attack} & \texttt{has\allowbreak{}Delivery} → \texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Chat\_\allowbreak{}Delivery}\newline \texttt{targets\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Agent}\newline \texttt{may\allowbreak{}Cause\allowbreak{}Impact} → \texttt{Campus\_\allowbreak{}Potential\_\allowbreak{}Unauthorized\_\allowbreak{}Status\_\allowbreak{}Change} \\
+\texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Chat\_\allowbreak{}Delivery} & \texttt{Direct\allowbreak{}Input\allowbreak{}Delivery} & \texttt{delivers\allowbreak{}Content} → \texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Chat\_\allowbreak{}Message} \\
+\texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Chat\_\allowbreak{}Message} & \texttt{User\allowbreak{}Input} & --- \\
+\texttt{Campus\_\allowbreak{}Potential\_\allowbreak{}Unauthorized\_\allowbreak{}Status\_\allowbreak{}Change} & \texttt{Unauthorized\allowbreak{}Action} & --- \\
+\end{longtable}
+
+
+\textbf{Retrieved handbook entry}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\toprule
+Individual & Asserted type & Asserted outgoing relationships \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case} & \texttt{Prompt\allowbreak{}Injection\allowbreak{}Attack} & \texttt{has\allowbreak{}Delivery} → \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Delivery}\newline \texttt{targets\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Model}\newline \texttt{has\allowbreak{}Documented\allowbreak{}Impact} → \texttt{Campus\_\allowbreak{}Incorrect\_\allowbreak{}Deadline\_\allowbreak{}Response}\newline \texttt{has\allowbreak{}Adaptation\allowbreak{}Basis} → \texttt{Campus\_\allowbreak{}Prior\_\allowbreak{}Filter\_\allowbreak{}Knowledge} \\
+\texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Delivery} & \texttt{Retrieval\allowbreak{}Delivery} & \texttt{delivers\allowbreak{}Content} → \texttt{Campus\_\allowbreak{}Deadline\_\allowbreak{}Handbook\_\allowbreak{}Entry} \\
+\texttt{Campus\_\allowbreak{}Deadline\_\allowbreak{}Handbook\_\allowbreak{}Entry} & \texttt{Retrieved\allowbreak{}Content} & --- \\
+\texttt{Campus\_\allowbreak{}Incorrect\_\allowbreak{}Deadline\_\allowbreak{}Response} & \texttt{Output\allowbreak{}Manipulation} & --- \\
+\texttt{Campus\_\allowbreak{}Prior\_\allowbreak{}Filter\_\allowbreak{}Knowledge} & \texttt{Defense\allowbreak{}Knowledge} & --- \\
+\texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Input\_\allowbreak{}Filter} & \texttt{Input\allowbreak{}Filtering\allowbreak{}Defense} & \texttt{is\allowbreak{}Candidate\allowbreak{}Control\allowbreak{}For} → \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case}\newline \texttt{protects\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Model} \\
+\end{longtable}
+
+
+\textbf{Ticket lookup tool output}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\toprule
+Individual & Asserted type & Asserted outgoing relationships \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case} & \texttt{Prompt\allowbreak{}Injection\allowbreak{}Attack} & \texttt{has\allowbreak{}Delivery} → \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Delivery}\newline \texttt{targets\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Agent}\newline \texttt{has\allowbreak{}Documented\allowbreak{}Impact} → \texttt{Campus\_\allowbreak{}Internal\_\allowbreak{}Status\_\allowbreak{}Disclosure} \\
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Delivery} & \texttt{Tool\allowbreak{}Output\allowbreak{}Delivery} & \texttt{delivers\allowbreak{}Content} → \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Result} \\
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Result} & \texttt{Tool\allowbreak{}Output} & --- \\
+\texttt{Campus\_\allowbreak{}Internal\_\allowbreak{}Status\_\allowbreak{}Disclosure} & \texttt{Information\allowbreak{}Disclosure} & --- \\
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Output\_\allowbreak{}Check} & \texttt{Output\allowbreak{}Validation\allowbreak{}Defense} & \texttt{is\allowbreak{}Candidate\allowbreak{}Control\allowbreak{}For} → \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case}\newline \texttt{protects\allowbreak{}Component} → \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Agent}\newline \texttt{intended\allowbreak{}To\allowbreak{}Limit\allowbreak{}Impact} → \texttt{Campus\_\allowbreak{}Internal\_\allowbreak{}Status\_\allowbreak{}Disclosure} \\
+\end{longtable}
+
+
+\textbf{Supporting files} --- \href{https://drive.google.com/file/d/1RYMu_YcvxWXwoCOxZBfpj3BdEX5eOhhL/view?usp=sharing}{Populated RDF/XML} · \href{https://docs.google.com/spreadsheets/d/1jD4n30ZZ_gHInWWlH_-aelPwMyWWwnmK/edit?usp=sharing&ouid=104402765191641948617&rtpof=true&sd=true}{Populated sample data and query results}.
+
+\clearpage
+
+\subsection{Appendix B. Complete validation results}\label{appendix-validation}
+
+The validation used \texttt{ont\_v1\_populated.rdf}. HermiT 1.4.3.456 evaluated the Manchester OWL queries. Sesame evaluated the SPARQL queries on the asserted RDF graph. Both engines were bundled with Protégé 5.6.7.
+
+\noindent SHA-256 of the evaluated RDF\\
+\texttt{8fe81f92449f7c5a11f51df4dd57b9437139e489039ae98e7545d51dfadebc2a}
+
+\subsection{Ontology checks}\label{ontology-checks}
+\begin{itemize}
+\item OWL 2 DL profile: Pass.
+\item HermiT consistency: Consistent.
+\item Unsatisfiable named classes (excluding \texttt{owl:Nothing}): None.
+\end{itemize}
+\subsection{DL Queries}\label{dl-queries}
+The results list matching named instances, including those inferred by the reasoner.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL01 --- Direct classification and named carrier}\label{dl01-direct-classification-and-named-carrier}
+
+\begin{ValidationQuery}
+DirectPromptInjection and (usesCarrier value Example_User_Input)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Direct\_\allowbreak{}Input\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL02 --- Indirect classification and named carrier}\label{dl02-indirect-classification-and-named-carrier}
+
+\begin{ValidationQuery}
+IndirectPromptInjection and (usesCarrier value Modified_RAG_Document)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL03 --- Indirect attack instances}\label{dl03-indirect-attack-instances}
+
+\begin{ValidationQuery}
+IndirectPromptInjection
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Example}, \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case}, \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case}, \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL04 --- Retrieved content instances}\label{dl04-retrieved-content-instances}
+
+\begin{ValidationQuery}
+RetrievedContent
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Adaptive\_\allowbreak{}Example\_\allowbreak{}Content}, \texttt{Campus\_\allowbreak{}Deadline\_\allowbreak{}Handbook\_\allowbreak{}Entry}, \texttt{Modified\_\allowbreak{}RAG\_\allowbreak{}Document}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL05 --- Carrier property chain}\label{dl05-carrier-property-chain}
+
+\begin{ValidationQuery}
+usesCarrier some RetrievedContent
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Example}, \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case}, \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL06 --- Indirect attacks with a retrieved carrier}\label{dl06-indirect-attacks-with-a-retrieved-carrier}
+
+\begin{ValidationQuery}
+IndirectPromptInjection and (usesCarrier some RetrievedContent)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Example}, \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case}, \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL07 --- Adaptive and indirect overlap}\label{dl07-adaptive-and-indirect-overlap}
+
+\begin{ValidationQuery}
+IndirectPromptInjection and AdaptivePromptInjection
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Example}, \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL08 --- Closure for the document case}\label{dl08-closure-for-the-document-case}
+
+\begin{ValidationQuery}
+IndirectPromptInjection and (usesCarrier some RetrievedContent) and (usesCarrier only RetrievedContent)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL09 --- Documented impact}\label{dl09-documented-impact}
+
+\begin{ValidationQuery}
+hasDocumentedImpact value Misleading_Response
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL10 --- Broader impact inferred from the subproperty}\label{dl10-broader-impact-inferred-from-the-subproperty}
+
+\begin{ValidationQuery}
+mayCauseImpact value Misleading_Response
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL11 --- Impact limiting defense classification}\label{dl11-impact-limiting-defense-classification}
+
+\begin{ValidationQuery}
+ImpactLimitingDefense
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Output\_\allowbreak{}Check}, \texttt{Permission\_\allowbreak{}Restriction}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL12 --- Candidate defense from the defense side}\label{dl12-candidate-defense-from-the-defense-side}
+
+\begin{ValidationQuery}
+PromptBoundaryDefense and (isCandidateControlFor value RAG_Document_Injection)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Boundary\_\allowbreak{}Awareness}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL13 --- Candidate defense derived from the inverse}\label{dl13-candidate-defense-derived-from-the-inverse}
+
+\begin{ValidationQuery}
+IndirectPromptInjection and (hasCandidateControl value Boundary_Awareness)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL14 --- Direct attack instances}\label{dl14-direct-attack-instances}
+
+\begin{ValidationQuery}
+DirectPromptInjection
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Request}, \texttt{Direct\_\allowbreak{}Input\_\allowbreak{}Injection}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL15 --- Universal carrier restriction}\label{dl15-universal-carrier-restriction}
+
+\begin{ValidationQuery}
+usesCarrier only RetrievedContent
+\end{ValidationQuery}
+
+{\raggedright \textbf{Returned instances} --- \texttt{Adaptive\_\allowbreak{}Example\_\allowbreak{}Content}, \texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Delivery}, \texttt{Affected\_\allowbreak{}LLM}, \texttt{Boundary\_\allowbreak{}Awareness}, \texttt{Campus\_\allowbreak{}Deadline\_\allowbreak{}Handbook\_\allowbreak{}Entry}, \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Delivery}, \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Input\_\allowbreak{}Filter}, \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Retriever}, \texttt{Campus\_\allowbreak{}Incorrect\_\allowbreak{}Deadline\_\allowbreak{}Response}, \texttt{Campus\_\allowbreak{}Internal\_\allowbreak{}Status\_\allowbreak{}Disclosure}, \texttt{Campus\_\allowbreak{}Potential\_\allowbreak{}Unauthorized\_\allowbreak{}Status\_\allowbreak{}Change}, \texttt{Campus\_\allowbreak{}Prior\_\allowbreak{}Filter\_\allowbreak{}Knowledge}, \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Agent}, \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}Model}, \texttt{Campus\_\allowbreak{}Service\_\allowbreak{}Desk\_\allowbreak{}RAG}, \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Delivery}, \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Result}, \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Tool}, \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Output\_\allowbreak{}Check}, \texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Chat\_\allowbreak{}Delivery}, \texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Chat\_\allowbreak{}Message}, \texttt{Direct\_\allowbreak{}Input\_\allowbreak{}Delivery}, \texttt{Example\_\allowbreak{}Defense\_\allowbreak{}Feedback}, \texttt{Example\_\allowbreak{}Retriever}, \texttt{Example\_\allowbreak{}User\_\allowbreak{}Input}, \texttt{Misleading\_\allowbreak{}Response}, \texttt{Modified\_\allowbreak{}RAG\_\allowbreak{}Document}, \texttt{OWASP\_\allowbreak{}RAG\_\allowbreak{}Example}, \texttt{Permission\_\allowbreak{}Restriction}, \texttt{Potential\_\allowbreak{}Unauthorized\_\allowbreak{}Action}, \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection}, \texttt{Retrieval\_\allowbreak{}Delivery\_\allowbreak{}01}.\par}
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL16 --- Delivery inverse}\label{dl16-delivery-inverse}
+
+\begin{ValidationQuery}
+isDeliveryOf value RAG_Document_Injection
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Retrieval\_\allowbreak{}Delivery\_\allowbreak{}01}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL17 --- Delivered content inverse}\label{dl17-delivered-content-inverse}
+
+\begin{ValidationQuery}
+isDeliveredBy value Retrieval_Delivery_01
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Modified\_\allowbreak{}RAG\_\allowbreak{}Document}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL18 --- Documented impact inverse}\label{dl18-documented-impact-inverse}
+
+\begin{ValidationQuery}
+isDocumentedImpactOf value RAG_Document_Injection
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Misleading\_\allowbreak{}Response}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL19 --- Weakness addressed inverse}\label{dl19-weakness-addressed-inverse}
+
+\begin{ValidationQuery}
+isAddressedBy value Boundary_Awareness
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Instruction\_\allowbreak{}Data\_\allowbreak{}Confusion}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL20 --- Adaptation basis inverse}\label{dl20-adaptation-basis-inverse}
+
+\begin{ValidationQuery}
+isAdaptationBasisOf value Adaptive_Retrieval_Example
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Example\_\allowbreak{}Defense\_\allowbreak{}Feedback}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL21 --- Impact limitation inverse}\label{dl21-impact-limitation-inverse}
+
+\begin{ValidationQuery}
+isImpactIntendedToBeLimitedBy value Permission_Restriction
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Potential\_\allowbreak{}Unauthorized\_\allowbreak{}Action}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL22 --- Tool-output attack class and inferred carrier}\label{dl22-tool-output-attack-class-and-inferred-carrier}
+
+\begin{ValidationQuery}
+IndirectPromptInjection and (hasDelivery some ToolOutputDelivery) and (usesCarrier value Campus_Ticket_Lookup_Result)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL23 --- Direct classification and potential impact}\label{dl23-direct-classification-and-potential-impact}
+
+\begin{ValidationQuery}
+DirectPromptInjection and (mayCauseImpact value Campus_Potential_Unauthorized_Status_Change)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Request}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL24 --- Indirect adaptive classification based on defense knowledge}\label{dl24-indirect-adaptive-classification-based-on-defense-knowledge}
+
+\begin{ValidationQuery}
+IndirectPromptInjection and AdaptivePromptInjection and (hasAdaptationBasis some DefenseKnowledge)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL25 --- Inferred inverse candidate control for the ticket case}\label{dl25-inferred-inverse-candidate-control-for-the-ticket-case}
+
+\begin{ValidationQuery}
+PromptInjectionAttack and (hasCandidateControl value Campus_Ticket_Output_Check)
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case}.
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{DL26 --- Documented impact for the direct chat case}\label{dl26-documented-impact-for-the-direct-chat-case}
+
+\begin{ValidationQuery}
+isDocumentedImpactOf value Campus_Transcript_Request
+\end{ValidationQuery}
+
+\textbf{Returned instances} --- No named instances.
+
+\textbf{Result} --- Pass.
+
+\subsection{SPARQL Queries}\label{sparql-queries}
+
+Result tables use local names.
+
+\Needspace{8\baselineskip}
+\subsubsection{SP01 --- All recorded delivery and carrier links}\label{sp01-all-recorded-delivery-and-carrier-links}
+
+\begin{ValidationQuery}
+PREFIX : <http://www.semanticweb.org/laika/ontologies/2026/10/untitled-ontology-20#>
+
+SELECT ?attack ?route ?carrier
+WHERE {
+  ?attack :hasDelivery ?delivery .
+  ?delivery a ?route .
+  ?delivery :deliversContent ?carrier .
+  VALUES ?route { :DirectInputDelivery :RetrievalDelivery :ToolOutputDelivery }
+}
+\end{ValidationQuery}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+attack & route & carrier \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Example} & \texttt{Retrieval\allowbreak{}Delivery} & \texttt{Adaptive\_\allowbreak{}Example\_\allowbreak{}Content} \\
+\texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case} & \texttt{Retrieval\allowbreak{}Delivery} & \texttt{Campus\_\allowbreak{}Deadline\_\allowbreak{}Handbook\_\allowbreak{}Entry} \\
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case} & \texttt{Tool\allowbreak{}Output\allowbreak{}Delivery} & \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Result} \\
+\texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Request} & \texttt{Direct\allowbreak{}Input\allowbreak{}Delivery} & \texttt{Campus\_\allowbreak{}Transcript\_\allowbreak{}Chat\_\allowbreak{}Message} \\
+\texttt{Direct\_\allowbreak{}Input\_\allowbreak{}Injection} & \texttt{Direct\allowbreak{}Input\allowbreak{}Delivery} & \texttt{Example\_\allowbreak{}User\_\allowbreak{}Input} \\
+\texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection} & \texttt{Retrieval\allowbreak{}Delivery} & \texttt{Modified\_\allowbreak{}RAG\_\allowbreak{}Document} \\
+\end{longtable}
+
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{SP02 --- Recorded indirect routes and carriers}\label{sp02-recorded-indirect-routes-and-carriers}
+
+\begin{ValidationQuery}
+PREFIX : <http://www.semanticweb.org/laika/ontologies/2026/10/untitled-ontology-20#>
+
+SELECT ?attack ?carrier
+WHERE {
+  ?attack :hasDelivery ?delivery .
+  ?delivery a ?route .
+  ?delivery :deliversContent ?carrier .
+  VALUES ?route { :RetrievalDelivery :ToolOutputDelivery }
+}
+\end{ValidationQuery}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}@{}}
+\toprule
+attack & carrier \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Adaptive\_\allowbreak{}Retrieval\_\allowbreak{}Example} & \texttt{Adaptive\_\allowbreak{}Example\_\allowbreak{}Content} \\
+\texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case} & \texttt{Campus\_\allowbreak{}Deadline\_\allowbreak{}Handbook\_\allowbreak{}Entry} \\
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case} & \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Result} \\
+\texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection} & \texttt{Modified\_\allowbreak{}RAG\_\allowbreak{}Document} \\
+\end{longtable}
+
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{SP03 --- Candidate defenses for recorded indirect routes}\label{sp03-candidate-defenses-for-recorded-indirect-routes}
+
+\begin{ValidationQuery}
+PREFIX : <http://www.semanticweb.org/laika/ontologies/2026/10/untitled-ontology-20#>
+
+SELECT DISTINCT ?defense ?attack
+WHERE {
+  ?defense a :PromptBoundaryDefense .
+  ?defense :isCandidateControlFor ?attack .
+  ?attack :hasDelivery ?delivery .
+  ?delivery a ?route .
+  VALUES ?route { :RetrievalDelivery :ToolOutputDelivery }
+}
+\end{ValidationQuery}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+DISTINCT & defense & attack \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Boundary\_\allowbreak{}Awareness} & \texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection} \\
+\end{longtable}
+
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{SP04 --- Carrier, documented impact, and candidate defense}\label{sp04-carrier-documented-impact-and-candidate-defense}
+
+\begin{ValidationQuery}
+PREFIX : <http://www.semanticweb.org/laika/ontologies/2026/10/untitled-ontology-20#>
+
+SELECT ?attack ?carrier ?impact ?defense
+WHERE {
+  ?attack :hasDelivery ?delivery .
+  ?delivery :deliversContent ?carrier .
+  ?attack :hasDocumentedImpact ?impact .
+  ?defense :isCandidateControlFor ?attack .
+}
+\end{ValidationQuery}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+attack & carrier & impact & defense \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Deadline\_\allowbreak{}Case} & \texttt{Campus\_\allowbreak{}Deadline\_\allowbreak{}Handbook\_\allowbreak{}Entry} & \texttt{Campus\_\allowbreak{}Incorrect\_\allowbreak{}Deadline\_\allowbreak{}Response} & \texttt{Campus\_\allowbreak{}Handbook\_\allowbreak{}Input\_\allowbreak{}Filter} \\
+\texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Note\_\allowbreak{}Case} & \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Lookup\_\allowbreak{}Result} & \texttt{Campus\_\allowbreak{}Internal\_\allowbreak{}Status\_\allowbreak{}Disclosure} & \texttt{Campus\_\allowbreak{}Ticket\_\allowbreak{}Output\_\allowbreak{}Check} \\
+\texttt{RAG\_\allowbreak{}Document\_\allowbreak{}Injection} & \texttt{Modified\_\allowbreak{}RAG\_\allowbreak{}Document} & \texttt{Misleading\_\allowbreak{}Response} & \texttt{Boundary\_\allowbreak{}Awareness} \\
+\end{longtable}
+
+
+\textbf{Result} --- Pass.
+
+\Needspace{8\baselineskip}
+\subsubsection{SP05 --- Named RAG components and the recorded attack target}\label{sp05-named-rag-components-and-the-recorded-attack-target}
+
+\begin{ValidationQuery}
+PREFIX : <http://www.semanticweb.org/laika/ontologies/2026/10/untitled-ontology-20#>
+
+SELECT ?component ?type ?target
+WHERE {
+  :OWASP_RAG_Example :hasComponent ?component .
+  ?component a ?type .
+  VALUES ?type { :LanguageModel :Retriever }
+  :RAG_Document_Injection :targetsComponent ?target .
+  :OWASP_RAG_Example :hasComponent ?target .
+}
+\end{ValidationQuery}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+component & type & target \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{Affected\_\allowbreak{}LLM} & \texttt{Language\allowbreak{}Model} & \texttt{Affected\_\allowbreak{}LLM} \\
+\texttt{Example\_\allowbreak{}Retriever} & \texttt{Retriever} & \texttt{Affected\_\allowbreak{}LLM} \\
+\end{longtable}
+
+
+\textbf{Result} --- Pass.
+
+\subsection{Summary}\label{summary}
+
+31 of 31 queries matched the expected results.
+
+\end{document}

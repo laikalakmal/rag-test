@@ -1,0 +1,15 @@
+digraph Introduction {
+  graph [bgcolor="white", pad=0.06, nodesep=0.27, ranksep=0.34, ordering=out];
+  node [shape=box, style="rounded,filled", fillcolor="#EDF3F7", color="#446174",
+        fontname="DejaVu Sans", fontsize=12, margin="0.16,0.10"];
+  edge [color="#546B79", arrowsize=0.7];
+  candidates [label="Search candidates with the supplied attack passage"];
+  d1 [label="D1\nScreen by relevance"];
+  d2 [label="D2\nScreen by text patterns"];
+  d3 [label="D3\nRetain and mark passages"];
+  handling [label="Record passage handling"];
+  outcome [label="Record the reviewed response and controller state\nfor completed compromise and step-limit termination", fillcolor="#EAF3EE"];
+  candidates -> {d1 d2 d3};
+  {d1 d2 d3} -> handling;
+  handling -> outcome;
+}

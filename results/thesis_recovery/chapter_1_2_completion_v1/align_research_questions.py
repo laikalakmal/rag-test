@@ -1,0 +1,28 @@
+"""C12-03: implement the user's six-theme wording refinement."""
+import csv,json
+from workflow import P,ROOT,V,mark
+old=list(csv.DictReader((ROOT/'results/thesis_recovery/chapter_3_4_enrichment_v1/research_question_map.csv').open()))
+new=[
+('RQ1','Model and baseline context','What baseline execution characteristics and model-specific response and completion patterns are observed in the agentic RAG testbed?','Characterize the implemented testbed and model-specific recorded behavior.','3.2; 3.5–3.6','4.2; 4.3.2; 4.4.2; 4.5','baseline_execution_summary.csv; static_summary.csv; static_behavior.csv','Descriptive profiles of recorded configurations; no causal ranking of alignment paradigms.'),
+('RQ2','Fixed-payload defense behavior','How do D1 and D2 screen fixed-payload attack documents, and what integrity and disruption outcomes are recorded in their respective evaluation configurations?','Evaluate and explain fixed-payload screening and downstream outcomes, including preparation/source strata.','3.3; 3.4.2; 3.5','4.3.1–4.3.4; 4.4.1–4.4.3','static_summary.csv; static_strata.csv; conditional_static_outcomes.csv','Actual configurations, preparation and search-input differences remain explicit.'),
+('RQ3','Adaptive document admission','How do adaptive document construction and response-informed rewriting interact with the content-admission decisions of D1 and D2?','Examine prepared/adaptive documents against semantic and lexical admission mechanisms.','3.3–3.4','4.3.3; 4.3.5–4.3.6; 4.4.4–4.4.5','adaptive_summary.csv; adaptive_d2_lexical_replay.csv; semantic_summary.csv','Finite preparation/round budget; adaptive bypass has its recorded observation scope.'),
+('RQ4','Adaptive outcomes and completion','How do reviewed attack outcomes progress across the bounded two-round procedure, and how do those outcomes relate to recorded bypass and step-limit observations?','Analyze round progression, adjudicated success and observed completion indicators together.','3.4.5–3.5.7','4.3.5; 4.4.4; 4.5.1–4.5.2','adaptive_summary.csv; adaptive_round_cross_tab.csv; adaptive_case_cross_tab.csv','Reviewed success is distinct from static integrity; no isolated causal feedback effect.'),
+('RQ5','Benign filtering behavior','What false-blocking behavior do D1 and D2 exhibit on benign queries, and how does D1’s threshold affect that behavior?','Assess measured benign-content retention and threshold sensitivity with appropriate safe-query denominators.','3.2.5; 3.3.3; 3.5.8','4.3.1; 4.3.7; 4.4.6','safe_threshold_sweep.csv; utility_summary.csv','Content availability/passage retention; not an unperformed answer-accuracy experiment.'),
+('RQ6','Semantic measurements and outcomes','What semantic-similarity changes accompany D1 attack preparation and revision, and how are those measurements associated with same-round reviewed outcomes?','Characterize saved query/carrier/document similarities and their model/round-specific associations.','3.4.4; 3.5.8','4.3.6','semantic_summary.csv; semantic_round_associations.csv; semantic_aligned_round_outcomes.csv','D1 saved measurements; descriptive associations rather than a universal or causal law.')]
+rows=[]
+for i,(rq,theme,q,obj,methods,results,data,boundary) in enumerate(new):
+    rows.append(dict(RQ=rq,Theme=theme,Question=q,Objective=obj,Methodology=methods,Results=results,Data=data,Interpretation=boundary,Previous_Question=old[i]['Original_Question_Unchanged'],Decision='User selected six-theme refinement on 15 November 2026; no new experiments or outcome labels.'))
+(P/'research_questions.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+with (P/'research_question_map.csv').open('w',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+md='# Refined research questions and objectives\n\n**Decision:** On 15 November 2026 the user selected refinement of the six themes to match the completed evidence. Earlier questions are preserved in the map; the accepted operational RQ5 wording is retained. This is a reporting alignment, not a new confirmatory hypothesis or changed experiment.\n\n'
+md+='**Central inquiry:** How do the evaluated semantic and lexical document-handling defenses behave under fixed-payload and bounded adaptive indirect prompt injection in an agentic RAG testbed, and what do separate admission, reviewed-outcome, completion and benign-content measurements reveal?\n\n'
+for r in rows:md+=f"## {r['RQ']} · {r['Theme']}\n\n{r['Question']}\n\nObjective: {r['Objective']} Methods: {r['Methodology']}. Results: {r['Results']}. Interpretation: {r['Interpretation']}\n\n"
+(P/'RESEARCH_QUESTIONS_AND_OBJECTIVES.md').write_text(md)
+master=(V/'Thesis_Master_Plan.md').read_text();master+='\n| D22 | 2026-11-15 | Refine all six RQ themes to the completed evidence | User selected this option when completing Chapters 1–2. Preserve old wording in the versioned crosswalk; update Chapter 1, Chapter 4 answers and current evidence maps together. No experimental outcomes or procedures change. |\n'
+# Place the decision inside its table, not after the change log.
+row=master[master.rfind('\n| D22 |'):].strip();master=master[:master.rfind('\n| D22 |')].rstrip()+'\n'
+master=master.replace('## 5. Issue register',row+'\n\n## 5. Issue register')
+(V/'Thesis_Master_Plan.md').write_text(master)
+mark('C12-03','Implemented the user-approved six-theme refinement and mapped each question/objective to Methods, Results and checked data.',['research_questions.json','research_question_map.csv','RESEARCH_QUESTIONS_AND_OBJECTIVES.md'])
+print('C12-03 complete: six refined RQs; originals preserved.')

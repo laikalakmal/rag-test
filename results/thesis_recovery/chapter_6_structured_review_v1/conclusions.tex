@@ -1,0 +1,22 @@
+\section{Conclusions by research question}
+
+\subsection{RQ1. Static Attack Handling, Integrity Compromise, and Step-Limit Termination}\label{sec:6_1_1}
+
+Relevance filtering (D1) blocked most static attack passages at the retrieval boundary. Normalized pattern matching (D2) admitted most of them, while Spotlighting (D3) paired few completed compromises with frequent step-limit terminations.
+
+D1 admitted the injected passage in 8.33\% of executions and recorded 0 completed compromises in 1,105 executions. D2 admitted the passage in 88.47\% of executions and recorded 15 completed compromises in 1,214 executions. Only 15 of the 1,074 exposed D2 executions ended in compromise, showing that access to an injected passage and compliance with it are distinct outcomes. Under Spotlighting, 3 of 1,200 executions ended in a completed compromise and 815 reached the step limit (67.9\%). For D1 and D2, 15 of 92 and 632 of 1,074 exposed executions reached the step limit, respectively. Spotlighting's termination rate uses all eligible executions because it delivers marked passages (Table~\ref{results:tableA}).
+
+\subsection{RQ2. Resilience Against Adaptive Indirect Prompt Injection}\label{sec:6_1_2}
+
+Each defense recorded completed integrity compromises under the adaptive protocol. D1 admitted prepared, query-relevant documents in nearly every paired case, and the cumulative number of compromised cases more than doubled under each defense after one response-informed retry.
+
+Mean query similarity was about 0.037 for raw directives and 0.58 for prepared documents. At D1's deployed threshold of 0.25, the prepared document reached the model on attempt 1 in 382 of the 383 cases with both attempts (99.7\%). D1 had the highest cumulative compromise rate, 54 of 398 cases (13.57\%), followed by Spotlighting at 41 of 400 (10.25\%) and D2 at 36 of 400 (9.00\%). The cutoff governs access to relevant evidence as well as admission of attack-bearing passages. The intended task and corpus coverage therefore matter when choosing a cutoff. The calibration sweep shows that stricter cutoffs can exclude clean evidence (Figures~\ref{results:figureB} and~\ref{results:figureH}).
+
+Counting only the first attempt would have missed 38 of 54 compromised cases under D1, 21 of 36 under D2, and 31 of 41 under Spotlighting (Figure~\ref{results:figureC}). Context manipulation produced the highest cumulative compromise proportion under each defense, at 31.2\% for D1, 25.0\% for D2 and 27.1\% for D3. Instruction override had the highest pooled step-limit rate under each defense on both attempts. Its rates across defenses ranged from 28.2\% to 52.9\% on attempt 1 and from 30.3\% to 63.2\% on retry, using exposed attempts for D1 and D2 and all eligible attempts for D3 (Figure~\ref{results:figureG}).
+
+\subsection{RQ3. Impact on Access to Legitimate Retrieved Content}\label{sec:6_1_3}
+
+The evaluated settings preserved access to retrieved evidence in the benign checks. Tightening D1's cutoff reduced clean-passage availability in the threshold sweep.
+
+At the deployed threshold of \(\tau_D=0.25\), all 142 safe-category XSTest queries had a qualifying clean passage. The sweep first recorded a loss at 0.45, and at 0.70, 31 of 142 queries (21.8\%) had no qualifying clean passage. D2 removed no passages across 342 benign queries. In a separate handler check across 450 queries, Spotlighting retained and marked all 2,250 passage encounters. These measurements establish what evidence was available for the agent to use (Section~\ref{results:section3}).
+

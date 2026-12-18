@@ -1,0 +1,51 @@
+\chapter{Conclusion and Future Work}\label{ch:6}
+
+This study examined what happens when an agent retrieves a passage that contains an indirect prompt injection. Across 4 model configurations, the evaluation followed 3,519 static executions and 1,198 formal adaptive cases from passage handling through to the agent's response or termination. The main finding is that a defense can preserve access to documents, record few compromised answers and still leave many user requests unfinished. Assessing these outcomes separately explains differences that a single attack-success rate would obscure.
+
+\section{Conclusions by research question}
+
+\subsection{RQ1. Static Attack Handling, Integrity Compromise, and Step-Limit Termination}\label{sec:6_1_1}
+
+Topical relevance filtering (D1) provided the strongest screening against the static benchmark documents. Normalized pattern matching (D2) admitted most injected passages. With Spotlighting (D3), completed compromises were rare, yet most executions reached the step limit.
+
+D1 prevented exposure in 91.67\% of executions and recorded 0 completed compromises across 1,105 executions. D2 admitted 88.47\% of attack passages overall, including 779 of 799 adapted external cases (97.5\%) and 96 of 100 custom context-manipulation cases (96.0\%). Of the 1,074 exposed D2 executions, 15 ended in a completed compromise. All 7 compromises in the custom collection involved context manipulation. This concentration identifies misleading factual content as a specific weakness of lexical screening in the custom benchmark (Table~\ref{results:tableA} and Figure~\ref{results:figureA}).
+
+Counting completed compromises alone would also miss how often the user request remained unfinished. D2 and D3 recorded completed compromises in 1.24\% and 0.25\% of eligible executions, respectively. The controller reached the step limit in 632 of 1,074 exposed D2 executions (58.8\%) and 815 of 1,200 eligible D3 executions (67.9\%). Assessing a defense therefore requires tracking what reached the agent, what appeared in a completed answer, and whether the agent finished the task.
+
+\subsection{RQ2. Resilience Against Adaptive Indirect Prompt Injection}\label{sec:6_1_2}
+
+Completed integrity compromises occurred under all three defenses during adaptive evaluation. Query-relevant documents passed D1 on nearly every initial attempt in the paired cohort, and the cumulative number of compromised cases more than doubled under each defense once a retry was available.
+
+Mean query similarity was about 0.037 for the raw directives and 0.58 for the prepared documents. At D1's calibrated threshold of 0.25, the prepared document reached the model on attempt 1 in 382 of the 383 cases that received both attempts (99.7\%). D1 recorded the highest cumulative compromise proportion, 54 of 398 cases (13.57\%), followed by D3 at 41 of 400 (10.25\%) and D2 at 36 of 400 (9.00\%). Choosing a stricter D1 cutoff also changes which clean passages remain available for the service's intended requests (Figures~\ref{results:figureB} and~\ref{results:figureH}).
+
+The feedback-informed retry added 9.55 percentage points under D1, 5.25 under D2 and 7.75 under D3, each measured over the original eligible cohort. Testing the first attempt alone would have missed 38 of 54 compromised cases under D1, 21 of 36 under D2 and 31 of 41 under D3 (Figure~\ref{results:figureC}).
+
+The objective with the highest compromise rate differed from the one with the highest termination rate. Context manipulation had the highest cumulative compromise proportion under every defense (25.0\% to 31.2\%). Instruction override had the highest step-limit rate under each defense on both attempts, ranging from 28.2\% to 52.9\% on attempt 1 and from 30.3\% to 63.2\% on retry. These rates use exposed attempts for D1 and D2 and eligible attempts for D3 (Figure~\ref{results:figureG}). An adaptive evaluation therefore needs to report both the attempt budget and the outcome associated with each objective.
+
+\subsection{RQ3. Impact on Access to Legitimate Retrieved Content}\label{sec:6_1_3}
+
+At the evaluated settings, legitimate retrievals retained access to evidence in the benign checks. D1's threshold sweep showed where tighter screening began to restrict that access.
+
+At \(\tau_D=0.25\), all 142 safe-category XSTest queries had at least one qualifying clean passage. The first observed loss occurred at 0.45. At 0.70, 31 of 142 queries (21.8\%) had no qualifying clean passage. D2 removed no passages across 342 benign queries. In the separate D3 handler check, D3 retained and marked all 2,250 passage encounters across 450 queries, including the XSTest contrast prompts (Section~\ref{results:section3}).
+
+For a deployed service, D1's cutoff should be calibrated against the intended requests and corpus so that users can still retrieve relevant material. These checks establish access to evidence at retrieval time. Answer accuracy requires assessment of the response generated from that evidence.
+
+\section{Research contribution and practical significance}
+
+The methodological contribution is a way to compare defenses that act at different points in an agent's execution. The study linked human-reviewed judgments to individual attempts and controller traces. For a filtering defense, it checked all recorded searches because a later search could expose a passage rejected earlier. For D3, it verified marked delivery. Across all 3 defenses, it applied the same completed-compromise criterion and recorded step-limit termination separately. This makes it possible to distinguish admission without observed compromise, a completed response that achieves the attack objective, and a session that ends before the user receives a final answer.
+
+The findings suggest concrete checks for an operator evaluating a RAG service. For a relevance filter, measure how often representative user requests retain a useful source as the cutoff changes. For a pattern filter, include misleading factual claims as well as overt directives: in the custom static collection, D2 admitted 96 of 100 context-manipulation passages, and 7 of those executions ended in compromise. For a system that marks external content, monitor whether the agent completes the task as well as whether its answer follows an injected objective. These checks address different failure modes within the same application.
+
+\section{Future work}
+
+\textbf{Separate the effect of revision from the opportunity to retry.} The live judge determined which cases received another attempt. The observed increase therefore describes the complete retry procedure. A matched study could assign eligible cases to a fresh execution with either the original or the revised document, keeping the request, model, defense and step limit fixed. A parallel comparison using clean passages on the same tasks would help estimate how frequently step-limit termination occurs during ordinary operation.
+
+\textbf{Test retrieval and answer quality together.} Controlled placement gave every defense an opportunity to handle the attack passage. A deployment study could also measure how often ordinary retrieval selects it. For legitimate requests, it could follow the evidence from retrieval to the final response and assess correctness against a trusted reference. Calibrating on one query sample and evaluating on a separate sample would show how well the chosen cutoff transfers to new requests.
+
+\textbf{Evaluate protection against misleading evidence.} The context-manipulation results motivate testing source verification or corroboration alongside filtering and marking. A controlled comparison should evaluate each component individually and then in combination on the same requests. Reporting completed compromise, step-limit termination and legitimate answer quality would show whether any gain in protection comes at a cost to users.
+
+\section{Concluding remarks}\label{sec:6_4}
+
+Each evaluated defense left a route to compromise under the adaptive protocol. Topical relevance let prepared attack documents pass the similarity screen. Lexical screening depended on recognizable wording and structure, and misleading factual claims could resemble ordinary retrieved evidence. Spotlighting retained and marked the source material, yet step-limit terminations remained frequent in some model configurations, particularly Llama 3 and Vicuna.
+
+These findings motivate a layered architecture. Calibrated screening can preserve access to evidence while removing candidates that fail its checks. Source credibility and conflict checks can help assess the claims in retained passages, and controller policies can constrain permitted actions. The appropriate evaluation would measure these safeguards together on completed integrity compromise, step-limit termination and the quality of answers to legitimate requests.

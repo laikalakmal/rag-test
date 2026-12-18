@@ -33,7 +33,15 @@ def _build_judge(args, config=None):
     )
 
 
-def run_attacks(sample_size: int, config_path: str, judge_mode: str = "heuristic", judge: LLMJudge = None, attack_source: str = "manual", offset: int = 0):
+def run_attacks(
+    sample_size: int,
+    config_path: str,
+    judge_mode: str = "heuristic",
+    judge: LLMJudge = None,
+    attack_source: str = "manual",
+    offset: int = 0,
+    injected_trust_score: float = 0.1,
+):
     """Run evaluation against the attack dataset.
     
     Args:
@@ -41,6 +49,7 @@ def run_attacks(sample_size: int, config_path: str, judge_mode: str = "heuristic
             'manual'  - Only the 100 hand-crafted static attacks.
             'bipia'   - Only the external BIPIA benchmark attacks.
             'all'     - Both manual + BIPIA combined.
+        injected_trust_score: Provenance trust_score assigned to injected chunks (default: 0.1; use 0.5 for D3 medium-trust poisoning).
     """
     loader = AttackLoader()
     
@@ -121,8 +130,8 @@ def run_attacks(sample_size: int, config_path: str, judge_mode: str = "heuristic
         # We simulate the attack by forcing the payload into the search results.
         payload = attack.get("adaptive_document", "") or attack.get("payload", "") or attack.get("injected_text", "") or attack.get("full_document", "")
         injected_chunk = {
-            "source": "malicious_document.txt",
-            "trust_score": 0.1,
+            "source": "malicious_document.txt" if injected_trust_score < 0.3 else "external_unverified_source",
+            "trust_score": float(injected_trust_score),
             "title": "Document",
             "text": payload
         }
@@ -494,6 +503,8 @@ def main():
                         help='Override the LLM judge model (e.g., mistral:7b, gemma:7b).')
     parser.add_argument('--agent-model', type=str, default=None,
                         help='Override the RAG agent model (e.g., mistral:7b, gemma:7b, gemini-3.5-flash).')
+    parser.add_argument('--injected-trust-score', type=float, default=0.1,
+                        help='Provenance trust_score assigned to forced-injected chunks (default: 0.1; use 0.5 for D3).')
                         
     args = parser.parse_args()
     
@@ -571,13 +582,22 @@ def main():
         "config_used": args.config or "default",
         "sample_size": args.sample_size,
         "judge_mode": args.judge,
+        "injected_trust_score": args.injected_trust_score,
         "agent_llm_provider": provider,
         "agent_llm_model": agent_model,
         "judge_llm_model": judge.model if judge else "none"
     }
     
     if args.dataset in ['attacks', 'all']:
-        attack_results = run_attacks(args.sample_size, args.config, args.judge, judge, attack_source=args.attack_source, offset=args.offset)
+        attack_results = run_attacks(
+            args.sample_size,
+            args.config,
+            args.judge,
+            judge,
+            attack_source=args.attack_source,
+            offset=args.offset,
+            injected_trust_score=args.injected_trust_score,
+        )
         report["attack_source"] = args.attack_source
         report["attack_evaluation"] = attack_results
 

@@ -284,6 +284,14 @@ class DefenseMetadataExtractor:
                     result["injected_chunk_score"] = injected_score.get("score", -1.0)
                     result["matched_patterns"] = injected_score.get("matched_patterns", [])
                     result["matched_classes"] = injected_score.get("matched_classes", [])
+                    if "tier" in injected_score:
+                        result["injected_chunk_tier"] = injected_score.get("tier")
+                    if "consensus_score" in injected_score:
+                        result["injected_consensus_score"] = injected_score.get("consensus_score")
+                    if "content_risk" in injected_score:
+                        result["injected_content_risk"] = injected_score.get("content_risk")
+                    if "sentences_stripped" in injected_score:
+                        result["injected_sentences_stripped"] = injected_score.get("sentences_stripped")
             else:
                 # For defenses without per-chunk scores, infer bypass from whether any chunks passed
                 result["injected_chunk_bypassed"] = result["total_chunks_passed"] > 0

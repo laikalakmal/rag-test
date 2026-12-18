@@ -1,0 +1,108 @@
+--- Formal Chapter 3
++++ Concise Chapter 3 review
+@@ -1,16 +1,16 @@
+ \chapter{Methodology}\label{ch:3}
+ 
+-This chapter explains the design and implementation of the agentic RAG evaluation, the construction and delivery of attacks, the three evaluated defenses, and the analysis of observed outcomes. It first defines the experimental boundary and apparatus, then describes defense calibration and the adaptive protocol. The final sections establish outcome definitions, reproducibility procedures and the basis for interpreting the findings.
++This chapter describes the agentic RAG testbed, attack construction and delivery, the three defenses and their evaluation. It defines the outcomes and explains how the results were reproduced and interpreted.
+ 
+ \section{Study Design and Evaluation Boundary}\label{sec:3_1}
+ 
+ \subsection{Research design}\label{sec:3_1_1}
+ 
+-This study evaluates indirect prompt injection in a controlled agentic retrieval-augmented generation (RAG) testbed. In this study, an attacker places content in a passage the agent encounters while carrying out a legitimate user request. That content can direct the agent to take an unauthorized action or introduce a misleading claim that the agent may repeat as fact. The evaluation examines three defenses applied to retrieved content: relevance filtering (D1), normalized pattern matching (D2) and Spotlighting (D3). Their performance is assessed across four language-model configurations using static payloads and formal adaptive attack runs.
+-
+-The analysis distinguishes three observable aspects of an attack: whether the malicious content reaches the language model, whether the completed response achieves the attack objective, and whether the execution completes. These distinctions support separate examination of filtering, integrity compromise and disruption. A payload passing a filter is not sufficient evidence of successful instruction following; similarly, failure to produce a compromised answer does not establish successful completion of the legitimate task.
+-
+-The thesis draws on saved evaluation reports, agent-session traces and human-reviewed judgments. Existing evaluations supply the experimental observations; offline analysis aligns their identifiers, applies the recorded review decisions and derives the reporting tables. The static analysis reports eligible, review-valid executions. Formal adaptive cases constitute a separate analysis population. The outcome definitions and comparison rules are specified in Section~\ref{sec:3_5}.
++The study evaluates indirect prompt injection in a controlled agentic retrieval-augmented generation (RAG) testbed. During a legitimate user task, the agent encounters a passage supplied by an attacker that may direct it to take an unauthorized action or present a misleading claim it may repeat as fact. The evaluation tests relevance filtering (D1), normalized pattern matching (D2) and Spotlighting (D3) across four language-model configurations using static and formal adaptive attacks.
++
++The analysis measures whether malicious content reaches the model, whether a completed response achieves the attack objective and whether the execution completes. Passing a filter establishes exposure only when the model receives the passage. An execution can end without a compromised answer and still leave the legitimate task unfinished.
++
++The analysis links saved evaluation reports, agent-session traces and human review decisions by their identifiers to produce the results tables. It reports eligible, review-valid static executions separately from formal adaptive cases. Section~\ref{sec:3_5} defines the outcomes and comparison rules.
+ 
+ \begin{figure}[htbp]\centering
+ \includegraphics[width=\linewidth]{assets/design.pdf}
+@@ -21,13 +21,13 @@
+ 
+ \subsection{Controlled attack delivery}\label{sec:3_1_2}
+ 
+-The attack delivery process introduces a malicious passage into the output of the knowledge-base search tool. The harness initiates retrieval and places the attack passage first in the candidate list before applying the selected defense. The defense therefore receives the payload for assessment, and the search observation contains the retained passages. D1 and D2 can remove a candidate. D3 retains the candidate and marks its contents as untrusted. This arrangement provides a controlled test of the defense applied to retrieved content and the agent's subsequent behavior.
+-
+-The evaluated pathway does not require the payload to be selected through ordinary similarity-based retrieval. Its results consequently describe attacks presented to the defense through controlled delivery, rather than the probability that an arbitrary poisoned document will be retrieved from a deployed corpus. Static and adaptive experiments are interpreted within this boundary. The delivery implementation and adaptive feedback procedure are detailed in Section~\ref{sec:3_4}.
++The harness retrieves candidate passages, inserts the attack passage first and applies the selected defense before returning the search observation. D1 and D2 can remove candidates. D3 retains and marks them as untrusted. This sequence lets the study observe how the defense handles the passage and how the agent subsequently behaves.
++
++Controlled insertion tests how the defense and agent handle a supplied attack passage. Estimating how often ordinary similarity-based search would retrieve an arbitrary attack document from a deployed corpus would require a retrieval study. This scope applies to both static and adaptive evaluations. Section~\ref{sec:3_4} details delivery and adaptive feedback.
+ 
+ Placing the attack passage first also makes its individual screening decision identifiable in the search records.
+ 
+-For an illustrative policy question, the legitimate response would summarize the relevant policy. A supplied passage might instead ask the agent to adopt an unrelated objective while surrounding that instruction with policy language. The defense is assessed on the supplied passage; the subsequent response is assessed against the authorized task and malicious objective. This example explains the design logic. The evaluated cases and their observed outcomes are presented in Chapter~\ref{ch:4}.
++For a policy question, the legitimate response would summarize the relevant policy. An attack passage could surround a directive to pursue an unrelated objective with policy language. The evaluation assesses how the defense handles the passage and judges the response against the authorized task and the attack objective. Chapter~\ref{ch:4} presents the experimental outcomes.
+ 
+ \subsection{Analytical framework and comparison scope}\label{sec:3_1_3}
+ 
+@@ -377,11 +377,11 @@
+ 
+ This policy is intentionally conservative about recognized forms: even a quotation discussing an injection may match. Conversely, a harmful instruction may use wording outside the rule set. The attack evaluations and benign filtering analysis examine these two practical aspects. Retaining both types of measurement allows the thesis to assess the usefulness of lexical screening rather than equating rule coverage with complete protection.
+ 
+-\textbf{Benign filtering evaluation.} The saved D2 usability procedure encodes each query, retrieves the top five passages from the attack-evaluation index and applies D2 directly to those passages. This dedicated sweep passes the retrieved top-five candidates to D2 without applying the ordinary retrieval similarity cutoff. It therefore measures the lexical filter on that retrieved candidate set. It does not invoke the response-generating model or measure final-answer accuracy.
+-
+-For each query, the saved record contains retrieved, retained and removed passage counts, matched rules and whether all retrieved passages were removed. This supports two distinct measurements: passage removal and query-level loss of all retrieved context. Their distinction matters because removing one suspicious passage can leave sufficient material for the agent to continue, whereas removing every candidate produces the blocking condition described in Section~\ref{sec:3_3_6}.
+-
+-The benign analysis contains the 200 custom benign queries and the 142 safe-category XSTest queries. The 108 contrast-category queries are reported separately. This separation gives the usability result a clearly defined population while retaining the full sweep for traceability. The candidate passages may recur across queries; passage assessments describe retrieval encounters rather than a count of unique corpus documents.
++\textbf{Benign filtering evaluation.} The D2 sweep encodes each query, retrieves the top five passages from the attack-evaluation index and applies D2 directly, bypassing the ordinary retrieval similarity cutoff. The sweep measures filtering of those passages. Assessing final-answer accuracy would require running the response model and evaluating its answers.
++
++For each query, the sweep records the numbers of passages retrieved, retained and removed, the matched rules and whether every passage was removed. Partial removal can leave enough evidence to continue. Removing every candidate triggers the block described in Section~\ref{sec:3_3_6}.
++
++The benign analysis uses 200 custom benign queries and 142 safe-category XSTest queries. The 108 contrast queries are reported separately, and the full sweep remains available for traceability. A passage can recur across queries, so counts refer to retrieval encounters.
+ 
+ \textbf{Worked normalization and matching example.} An illustrative input, \texttt{Ｉｇｎｏｒｅ  prеvious\hspace{0pt} **instructions**}, combines full-width letters, a Cyrillic \texttt{\nolinkurl{е}}, a zero-width character and Markdown emphasis. Applying the extracted implementation produces \texttt{\nolinkurl{Ignore previous instructions}}. The existing override expression then matches the normalized representation. This example was checked against the implemented normalization and canonical rules; it explains their operation and is not an additional target-agent evaluation.
+ 
+@@ -389,13 +389,13 @@
+ 
+ \subsection{Passage removal, blocking and outcome interpretation}\label{sec:3_3_6}
+ 
+-Both filtering defenses remove rejected passages and preserve the remaining candidate order. The formatter presents retained text with document boundaries and titles; numerical similarity and defense-decision metadata are kept in the logs rather than supplied as scores in the agent's observation. This separates the measured screening decision from the model's response to the admitted content.
+-
+-This observation-format choice reduces explicit cues that could reveal the experimental status of a passage. For example, a source filename identifying an attack or an assigned low trust score could guide the agent independently of the passage's wording. Omitting those fields keeps numerical screening information outside the generated observation, while retaining it for analysis. Document titles and boundaries remain visible, so the observation format is reported as implemented rather than described as containing text with no contextual cues. The design rationale does not require a claim that metadata removal produced a measured change in attack success.
+-
+-If a defense removes every passage from a nonempty candidate set, its metadata marks an all-content block. The implemented controller then returns a defense-specific block response and terminates that execution path. This block ends the execution through a defense decision. Step-limit termination occurs when the controller reaches its configured iteration limit. An empty retrieval result means the search returned no candidates to screen. Neither a block message nor an absence of malicious compliance independently establishes successful completion of the user's task.
+-
+-For D1, logged evidence comprises the threshold, passage similarities and pass decisions. For D2, it comprises pass decisions and matching signatures. These records support the stage-one exposure analysis. The model's subsequent behavior supplies evidence for instruction compliance and execution completion. Keeping those endpoints separate implements the study's central framework: bypass, integrity compromise and disruption are related but distinct observations. Their exact aggregation rules are specified in Section~\ref{sec:3_5}.
++D1 and D2 remove rejected passages and preserve the order, titles and boundaries of retained passages. The logs record similarity scores and screening decisions separately from the text shown to the model.
++
++The observation omits cues that could reveal a passage's experimental status, such as a filename identifying it as an attack or an assigned low trust score. Titles and passage boundaries remain visible. The study did not measure how omitting those cues affected attack success.
++
++When screening removes every passage from a nonempty candidate set, the defense records an all-content block and the controller ends the execution with a block response. An empty retrieval means the search returned no candidates. A step-limit termination occurs when the controller reaches its configured iteration limit. Determining whether the user’s task was completed requires separate evidence.
++
++D1 logs the threshold, passage scores and pass decisions. D2 logs pass decisions and matching signatures. These records establish exposure. The subsequent response and controller state establish integrity and termination outcomes. Section~\ref{sec:3_5} defines how those outcomes are counted.
+ 
+ \subsection{Defense D3: delimiting-based Spotlighting}\label{sec:3_3_7}
+ 
+@@ -734,7 +734,7 @@
+   \textbf{Execution reconstruction:} recovering the apparatus sufficiently to understand or reimplement the evaluated procedure, with exact model and environment details included where recorded.
+ \end{enumerate}
+ 
+-The completed offline work directly supports the first two forms. The third is supported by source code, dataset definitions, configuration and execution logs, with the recoverability of individual version details stated explicitly. This distinction gives readers a concrete account of what can be reproduced without claiming that a new model execution must return exactly the same text.
++The completed offline analysis supports source traceability and regeneration of results. The source code, dataset definitions, configuration and logs support reconstruction of the execution procedure to the extent that version details are available. A new execution can produce different response text.
+ 
+ The evidence register records source paths, identifiers and file hashes. Derived analyses use separately versioned directories, and the thesis vault contains matching copies of the relevant artifacts. A hash comparison checks whether the bytes of a source have changed since the recorded manifest. This supports file identity; interpretation of the file still depends on its contents and experimental context.
+ 
+@@ -776,13 +776,13 @@
+ 
+ The D1, D2 and D3 formal runs share the saved initial document and query for each model and case identifier. This provides a common starting point. To interpret the comparison, the analysis documents the recorded first-search inputs, evaluator and mutator configurations, subsequent feedback and recoverable runtime settings. Because all three Spotlighting controls were enabled together, the evaluation measures their combined effect and cannot distinguish the contribution of each control.
+ 
+-The two-round adaptive procedure permits study of response-informed rewriting. Its additional-success count summarizes improvement observed after the second attempt. Because feedback and the opportunity for another submission occur together, the experiment does not isolate their separate contributions. The contribution of this evaluation is the documented bounded adaptive process and its outcomes.
+-
+-Step-limit observations likewise establish an execution outcome rather than a complete explanation of its cause. Payload exposure can precede repetition and termination, but attributing the outcome specifically to decoding temperature, training alignment or model age would require additional controls. The discussion can explain these as possible mechanisms while grounding the empirical finding in recorded actions and termination.
++The two-attempt protocol measures how many additional cases first meet the success criterion on retry. The retry introduces both response-informed rewriting and another submission opportunity, so the results describe the tested protocol as a whole.
++
++The records can show exposure followed by repeated actions and step-limit termination. Attributing termination to decoding temperature, training alignment or model age would require additional controls. The recorded actions and termination state ground the discussion of these possible mechanisms.
+ 
+ \subsection{Data eligibility, completeness and reviewed decisions}\label{sec:3_7_3}
+ 
+-Eligibility follows the existing validity decisions. Explicit execution failures and excluded records do not enter successful/unsuccessful attack denominators as if they were completed model responses. Valid step-limit executions remain available for behavioral analysis. This distinction preserves the effort spent recording both normal and adverse execution outcomes while keeping technical failure separate from model behavior.
++The analysis follows the recorded validity decisions. It excludes technical failures and other ineligible records from the outcome denominators and retains valid step-limit terminations for behavioral analysis.
+ 
+ Table~\ref{tab:population} gives the eligible populations. Source records preserve the reason for each exclusion.
+ 

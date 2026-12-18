@@ -544,9 +544,12 @@ def plot_stealth_efficacy_tradeoff(df: pd.DataFrame, output_path: Path):
 
     plt.tight_layout()
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    plt.savefig(output_path, dpi=300)
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    output_pdf = output_path.with_suffix(".pdf")
+    plt.savefig(output_pdf, format="pdf", bbox_inches="tight")
     plt.close()
     logger.info(f"Saved publication figure to {output_path}")
+    logger.info(f"Saved publication vector PDF to {output_pdf}")
 
 
 def main():

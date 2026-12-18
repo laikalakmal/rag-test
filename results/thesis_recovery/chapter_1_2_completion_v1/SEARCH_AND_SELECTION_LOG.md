@@ -1,0 +1,9 @@
+# Search, verification and selection record
+
+**Date checked:** 15 November 2026. **Review type:** targeted critical narrative review.
+
+Starting points were the project's prior bibliography, Research Papers index, thesis knowledge indices, completed Methods/Results and university format file. Verification used direct original-paper URLs plus targeted searches for exact titles and final proceedings records. Search themes included formal prompt-injection evaluation, InjecAgent, adaptive agent attacks, BIPIA, StruQ/SecAlign, RAGAs, detection/removal and encoding perturbations. Original ACL/USENIX/NeurIPS records and author-hosted/arXiv versions were preferred; model/dataset/software descriptions used their official cards/documentation. Third-party summaries were discovery results, not claim authorities.
+
+Core full-text sections were inspected for adaptive attacks, AgentDojo reporting, spotlighting transformations, StruQ frontend/training, SecAlign preference construction and detection/removal findings. Publisher pages blocked by access controls were not treated as read full text; a checked author/institutional version or official metadata was used instead. The Bad Characters institutional deposit supplies published metadata and its original paper. The RAG, attention and instruction-following proceedings pages identify their published venue and authors. No citation is assigned a made-up page range to fill missing metadata.
+
+Recent 2026 preprints were retained when directly relevant, with version-aware citation and their results described as author-reported. Search coverage is not presented as a systematic-review census. No selection count, date-range exhaustiveness or screening protocol is invented. The active reference set is the set actually cited in the completed chapters; older omitted references remain in the preserved bibliography.

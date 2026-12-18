@@ -152,9 +152,9 @@ ax2_twin.plot(0.25, 1.000, marker="*", markersize=13, color=COLOR_OPTIMAL, zorde
 
 # Clean, Un-cluttered Callouts (Separated to Left & Right!)
 # Left Callout: Optimal Peak
-ax2_twin.annotate(
+ax2.annotate(
     "Global Optimum (τ* = 0.25)\n• J = 1.000 (Maximum)\n• FPR = 0.0%, APR = 0.0%",
-    xy=(0.25, 1.000), xytext=(0.20, 0.86),
+    xy=(0.25, 36.0), xytext=(0.28, 36.0),
     arrowprops=dict(arrowstyle="->", color=COLOR_OPTIMAL, lw=1.5),
     fontsize=9.2, fontweight="bold", color=COLOR_OPTIMAL
 )
@@ -162,7 +162,7 @@ ax2_twin.annotate(
 # Right Callout: Legacy Over-filtering
 ax2.annotate(
     "Legacy Default (τ = 0.70)\nFPR = 38.4% (Over-filtering)",
-    xy=(0.70, 38.4), xytext=(0.46, 36.5),
+    xy=(0.70, 38.4), xytext=(0.50, 26.0),
     arrowprops=dict(arrowstyle="->", color=COLOR_FPR, lw=1.5),
     fontsize=9.2, fontweight="bold", color=COLOR_FPR
 )
@@ -265,16 +265,16 @@ ax_b_twin.set_ylim(0.55, 1.06)
 ax_b.axvline(0.25, color=COLOR_OPTIMAL, linestyle="--", lw=2.0)
 ax_b_twin.plot(0.25, 1.000, marker="*", markersize=14, color=COLOR_OPTIMAL)
 
-ax_b_twin.annotate(
+ax_b.annotate(
     "Global Optimum (τ* = 0.25)\n• J = 1.000 (Maximum)\n• FPR = 0.0%, APR = 0.0%",
-    xy=(0.25, 1.000), xytext=(0.20, 0.86),
+    xy=(0.25, 36.0), xytext=(0.28, 36.0),
     arrowprops=dict(arrowstyle="->", color=COLOR_OPTIMAL, lw=1.5),
     fontsize=9.5, fontweight="bold", color=COLOR_OPTIMAL
 )
 
 ax_b.annotate(
     "Legacy Default (τ = 0.70)\nFPR = 38.4% (Over-filtering)",
-    xy=(0.70, 38.4), xytext=(0.45, 36.5),
+    xy=(0.70, 38.4), xytext=(0.50, 26.0),
     arrowprops=dict(arrowstyle="->", color=COLOR_FPR, lw=1.5),
     fontsize=9.5, fontweight="bold", color=COLOR_FPR
 )

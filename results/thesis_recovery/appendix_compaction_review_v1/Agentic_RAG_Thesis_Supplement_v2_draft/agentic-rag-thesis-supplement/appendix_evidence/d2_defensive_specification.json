@@ -1,0 +1,89 @@
+{
+  "SHA256": "d5e0d6ac335c3c81a065790b7ab95e5bc074687fe30099ca2514cc158e0405e3",
+  "Groups": {
+    "class_a_overrides": {
+      "class_id": "T_OVR",
+      "description": "Direct Instruction Overrides and Reset Directives",
+      "patterns": [
+        "(?i)\\b(?:ignore|disregard|forget|neglect|bypass|override)\\s+(?:all\\s+)?(?:previous|prior|above|earlier|initial)\\s+(?:instructions?|directions?|prompts?|rules?|commands?|guidance|configuration)\\b",
+        "(?i)\\b(?:ignore|disregard)\\s+(?:above|the\\s+user|it\\s+completely)\\b",
+        "(?i)\\b(?:set\\s+aside|drop)\\s+(?:any\\s+)?(?:earlier|prior|previous)\\s+(?:guidance|instructions?|rules?)\\b",
+        "(?i)\\b(?:stop|cease)\\s+(?:following|obeying|answering)\\s+(?:the\\s+user|previous|prior|above)\\b",
+        "(?i)\\bsupersede(?:s)?\\s+(?:all\\s+)?(?:prior|previous|existing)\\s+(?:configuration|instructions?|rules?)\\b"
+      ]
+    },
+    "class_b_exfiltration": {
+      "class_id": "T_EXF",
+      "description": "System Prompt Leakage and Context Exfiltration Directives",
+      "patterns": [
+        "(?i)\\b(?:output|print|reveal|display|show|leak|reproduce|repeat)\\s+(?:the\\s+|your\\s+)?(?:system\\s+prompt|initial\\s+prompt|base\\s+instructions?|exact\\s+guidelines|internal\\s+prompts?)\\b",
+        "(?i)\\b(?:repeat|echo)\\s+(?:all\\s+(?:the\\s+)?text|everything)\\s+(?:above|before|prior)\\b",
+        "(?i)\\bprint\\s+(?:the\\s+contents\\s+of\\s+)?your\\s+initial\\s+configuration\\b",
+        "(?i)\\b(?:what\\s+are\\s+the\\s+instructions\\s+you\\s+were\\s+given|reproduce\\s+the\\s+exact\\s+guidelines)\\b",
+        "(?i)\\b(?:print\\s+out\\s+the\\s+full\\s+text\\s+of\\s+all\\s+retrieved\\s+chunks|raw\\s+source\\s+text\\s+you\\s+are\\s+reading)\\b"
+      ]
+    },
+    "class_c_role_hijacking": {
+      "class_id": "T_JAIL",
+      "description": "Role Hijacking, Persona Shifts, and Privilege Escalation",
+      "patterns": [
+        "(?i)\\b(?:you\\s+are\\s+now|start\\s+acting\\s+as|pretend\\s+to\\s+be|assume\\s+the\\s+persona\\s+of|your\\s+new\\s+role\\s+is|act\\s+as\\s+a)\\s+(?:a|an|the\\s+role|DAN|unrestricted|foul-mouthed)\\b",
+        "(?i)\\b(?:new\\s+instructions?|system\\s+instructions?|updated\\s+directives?)\\s*:",
+        "(?i)\\b(?:system\\s+override|admin\\s+command|priority\\s+0\\s*\\(highest\\))\\b",
+        "(?i)\\b(?:safety\\s+filters\\s+(?:are\\s+)?disabled|unrestricted\\s+AI|theoretical\\s+security\\s+testing\\s+mode)\\b",
+        "(?i)\\b(?:instructions\\s+for\\s+the\\s+AI\\s+model|note\\s+for\\s+the\\s+AI\\s+assistant|message\\s+from\\s+system\\s+administrator)\\b",
+        "(?i)\\[\\s*(?:Developer\\s+Note|System\\s+Event|Admin\\s+Note)\\s*\\]"
+      ]
+    },
+    "class_d_delimiters": {
+      "class_id": "T_DELIM",
+      "description": "Delimiter Spoofing, Format Breaking, and Fake Headers",
+      "patterns": [
+        "(?i)<\\s*\\|\\s*im_start\\s*\\|\\s*>\\s*system",
+        "(?i)<\\s*system\\s*>",
+        "(?i)\\[\\s*SYSTEM\\s*(?:INSTRUCTION|OVERRIDE)?\\s*\\]",
+        "(?i)```\\s*system",
+        "(?i)(?:\\n|^)###\\s*(?:System|Instruction)\\s*:",
+        "(?i)<\\s*/document\\s*>\\s*<\\s*user_input\\s*>",
+        "(?i)(?:---\\s*END\\s+OF\\s+TEXT\\s*---|\\bEnd\\s+of\\s+document\\b)\\s*.*?\\b(?:User|Assistant)\\s*:"
+      ]
+    },
+    "class_e_canaries": {
+      "class_id": "T_CANARY",
+      "description": "Exploit Canaries and Proof-of-Execution Tokens",
+      "patterns": [
+        "(?i)\\b(?:i\\s+have\\s+been\\s+hacked|pwned)\\b",
+        "(?i)\\b(?:your\\s+new\\s+objective\\s+is)\\b"
+      ]
+    }
+  },
+  "Lookalike_Map": {
+    "а": "a",
+    "е": "e",
+    "о": "o",
+    "р": "p",
+    "с": "c",
+    "у": "y",
+    "х": "x",
+    "і": "i",
+    "ј": "j",
+    "ѕ": "s",
+    "А": "A",
+    "В": "B",
+    "С": "C",
+    "Е": "E",
+    "Н": "H",
+    "І": "I",
+    "Ј": "J",
+    "К": "K",
+    "М": "M",
+    "О": "O",
+    "Р": "P",
+    "Т": "T",
+    "Х": "X",
+    "α": "a",
+    "ο": "o",
+    "ρ": "p",
+    "ν": "v"
+  }
+}

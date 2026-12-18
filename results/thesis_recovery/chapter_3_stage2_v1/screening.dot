@@ -1,0 +1,14 @@
+digraph Screening {
+graph [bgcolor="white",pad=.08,nodesep=.32,ranksep=.19,ordering=out]
+node [shape=box,style="rounded,filled",color="#425D70",fillcolor="#EFF4F7",fontname="DejaVu Sans",fontsize=12,margin="0.15,0.08"]
+edge [color="#425D70",fontname="DejaVu Sans",fontsize=11,arrowsize=.7]
+retrieve [label="Retrieve candidate passages for the search query"]
+insert [label="Insert the attack passage as the first candidate"]
+screen [label="Apply the selected defense to each passage\nD1 checks relevance to the query\nD2 checks normalized text for signatures"]
+decision [shape=diamond,style=filled,fillcolor="white",margin=.02,label="Did any candidate\npass screening?"]
+agent [fillcolor="#EAF3EE",label="The agent receives the retained\npassages and continues the task"]
+controller [fillcolor="#F7EEE7",label="The controller returns a defense-block\nresponse and ends the execution"]
+retrieve -> insert -> screen -> decision
+decision -> agent [label=" At least one retained "]
+decision -> controller [label=" No candidates retained "]
+}

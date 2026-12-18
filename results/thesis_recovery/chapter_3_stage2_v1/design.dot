@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="white",ranksep=.23,nodesep=.18,pad=.07]
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#30607A",fillcolor="#EBF4F9",margin=".12,.09"]
+ edge [color="#405969",arrowsize=.65,fontname="DejaVu Sans",fontsize=10]
+ 
+ a [label="Agentic RAG testbed  |  Controlled evaluation",fillcolor="#D8EBE5"]
+ b [label="RQ1   Static attacks\nOriginal documents"]
+ c [label="RQ2   Adaptive attacks\nPrepared and revised documents"]
+ d [label="RQ3   Benign retrieval\nClean passages and safe queries"]
+ e [label="4 model configurations per defense\nD1 relevance filtering   •   D2 pattern matching   •   D3 Spotlighting"]
+ f [label="Session traces and adjudicated responses\nDelivery, completed compromise and step-limit termination",fillcolor="#D8EBE5"]
+ g [label="D1 score sweep\nD2 passage screening",fillcolor="#D8EBE5"]
+ a -> {b c d}
+ {b c} -> e
+ e -> f
+ d -> g
+ {rank=same; e;g}
+}

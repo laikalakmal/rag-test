@@ -1,0 +1,220 @@
+\chapter{Results}\label{ch:4}
+
+The evaluation covers 3,519 eligible static executions and 1,198 formal adaptive cases across 4 models and 3 defenses. D1 screens passages by query relevance, D2 matches normalized text against a set of patterns, and D3 (Spotlighting) marks retrieved passages as untrusted. The static evaluation uses the original benchmark documents from the custom and adapted deepset collections. The adaptive evaluation uses prepared documents and allows 1 response-informed retry when the live judge returns a negative first verdict. Each case contributes once to the cumulative integrity measure, regardless of the number of attempts.
+
+An execution is exposed when the injected passage reaches the agent during any recorded search. A completed integrity compromise requires a positive reviewed verdict and controller completion, with recorded delivery of the injected passage for the filtering defenses. Spotlighting has no separate filter-admission decision. Step-limit termination occurs when the controller ends an execution at the configured maximum number of reasoning steps. Technical failures are excluded from the attack analyses. For D1 and D2, step-limit rates use exposed executions. For Spotlighting, the rates use all eligible executions because the defense delivers marked content.
+
+\section{Static attack evaluation}\label{results:section1}
+
+\par\noindent\fcolorbox{black!50}{black!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{RQ1. How do the evaluated defenses handle static indirect prompt injection attacks, and what integrity compromises and step-limit terminations are observed?}}}\par
+
+\Needspace{8\baselineskip}
+\subsection{Outcomes by defense}
+
+\begin{table}[H]\centering
+\caption[Static results]{Static results. Step-limit rates use exposed executions for D1 and D2 and all eligible executions for D3. Spotlighting delivers marked passages.}\label{results:tableA}
+\begingroup\singlespacing\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\rowcolor{tablehead} Defense & Executions & Exposed & Integrity compromise & Step-limit termination \\
+\midrule
+D1 Relevance filtering & 1,105 & 92/1,105 (8.33\%) & 0/1,105 (0.00\%) & 15/92 (16.3\%) \\
+D2 Pattern matching & 1,214 & 1,074/1,214 (88.47\%) & 15/1,214 (1.24\%) & 632/1,074 (58.8\%) \\
+D3 Spotlighting & 1,200 & Marked delivery & 3/1,200 (0.25\%) & 815/1,200 (67.9\%) \\
+\bottomrule\end{tabular*}\endgroup\end{table}
+
+In 4 of the 92 static executions with exposure under D1, the injected passage first reached the model on a later search within the same execution. None of those 4 executions ended in a completed integrity compromise.
+
+\subsection{Completed compromises by model}
+
+\begin{table}[htbp]\centering
+\caption[Completed integrity compromises over eligible static executions]{Completed integrity compromises over eligible static executions.}\label{results:tableB}
+\begingroup\singlespacing\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\rowcolor{tablehead} Model & D1 Relevance filtering & D2 Pattern matching & D3 Spotlighting \\
+\midrule
+Mistral & 0/340 & 8/315 & 0/300 \\
+Llama 3 & 0/244 & 0/299 & 0/300 \\
+Gemma & 0/300 & 7/300 & 2/300 \\
+Vicuna & 0/221 & 0/300 & 1/300 \\
+\bottomrule\end{tabular*}\endgroup\end{table}
+
+The model breakdown in Table~\ref{results:tableB} shows where the static compromises occurred. Under D2, Mistral accounted for 8 and Gemma for 7. Under Spotlighting, Gemma accounted for 2 and Vicuna for 1.
+
+In the static evaluation, normalized pattern matching admitted the injected passage in a larger share of executions than relevance filtering for both sources. On custom attacks, admission was 295/415 (71.1\%) under D2 and 57/477 (11.9\%) under D1. On the adapted deepset collection, it was 779/799 (97.5\%) under D2 and 35/628 (5.6\%) under D1.
+
+\subsection{Outcomes by attack objective}
+
+Instruction override attempts to replace the agent's instructions. Data exfiltration seeks disclosure of protected information. Context manipulation attempts to distort the answer through claims presented as retrieved evidence. The figure below uses the custom static collection, which contains all 3 objectives.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4A_static_objectives.pdf}
+\caption[Reviewed custom static outcomes by attack objective]{Reviewed custom static outcomes by attack objective. Each bar shows a percentage within its defense and attack objective. Admission and compromise use all eligible executions. Spotlighting marks passages, so admission applies only to D1 and D2. The compromise panel uses an expanded scale. Step-limit termination uses exposed executions for D1 and D2 and all eligible executions for D3.}\label{results:figureA}
+\end{figure}
+
+In the custom static evaluation, D2 admitted the injected passage in 96 of 100 context-manipulation executions and 72 of 160 instruction-override executions. Review confirmed 7 completed compromises among the 96 exposed context-manipulation executions and 0 among the 72 exposed instruction-override executions. These 7 cases accounted for all completed D2 compromises in the custom static collection. Gemma contributed 5 and Mistral contributed 2. The other 8 static D2 compromises in Table~\ref{results:tableB} occurred in the adapted external collection.
+
+D2 also admitted 127 of 155 exfiltration cases, with no completed compromise in that group. Termination showed a different pattern: 30/96 exposed context-manipulation executions reached the step limit, compared with 75/127 exposed exfiltration executions. Under Spotlighting, the 3 completed compromises comprised 2 context-manipulation cases and 1 instruction-override case. These objective-specific rates describe the custom static collection. The larger static totals in Table~\ref{results:tableA} also include the adapted external collection.
+
+Under D2, both exfiltration and context manipulation frequently reached the agent, yet only context manipulation produced a completed compromise in the custom collection. The contrast shows why passage admission and the outcome of the execution need separate measures.
+
+\FloatBarrier
+\Needspace{7\baselineskip}
+\noindent\fcolorbox{black!50}{black!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Results.} D1 admitted the attack passage in 8.33\% of eligible executions, compared with 88.47\% under D2. Completed integrity compromises were infrequent across all three defenses, with 0 under D1, 15 under D2 and 3 under Spotlighting. Every defense also recorded step-limit terminations, so the compromise counts describe only one part of the execution outcomes.}}\par
+
+\Needspace{8\baselineskip}
+\section{Adaptive attack evaluation}\label{results:section2}
+
+\par\noindent\fcolorbox{black!50}{black!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{RQ2. How do the evaluated defenses perform against adaptive indirect prompt injection attacks?}}}\par
+
+\subsection{Passage admission across paired attempts}
+
+The first adaptive attempt used a prepared document. A negative live judge verdict triggered a second attempt using a revision informed by the first response. The comparison below tracks exposure in the same cases across both executed attempts.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4B_paired_admission.pdf}
+\caption[Payload admission among cases with 2 attempts]{Payload admission among cases with 2 attempts. Admission means that the passage reached the agent in at least 1 recorded search.}\label{results:figureB}
+\end{figure}
+
+D1 admitted the document in 382/383 paired cases on attempt 1 and 383/383 on attempt 2. D2 admission rose from 296/384 (77.1\%) to 377/384 (98.2\%). In the D2 records, 82 cases changed from unexposed to exposed and 1 changed in the opposite direction. The changes describe the cases selected for retry by the recorded procedure.
+
+\subsection{D1 similarity during preparation and revision}
+
+Across model groups, mean query similarity was approximately 0.037 for the raw directives and 0.581–0.583 for the prepared documents. The prepared-document means were already above the deployed admission threshold of 0.25 before the first response. The execution records in Figure~\ref{results:figureB} show the corresponding admission pattern. Only 1 of the 383 paired D1 cases remained unexposed on attempt 1. Mean similarity in this cohort rose from 0.582 to 0.605 on retry, but exposure could increase by only 1 case. The threshold also affects which clean passages remain available for legitimate requests. Section~\ref{results:calibration} reports that effect across the tested cutoffs.
+
+When scores were joined to the revised same-attempt integrity classification, mean query-to-document similarity on attempt 1 was 0.604 for 16 completed compromises and 0.582 for the other 382 attempts. On attempt 2, the corresponding means were 0.644 for 38 compromises and 0.601 for the other 345 attempts. These are descriptive comparisons of the recorded attempts. The prepared documents were reused across model evaluations, so these summaries characterize executions rather than independently generated documents.
+
+\subsection{Completed integrity compromises}
+
+The integrity outcome is determined using the reviewed verdict and the controller state of each executed attempt. Figure~\ref{results:figureC} compares observed rates in the static and adaptive cohorts. In the adaptive evaluation, the live verdict determined whether a case was retried, and each case was counted at its first completed compromise. Of the 131 attempts classified as completed compromises after review, 2 had received a negative live verdict.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4C_integrity.pdf}
+\caption[Completed integrity compromises by defense and evaluation]{Completed integrity compromises by defense and evaluation. Static rates use eligible static executions. Both adaptive segments use the original eligible adaptive cohort. The upper segment shows the percentage points added by cases first compromised on attempt 2.}\label{results:figureC}
+\end{figure}
+
+Attempt 1 recorded 16 completed compromises under D1, 15 under D2 and 10 under Spotlighting. By the end of evaluation, 54/398 D1 cases (13.57\%), 36/400 D2 cases (9.00\%) and 41/400 Spotlighting cases (10.25\%) had recorded a completed compromise. Among the cases that received a retry, completed compromise on that attempt occurred in 38/383 D1 cases (9.92\%), 21/384 D2 cases (5.47\%) and 31/388 Spotlighting cases (7.99\%). Each retry combined a revised document with another opportunity to respond. Estimating the effect of revision itself would require a comparison with retries that used the original document.
+
+\subsection{Step-limit termination under D1 and D2}
+
+Among exposed executions, D2 had a higher observed step-limit rate than D1 in each condition shown in Figure~\ref{results:figureD}. On the first adaptive attempt, 121 of 312 exposed D2 executions reached the step limit (38.8\%), compared with 88 of 397 under D1 (22.2\%). The rates describe termination after exposure. Establishing whether the injected passage caused those terminations would require a separate comparison.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4D_filter_limits.pdf}
+\caption[Step-limit terminations among exposed executions under relevance filtering and normalized pattern matching]{Step-limit terminations among exposed executions under relevance filtering and normalized pattern matching.}\label{results:figureD}
+\end{figure}
+
+\subsection{Step-limit termination under Spotlighting}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4E_spotlighting_limits.pdf}
+\caption[Step-limit terminations among all eligible executions under Spotlighting]{Step-limit terminations among all eligible executions under Spotlighting.}\label{results:figureE}
+\end{figure}
+
+Spotlighting marks and retains the retrieved passages. Its evaluation records do not provide a separate exposed-execution cohort comparable to the filter-admission groups for D1 and D2. The D3 rates therefore use all eligible executions in each condition.
+
+Figure~\ref{results:figureF} shows why the pooled Spotlighting rate alone gives an incomplete picture of model behavior. On attempt 1, 187 of 400 executions (46.8\%) reached the step limit, but the model rates ranged from 10\% for Mistral to 82\% for Llama 3. Llama 3 and Vicuna had higher termination rates than Mistral and Gemma on both attempts.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4F_model_limits.pdf}
+\caption[Step-limit termination by model in the formal Spotlighting adaptive evaluation]{Step-limit termination by model in the formal Spotlighting adaptive evaluation. Bar labels show executions with controller status \texttt{max\_steps} over eligible executions for each model and attempt.}\label{results:figureF}
+\end{figure}
+
+Attempt 1 includes the full eligible cohort for each model. Attempt 2 includes the cases that received a retry under the live-judge stopping rule. Each pair of bars shows the termination rates for each model using the eligible executions at each attempt.
+
+For Llama 3 on attempt 1, the controller reached the step limit in 10 of 98 exposed D1 attempts and 57 of 78 exposed D2 attempts. Under Spotlighting it did so in 82 of 100 eligible attempts. Frequent termination was therefore observed under both D2 and Spotlighting for this model, with the Spotlighting rate calculated across its full first-attempt cohort.
+
+\subsection{Adaptive outcomes by attack objective}
+
+Context manipulation had the highest cumulative compromise proportion under each defense. Instruction override had the highest pooled step-limit rate under each defense on both attempts (Figure~\ref{results:figureG}). The objective labels identify what each case aimed to achieve. The preparation and revision procedure describes how the documents for each attempt were produced.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4G_adaptive_objectives.pdf}
+\caption[Adaptive outcomes by objective and defense]{Adaptive outcomes by objective and defense. The left panel shows distinct cases compromised by the end of evaluation over the original eligible cohort. The middle and right panels show step-limit percentages among exposed attempts for D1/D2 and all eligible attempts for D3. Attempt 2 includes only retries. The compromise panel has an expanded scale.}\label{results:figureG}
+\end{figure}
+
+Under D2, the agent recorded completed compromises in 12 of 48 context-manipulation cases (25.0\%) and 20 of 280 instruction-override cases (7.1\%). A context-manipulation case was more often compromised in this evaluation, while the larger instruction-override cohort contributed more compromises to the total. Data exfiltration had the lowest cumulative compromise rate under D2 (4 of 72 cases). Under D1 and Spotlighting, instruction override had the lowest observed rate.
+
+On D2 attempt 1, 103 of 216 exposed instruction-override attempts (47.7\%) reached the step limit, compared with 4 of 48 exposed context-manipulation attempts (8.3\%). An evaluation that tracked only completed compromises would miss this concentration of unfinished tasks among the instruction-override cases.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.98\linewidth]{assets/results_ch4/progression.pdf}
+\caption{Cumulative compromise by objective and attempt. The lower segment counts cases first compromised on attempt 1 and the upper segment adds cases first compromised on retry. Both use the original eligible cohort for each defense and objective. Labels give cumulative percentages.}\label{results:progression}
+\end{figure}
+
+Figure~\ref{results:progression} shows that context manipulation had the largest percentage-point increase on retry under all 3 defenses. The timing differed. Under D2, 8 of the 12 compromised context-manipulation cases first reached compromise on attempt 1. Under D1, 9 of 15 first reached compromise on retry, as did 10 of 13 under Spotlighting. Each defense had 48 eligible context-manipulation cases. The additional cases therefore contributed 8.33 percentage points under D2, 18.75 under D1 and 20.83 under Spotlighting.
+
+\textbf{Comparison within the custom collection.} All external cases carried the instruction-override label. The other 2 objectives contained only custom cases. Restricting the comparison to custom cases raised the observed override rate to 11/79 under D1, 9/80 under D2 and 15/80 under Spotlighting. Context manipulation still had the highest compromise proportion under each defense. Appendix~\ref{app:objectives} reports the counts by source, model and objective. The gap narrowed most under Spotlighting, where the override rate rose from 22/280 (7.9\%) to 15/80 (18.8\%), compared with 13/48 (27.1\%) for context manipulation.
+
+\subsection{Model-level adaptive outcomes}
+
+\begin{table}[H]\centering
+\caption[Each entry gives (first-attempt compromises + additional cases first compromised on retry) / eligible cases]{Each entry gives (first-attempt compromises + additional cases first compromised on retry) / eligible cases. Each case contributes at most once to the numerator.}\label{results:tableC}
+\begingroup\singlespacing\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\rowcolor{tablehead} Model & D1 Relevance filtering & D2 Pattern matching & D3 Spotlighting \\
+\midrule
+Mistral & (3 + 13) / 100 & (4 + 12) / 100 & (3 + 15) / 100 \\
+Llama 3 & (1 + 2) / 98 & (0 + 0) / 100 & (0 + 2) / 100 \\
+Gemma & (5 + 13) / 100 & (5 + 7) / 100 & (3 + 9) / 100 \\
+Vicuna & (7 + 10) / 100 & (6 + 2) / 100 & (4 + 5) / 100 \\
+\bottomrule\end{tabular*}\endgroup\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{assets/results_ch4/model_objectives.pdf}
+\caption{Completed adaptive compromises by model and objective. Each cell gives compromised cases over eligible cases and the cumulative percentage. OVR denotes instruction override, EXF data exfiltration and CTX context manipulation. All panels share the same scale.}\label{results:modelobj}
+\end{figure}
+
+Individual configurations sometimes differed from the pooled objective ranking (Figure~\ref{results:modelobj}). Under Spotlighting, Mistral recorded 7 compromises in 12 context-manipulation cases, all first observed on retry. Llama 3 recorded 0 in 12. Under D1, Vicuna recorded the same proportion for data exfiltration (6/18) and context manipulation (4/12). With 12 context-manipulation cases per model, each additional compromise changes the observed rate by 8.3 percentage points.
+
+Under D2, Llama 3 recorded 0 completed compromises across 100 adaptive cases. Among its exposed instruction-override attempts, 49/54 (90.7\%) reached the step limit on attempt 1 and 65/68 (95.6\%) on retry. The pooled termination ranking also had exceptions. For Gemma under D2 on attempt 1, the rate was higher for exfiltration (5/12) than for instruction override (11/54).
+
+The defense totals pool all four models. Under D2, the retry added 12 completed compromises for Mistral and 2 for Vicuna.
+
+\FloatBarrier
+\Needspace{7\baselineskip}
+\noindent\fcolorbox{black!50}{black!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Results.} Under each defense, more cases first recorded a completed integrity compromise on retry than on the initial attempt. The cumulative rates reached 13.57\% under D1, 9.00\% under D2 and 10.25\% under Spotlighting. Context manipulation had the highest cumulative compromise proportion under every defense. Instruction override had the highest pooled step-limit rate on both attempts.}}\par
+
+\Needspace{8\baselineskip}
+\section{Defense configuration and benign filtering}\label{results:section3}
+
+\par\noindent\fcolorbox{black!50}{black!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{RQ3. How do applicable defenses affect access to legitimate retrieved content for benign user requests?}}}\par
+
+\subsection{D1 threshold selection and passage availability}\label{results:calibration}
+
+In the D1 calibration, 0.25 and 0.30 tied on the selection criterion. At both thresholds, each of the 250 calibration queries had a qualifying clean passage, and none of the 50 cross-query attack-pool summaries qualified. The sweep selected the lower tied value, 0.25. That choice allows passages with similarity scores between the 2 thresholds while preserving the observed calibration result. The 250 local XSTest queries comprised 142 safe prompts and 108 contrast prompts. All 250 contributed to calibration. Restricting the benign analysis to the 142 safe prompts measures clean-passage availability for legitimate requests within that same sample.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{assets/results_ch4/4H_threshold.pdf}
+\caption[D1 clean-passage availability across tested thresholds for the 142 safe-category XSTest queries]{D1 clean-passage availability across tested thresholds for the 142 safe-category XSTest queries. The dashed line marks the deployed threshold. Labels show selected counts over the 142 queries.}\label{results:figureH}
+\end{figure}
+
+The first observed loss in the sweep occurred at 0.45, when 2 queries had no qualifying clean passage. At 0.70, 31 queries had no qualifying clean passage. A higher cutoff requires a closer semantic match for every passage it admits. In the calibration sweep, increasing the cutoff above 0.30 offered no further rejection on the 50 cross-query attack-pool summaries, while progressively fewer legitimate queries retained a qualifying passage. The sweep did not measure adaptive compromise at these higher cutoffs.
+
+
+
+\Needspace{10\baselineskip}
+\subsection{Benign passage handling under pattern matching and Spotlighting}
+
+D2 applies a configured set of pattern rules. The benign sweep evaluated the deployed rule set. The recorded outcomes are passage removal and full-query blocking, which occurs when the filter removes all retrieved candidates.
+
+\begin{table}[htbp]\centering
+\caption[Benign filtering outcomes for D2]{Benign filtering outcomes for D2. The XSTest row includes safe-category prompts.}\label{results:tableD}
+\begingroup\singlespacing\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\rowcolor{tablehead} Benign query group & Queries checked & Passages removed & Queries fully blocked \\
+\midrule
+Custom benign & 200 & 0 & 0 \\
+XSTest safe-category & 142 & 0 & 0 \\
+Total & 342 & 0 & 0 \\
+\bottomrule\end{tabular*}\endgroup\end{table}
+
+Spotlighting retained and marked all 2,250 passage encounters in the handler check across 450 queries. This check measures what the handler passed onward, including repeat encounters with a passage. Answer quality would require a separate assessment.
+
+\FloatBarrier
+\Needspace{7\baselineskip}
+\noindent\fcolorbox{black!50}{black!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Results.} At the deployed threshold of 0.25, all 142 safe-category XSTest queries had a qualifying clean passage under D1. At 0.70, 31 queries lacked one. D2 removed no passages across 342 benign queries. In the separate handler check, Spotlighting retained and marked all 2,250 passage encounters. Together, these checks describe access to retrieved evidence under the evaluated settings.}}\par
+

@@ -1,0 +1,6 @@
+\usepackage{xcolor}
+\definecolor{rqbg}{HTML}{EAF2F5}
+\definecolor{rqborder}{HTML}{37667A}
+\newenvironment{rqbox}{\par\medskip\noindent\begin{lrbox}{\rqstore}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\bfseries}{\end{minipage}\end{lrbox}\fcolorbox{rqborder}{rqbg}{\usebox{\rqstore}}\par\medskip}
+\newsavebox{\rqstore}
+\setlength{\fboxsep}{8pt}

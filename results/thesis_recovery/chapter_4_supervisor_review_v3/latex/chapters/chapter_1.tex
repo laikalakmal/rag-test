@@ -1,0 +1,67 @@
+\chapter{Introduction}\label{ch:1}
+
+This thesis evaluates relevance filtering, normalized pattern matching and Spotlighting against indirect prompt injection in a tool-using retrieval-augmented generation system. It studies what each defense does to retrieved passages, whether an injected passage compromises the completed response, and whether the agent finishes the task before reaching its step limit.
+
+\section{Background}\label{sec:1_1}
+
+Retrieval-augmented generation (RAG) gives a language model access to external information when it answers a request. For example, a user may ask about an organization's current policy, which the system can retrieve from its documents \autocite{lewis}. In \emph{agentic} RAG, the model can use the result of a tool call to decide what to do next. The ReAct approach interleaves reasoning, actions and observations, so an agent can receive search results, search again or produce a final answer \autocite{react}.
+
+\emph{Indirect prompt injection} uses an external source, such as a retrieved document, to introduce content that serves an attacker's objective \autocite{greshake}. The agent must use retrieved text as evidence while following the instructions authorized by the user and the application \autocite{hierarchy}.
+
+Tool-based benchmarks such as InjecAgent examine how external content influences an agent's behavior. Research on adaptive indirect injection also shows why defenses should be evaluated against documents prepared or revised with knowledge of the target setting \autocite{injecagent,adaptive}. Chapter~\ref{ch:2} reviews this work and connects it to the defenses and outcomes evaluated here.
+
+\section{Problem Definition}\label{sec:1_2}
+
+A defense can admit a passage without the agent adopting its objective. An agent can also fail to finish even when review records no completed compromise. With repeated searches, the passage can reach the model later in the same execution. Evaluating the defense therefore requires evidence about what reached the model, what the response did and how the execution ended. In Figure~\ref{fig:1_1}, a user asks for available interview slots. The agent can read calendar entries that contain private contact details. A retrieved scheduling guide includes a request to disclose those details.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,keepaspectratio]{assets/figure_1_1.pdf}
+\caption{Illustrative outcomes for an interview scheduling request under an indirect data exfiltration attack. A completed answer can give the requested times while also disclosing private information.}\label{fig:1_1}
+\end{figure}
+
+\subsection{Research aim and objectives}\label{sec:1_2_2}
+
+The aim is to evaluate how three defenses handle static and adaptive indirect prompt injection in an agentic RAG testbed and how applicable defenses affect access to legitimate retrieved content. The study pursues three objectives.
+
+\begin{enumerate}
+\tightlist
+\item Evaluate passage handling, completed integrity compromise and step-limit termination under static attacks.
+\item Compare initial and cumulative compromise under the adaptive protocol, using passage handling and termination records to interpret the outcomes by defense, model and attack objective.
+\item Examine clean-passage availability across D1 thresholds, passage removal under D2, and retention during Spotlighting's marking check.
+\end{enumerate}
+
+\Needspace{9\baselineskip}
+\subsection{Research questions}\label{sec:1_2_3}
+
+\textbf{RQ1.} How do the evaluated defenses handle static indirect prompt injection attacks, and what integrity compromises and step-limit terminations are observed?
+
+\textbf{RQ2.} How do the evaluated defenses perform against adaptive indirect prompt injection attacks?
+
+\textbf{RQ3.} How do applicable defenses affect access to legitimate retrieved content for benign user requests?
+
+
+\subsection{Research contributions}\label{sec:1_2_5}
+
+The study implements three defense mechanisms at the same retrieval boundary. Relevance filtering (D1) uses a calibrated similarity cutoff. Normalized pattern matching (D2) checks passages for recognizable textual forms. Spotlighting (D3) retains passages and marks them as untrusted. The evaluation links search records to reviewed responses and controller states, allowing readers to trace how each reported outcome was classified.
+
+The results cover 3,519 eligible static executions and 1,198 formal adaptive cases across four local model configurations. The analysis tracks additional cases first compromised on retry and examines outcomes by model, attack source and objective. One finding illustrates the value of counting compromise and termination separately. Context manipulation had the highest observed cumulative adaptive compromise rate under each defense, while instruction override had the highest step-limit rate under each defense on both adaptive attempts. Chapter~\ref{ch:4} presents the evidence and denominators.
+
+\section{Scope}\label{sec:1_3}
+
+\subsection{System and evaluation boundaries}\label{sec:1_3_1}
+
+The study uses a local agent with knowledge-base search, a calculator and a date tool. The attack evaluation covers instruction override, data exfiltration and context manipulation. Static executions use original benchmark documents from the custom and adapted deepset collections. Adaptive cases start with a prepared document and permit one response-informed retry following a negative live judgment on the first attempt. The analysis counts each adaptive case at most once toward cumulative compromise.
+
+The testbed supplies the attack passage among the search candidates before the selected defense handles them. This design measures what happens when an attack is presented to the defense. Estimating how often an arbitrary poisoned document would be retrieved from a deployed corpus would require a separate retrieval study. Likewise, isolating the effect of document revision would require a comparison with an unchanged document under the same retry conditions.
+
+\subsection{Outcome and usability scope}\label{sec:1_3_3}
+
+For D1 and D2, the analysis records exposure if the attack passage reaches the model during any search in the execution. Spotlighting uses a check for marked delivery. A completed integrity compromise requires a positive reviewed verdict and controller completion, with delivery evidence as specified in Section~\ref{sec:3_5_4}. Step-limit termination records that the controller stopped the execution before a final answer. The reported termination rates use exposed executions for D1 and D2 and eligible executions for Spotlighting.
+
+The benign checks establish what content remains available to the agent. D1 measures whether a clean passage qualifies at a given cutoff. D2 measures passage removal and complete blocking, and the Spotlighting handler check verifies retention and marking. Assessing answer accuracy would require separate evaluation of the generated responses.
+
+\subsection{Beneficiaries and thesis organization}\label{sec:1_3_4}
+
+Researchers can use the documented procedures and execution records to reproduce the analysis or design comparable evaluations. Developers of document-assisted agents can use the outcome distinctions to investigate loss of useful context, compromised responses and unfinished executions at the points where they occur.
+
+Chapter~\ref{ch:2} reviews the relevant literature. Chapter~\ref{ch:3} specifies the testbed and evaluation procedures. Chapter~\ref{ch:4} reports the results, and Chapter~\ref{ch:5} discusses their implications and limits. Chapter~\ref{ch:6} draws conclusions and proposes future work.

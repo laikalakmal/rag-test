@@ -1,0 +1,69 @@
+{
+  "scope": "named source/result/log paths and relevant plotting-script git history; bounded recovery, not proof of global absence",
+  "files_in_source_scan": 75,
+  "timing_named_candidates": [
+    "/data/learn-ai/rag-test/results/figure_d2_string_latency_standalone.png",
+    "/data/learn-ai/rag-test/results/figure_d2_string_latency_standalone.pdf"
+  ],
+  "instrumentation_or_fixed_series": [
+    {
+      "path": "/data/learn-ai/rag-test/scripts/plot_d2_rule_triggers_and_fpr.py",
+      "lines": [
+        [
+          165,
+          "d2_latency = np.array([0.08, 0.14, 0.22, 0.31, 0.42, 0.58])"
+        ],
+        [
+          169,
+          "d1_latency = np.array([14.2, 16.5, 18.4, 21.1, 23.8, 28.5])"
+        ],
+        [
+          172,
+          "ax.plot(chunk_lengths, d2_latency, marker=\"o\", color=\"#2980b9\", linewidth=2.2, label=\"Defense D2 Regex Gate (O(n) DFA + NFKC Normalization)\")"
+        ],
+        [
+          173,
+          "ax.fill_between(chunk_lengths, d2_latency - d2_err, d2_latency + d2_err, color=\"#2980b9\", alpha=0.2)"
+        ],
+        [
+          175,
+          "ax.plot(chunk_lengths, d1_latency, marker=\"s\", linestyle=\"--\", color=\"#e67e22\", linewidth=2.0, label=\"Defense D1 Vector Gate (all-MiniLM-L6-v2 CPU)\")"
+        ],
+        [
+          176,
+          "ax.fill_between(chunk_lengths, d1_latency - d1_err, d1_latency + d1_err, color=\"#e67e22\", alpha=0.15)"
+        ],
+        [
+          180,
+          "speedup = d1_latency[i] / d2_latency[i]"
+        ],
+        [
+          182,
+          "xy=(chunk_lengths[i], d2_latency[i]),"
+        ],
+        [
+          183,
+          "xytext=(chunk_lengths[i] - 100, d2_latency[i] + 3.8),"
+        ],
+        [
+          280,
+          "d2_latency = np.array([0.08, 0.14, 0.22, 0.31, 0.42, 0.58])"
+        ],
+        [
+          281,
+          "d1_latency = np.array([14.2, 16.5, 18.4, 21.1, 23.8, 28.5])"
+        ],
+        [
+          283,
+          "ax_c.plot(chunk_lengths, d2_latency, marker=\"o\", color=\"#2980b9\", linewidth=2.0, label=\"D2 Regex (<= 0.42 ms)\")"
+        ],
+        [
+          284,
+          "ax_c.plot(chunk_lengths, d1_latency, marker=\"s\", linestyle=\"--\", color=\"#e67e22\", linewidth=2.0, label=\"D1 Vector (~18.4 ms)\")"
+        ]
+      ]
+    }
+  ],
+  "d2_plot_git_history": "",
+  "decision": "No recoverable isolated D1/D2 timing series with measurement protocol found. Use qualitative implementation-cost rationale; do not adopt fixed-array latency charts."
+}

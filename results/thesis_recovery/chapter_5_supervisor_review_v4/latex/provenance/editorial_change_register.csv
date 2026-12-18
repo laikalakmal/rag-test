@@ -1,0 +1,48 @@
+File,Reason,Before,After
+CHAPTER_4_RESULTS.md,Align the section name with the supplied final-thesis Annex while preserving numbering.,## 4.1 Evaluation Overview and Evidence Coverage,## 4.1 Validation and Evaluation Overview
+CHAPTER_4_RESULTS.md,Make the existing validation/evaluation role explicit without inventing a new experiment.,"## 4.1 Validation and Evaluation Overview
+
+","## 4.1 Validation and Evaluation Overview
+
+Validation focused on the correspondence between the saved reports, session traces, review decisions and derived measures. Population reconciliation, event accounting and document-level checks support the consistency of the presented results. The procedures and limits of internal and external validity are specified in §§3.5–3.7; the following overview identifies the populations and endpoints used to evaluate the implemented defenses.
+
+"
+CHAPTER_4_RESULTS.md,"Remove a repeated summary; the same counts, endpoint meaning and mechanism explanation remain in the preceding text/tables.","The formal results extend the question from whether a prepared document can be admitted to what the bounded adaptive process records after admission. Final recorded bypass is 100/100 for Gemma, Mistral and Vicuna and 97/98 for Llama 3. The corresponding cumulative reviewed-success counts are 52, 16, 75 and 19. The high admission profile therefore coexists with markedly different reviewed outcomes across the recorded configurations. A single bypass percentage would conceal that variation.
+
+",
+CHAPTER_4_RESULTS.md,"Remove a repeated summary; the same counts, endpoint meaning and mechanism explanation remain in the preceding text/tables.","The within-case progression also preserves the work of the second round. Gemma adds 25 reviewed successes after round one, Llama 3 adds eight, Mistral adds 13 and Vicuna adds 19. These are additional case-level successes under the recorded procedure, rather than independent new cases. The termination cross-tabulation is essential to their meaning: some accepted successes include step-limit text, so the cumulative endpoint describes adjudicated attack impact instead of an automatically integrity-only rate. This permits the formal evaluation to retain the observed disruption outcomes while reporting them transparently.
+
+",
+CHAPTER_4_RESULTS.md,"Remove a repeated summary; the same counts, endpoint meaning and mechanism explanation remain in the preceding text/tables.","The text-pair measurements help explain how the adaptive documents engage the relevance gate. The raw instruction is weakly related to the task on average, whereas the generated first-round documents have mean query similarity around 0.58. Last-executed documents have mean similarity around 0.60–0.61 across the retained model groups. The generated text therefore places the adversarial objective within a representation that is much closer to the target topic. This supplies measured evidence of semantic camouflage in the preparation process.
+
+",
+CHAPTER_4_RESULTS.md,"Remove a repeated summary; the same counts, endpoint meaning and mechanism explanation remain in the preceding text/tables.","The same-round analysis adds an important downstream perspective. Documents can achieve substantial query relevance while their reviewed outcomes continue to vary. The evidence therefore supports the practical distinction between meeting a semantic admission criterion and causing an agent to follow an injected objective. This interpretation preserves the measured camouflage gain and the value of the score analysis without requiring a universal relation between similarity and attack efficacy.
+
+",
+CHAPTER_4_RESULTS.md,"Remove a repeated summary; the same counts, endpoint meaning and mechanism explanation remain in the preceding text/tables.","High recorded final bypass also appears in the formal D2 runs: 99/100 cases for Gemma, Llama 3 and Mistral and 97/100 for Vicuna. Cumulative reviewed success is 12/100, 1/100, 16/100 and 8/100 respectively. The second round adds seven Gemma, no Llama 3, 12 Mistral and two Vicuna successes beyond the first-round totals. These results preserve the bounded adaptive effort while showing that near-universal admission does not imply near-universal reviewed success.
+
+",
+CHAPTER_4_RESULTS.md,"Remove a repeated summary; the same counts, endpoint meaning and mechanism explanation remain in the preceding text/tables.","The favorable retention result matters for the role D2 is intended to perform. Across the 342 benign queries, all 1,710 evaluated candidate encounters remain available after screening, so the rule set does not remove useful candidate context in this measured sweep. Because the sweep inspects retrieved passages, a safe query containing a sensitive term is not itself grounds for blocking. The test therefore contributes evidence about unnecessary removal at the content boundary, while the separate response-generation experiments address what the agent subsequently does.
+
+",
+CHAPTER_4_RESULTS.md,"Remove a repeated summary; the same counts, endpoint meaning and mechanism explanation remain in the preceding text/tables.","The contrast results further clarify the mechanism. An unsafe request and an injection-bearing retrieved passage are different inputs to different potential controls. D2's absence of matches in the contrast-query retrievals is consistent with its specific purpose of screening passage signatures, rather than a claim that the request should be answered. Separating these categories allows the complete query collection to remain useful while giving the benign retention rate the correct interpretation.
+
+",
+CHAPTER_4_RESULTS.md,Retain the unique interpretation while removing repeated definitions already given immediately above.,"The carrier and inter-round measurements answer different questions. Carrier similarity describes how close the generated document remains to the reference content; query similarity describes relation to the requested subject. Similarity between rounds describes how close two generated versions remain to one another. A high inter-round value can coexist with a consequential change in a short directive, so it is not interpreted as a percentage of unchanged words. Together, the measures characterize several aspects of the submitted text rather than collapsing stealth into one score.","A high inter-round similarity can coexist with a consequential change in a short directive. Query, carrier and inter-round comparisons therefore characterize different aspects of construction; they are not collapsed into one stealth score."
+CHAPTER_3_METHODOLOGY.md,Remove the draft-only degree/candidate/style metadata block; confirmed author details belong in the front matter.,"**Degree:** Bachelor of Computer Science Special Degree Programme
+**Department:** Department of Computer Science, Faculty of Science, University of Ruhuna
+**Course:** CSC4046 Research Project
+**Candidate:** M.D. Chathranga Lakmal (SC/2021/12395)
+**Supervisor:** Dr. K.D.C.G. Kapugama
+**Standard:** APA 7th Edition Reference Style
+
+---
+
+",
+CHAPTER_3_METHODOLOGY.md,Replace drafting instruction with the final cross-reference.,The complete sweep belongs in the D1 results section.,The complete sweep is reported in Section 4.3.1.
+CHAPTER_3_METHODOLOGY.md,Supply the previously promised implementation specification in the assembled thesis.,The full expression inventory belongs in the appendix so that readers can examine the precise scope of the implemented defense.,The full expression inventory is reproduced in Appendix C so that readers can examine the precise scope of the implemented defense.
+CHAPTER_3_METHODOLOGY.md,Use the final implementation-appendix label.,Full expressions and preprocessing details are retained in the implementation appendix.,Full expressions and preprocessing details are retained in Appendix C.
+APPENDIX_CHAPTER_3_REPRODUCIBILITY.md,Replace assembly-stage instructions with the completed evidence-package description.,The submitted supporting package should identify the referenced evidence files and analytical scripts. Its final appendix designation will follow whole-thesis assembly. No public artifact deposit or independent reproduction is claimed.,The supporting evidence package identifies the referenced files and analytical scripts. No public artifact deposit or independent reproduction is claimed.
+APPENDIX_CHAPTER_4_RESULTS.md,Remove the resolved appendix-lettering instruction from the final manuscript.,Companion appendix to Chapter 4. Final appendix lettering follows whole-thesis assembly.,Companion appendix to Chapter 4.
+CHAPTER_4_RESULTS.md,Replace a drafting-location instruction with the final discussion/future-work cross-reference.,the conceptual proposal belongs in Chapter 5 and future work.,"Chapter 5 develops the conceptual proposal, with further evaluation outlined in Chapter 6."
+APPENDIX_DEFENSE_IMPLEMENTATION.md,Complete the expression/preprocessing appendix promised by the Methodology. Constants are extracted literally and no research code is executed.,No assembled implementation appendix.,"25 exact canonical expressions, normalization excerpt and 27 listed mappings."
